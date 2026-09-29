@@ -37,5 +37,19 @@ Repositorio de prácticas y proyectos del Grado en Ingeniería Informática (UHU
 | EC — Estructura de Computadores | Assembly | [Ver carpeta](./2do%20Curso/EC%20-%20Electronica%20de%20Computadores) |
 | AC — Arquitectura de Computadores | Assembly | [Ver carpeta](./2do%20Curso/AC%20-%20Arquitectura%20de%20Computadores) |
 | IA — Inteligencia Artificial | Java | [Ver carpeta](./2do%20Curso/IA%20-%20Inteligencia%20Artificial) |
-| APSO — Administración y Programación de Sistemas Operativos | bash/C | [Ver carpeta](./2do%20Curso/APSO%20-%20Ampliacion%20y%20Practicas%20SO) |
+| APSO — Administración y Programación de Sistemas Operativos | bash/C | [Ver carpeta](./2do%20Curso/APSO%20-%20Administracion%20y%20Programacion%20de%20Sistemas%20Operativos) |
 | ED2 — Estructura de Datos 2 | C++ | [Ver carpeta](./2do%20Curso/ED2%20-%20Estructura%20de%20Datos%202) |
+
+---
+
+## 📅 3er Curso
+
+### 1er Cuatrimestre
+
+| Asignatura | Lenguaje | Carpeta |
+|---|---|---|
+| AMC — Algoritmia y Modelos de Computación | Java | [Ver carpeta](./3er%20Curso/AMC) |
+| DDSI — Diseño de Sistemas de Información | Java | [Ver carpeta](./3er%20Curso/DDSI) |
+| EPI — Elaboración de Proyectos Informáticos | — | [Ver carpeta](./3er%20Curso/EPI) |
+| IRC — Interconexión de Redes de Computadores | — | [Ver carpeta](./3er%20Curso/IRC) |
+| PCD — Programación Concurrente y Distribuida | Java | [Ver carpeta](./3er%20Curso/PCD) |
