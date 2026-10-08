@@ -17,7 +17,7 @@ Repositorio de prácticas y proyectos del Grado en Ingeniería Informática (UHU
 | FAA — Fundamentos de Análisis de Algoritmos | C++ | [Ver carpeta](./1er%20Curso/FAA%20-%20Fundamentos%20de%20Analisis%20de%20Algoritmos) |
 | FC — Fundamentos de Computadores | DigitalWorks/VHDL | [Ver carpeta](./1er%20Curso/FC%20-%20Fundamentos%20de%20Computadores) |
 | TC — Tecnología de Computadores | — | [Ver carpeta](./1er%20Curso/TC%20-%20Tecnologia%20de%20Computadores) |
-| FÍSICA — Física | — | [Ver carpeta](./1er%20Curso/FISICA%20-%20Fisica) |
+| F — Física | — | [Ver carpeta](./1er%20Curso/FISICA%20-%20Fisica) |
 | ADE — Administración y Dirección de Empresas | — | [Ver carpeta](./1er%20Curso/ADE%20-%20Administracion%20y%20Direccion%20de%20Empresas) |
 | M1 — Matemáticas 1 | Matlab | [Ver carpeta](./1er%20Curso/M1%20-%20Matematicas%201) |
 | M2 — Matemáticas 2 | Matlab | [Ver carpeta](./1er%20Curso/M2%20-%20Matematicas%202) |
