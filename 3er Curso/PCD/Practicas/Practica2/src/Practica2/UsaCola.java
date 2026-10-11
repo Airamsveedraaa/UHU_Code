@@ -4,39 +4,30 @@
  */
 package Practica2;
 
-import java.util.Random;
-
 /**
- *
+ * Clase principal que hará uso de la cola llamando a sus métodos mediante hilos
  * @author Airam
  */
 public class UsaCola {
 
-/**
- * Clase main que hace la prueba de los metodos de la clase cola
- * @param args 
- */
-    
-    public static void main(String[] args) {
-        Cola c = new Cola(4);
-        Random r = new Random(System.currentTimeMillis());
-        
-        for (int i = 0; i < 10; i++) {
-            int numero = r.nextInt(2);
-            if (numero == 0) {
-                try {
-                    System.out.println("Desacolado el elemento: " + c.desacola());
-                } catch (Exception e) {
-                    System.out.println("Excepcion: " + e.getMessage());
-                }
-            } else {
-                try {
-                    c.acola(i);
-                    System.out.println("Acolado el elemento: " + i);
-                } catch (Exception e) {
-                    System.out.println("Excepcion: " + e.getMessage());
-                }
-            }
-        }
+    /**
+     * Método principal que lanza el hilo productor y los hilos consumidores
+     *
+     * @param args
+     * @throws InterruptedException ddebido a los join()
+     */
+    public static void main(String[] args) throws InterruptedException {
+        ColaLenta c = new ColaLenta(10);
+        Thread productor = new Productor(c);
+
+        productor.start();
+        productor.join();
+
+        Thread consumidor1 = new Thread(new Consumidor(c));
+        Thread consumidor2 = new Thread(new Consumidor(c));
+        consumidor1.start();
+        consumidor2.start();
+        consumidor1.join();
+        consumidor2.join();
     }
 }
