@@ -32,4 +32,9 @@ public class Punto {
     public void setX(double x){
         this.x=x;
     }
+    
+    @Override
+    public String toString(){
+        return "(" + this.x + "," + this.y + ")";
+    }
 }

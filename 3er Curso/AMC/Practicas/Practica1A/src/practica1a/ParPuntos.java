@@ -7,6 +7,7 @@ package practica1a;
 /**
  *
  * @author Airam
+ * @author Laura
  */
 public class ParPuntos {
 
