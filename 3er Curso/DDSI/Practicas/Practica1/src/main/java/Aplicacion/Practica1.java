@@ -172,16 +172,16 @@ public class Practica1 {
 
     public static void menu() {
         System.out.println("Querys disponibles: ");
-        System.out.println("\n1.");
-        System.out.println("\n2");
-        System.out.println("\n3");
-        System.out.println("\n4");
-        System.out.println("\n5");
-        System.out.println("\n6");
-        System.out.println("\n7");
-        System.out.println("\n8");
-        System.out.println("\n9");
-        System.out.println("\n10");
+        System.out.println("\n1.- Informacion Guias (HQL)");
+        System.out.println("\n2.- Informacion Guias (SQL Nativo)");
+        System.out.println("\n3.- Informacion Guias (Named Query");
+        System.out.println("\n4.- Nombre y tlf de los Guias");
+        System.out.println("\n5.- Nombre y dificultad de Aventuras de un tipo");
+        System.out.println("\n6.- Nombre y apellidos de un guia por tlf");
+        System.out.println("\n7.- Informacion de aventura por nombre");
+        System.out.println("\n8.- Turnos de una aventura por capacidad minima");
+        System.out.println("\n9.- Informacion de reservas por estado (HQL)");
+        System.out.println("\n10.- Informacion de clientes por idioma preferido (SQL Nativo)");
         System.out.println("\nElige opcion: ");
     }
 }
