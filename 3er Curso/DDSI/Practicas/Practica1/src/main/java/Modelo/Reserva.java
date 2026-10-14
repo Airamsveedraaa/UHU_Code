@@ -18,6 +18,8 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
+ * Clase Reserva generada automaticamente para hibernate y poder usarla contra
+ * la BD
  *
  * @author Airam
  */
@@ -56,13 +58,29 @@ public class Reserva implements Serializable {
     @ManyToOne(optional = false)
     private Turno turno;
 
+    /**
+     * Constructor vacio de la clase
+     */
     public Reserva() {
     }
 
+    /**
+     * Constructor con un unico parametro de la clase
+     *
+     * @param idReserva -> id de la reserva
+     */
     public Reserva(String idReserva) {
         this.idReserva = idReserva;
     }
 
+    /**
+     * Constructor parametrizado de la clase
+     *
+     * @param idReserva
+     * @param fechaReserva -> fecha de la reserva
+     * @param importe -> importe de la reserva
+     * @param estado -> estado de la reserva
+     */
     public Reserva(String idReserva, LocalDateTime fechaReserva, BigDecimal importe, String estado) {
         this.idReserva = idReserva;
         this.fechaReserva = fechaReserva;
@@ -70,6 +88,17 @@ public class Reserva implements Serializable {
         this.estado = estado;
     }
 
+    /**
+     * Constructor totalmente parametrizado de la reserva
+     *
+     * @param idReserva
+     * @param fechaReserva
+     * @param importe
+     * @param estado
+     * @param valoracion -> valoracion de la reserva
+     * @param cliente -> cliente que ha hecho la reserva
+     * @param turno -> turno al que pertenece la reserva
+     */
     public Reserva(String idReserva, LocalDateTime fechaReserva, BigDecimal importe, String estado,
             Short valoracion, Cliente cliente, Turno turno) {
         this.idReserva = idReserva;
@@ -81,62 +110,119 @@ public class Reserva implements Serializable {
         this.turno = turno;
     }
 
+    /**
+     * getter del id de la reserva
+     * @return id de la reserva
+     */
     public String getIdReserva() {
         return idReserva;
     }
 
+    /**
+     * setter del id de la reserva
+     * @param idReserva 
+     */
     public void setIdReserva(String idReserva) {
         this.idReserva = idReserva;
     }
 
+    /**
+     * getter de la fecha de la reserva
+     * @return fecha de la reserva
+     */
     public LocalDateTime getFechaReserva() {
         return fechaReserva;
     }
 
+    /**
+     * setter de la fecha de la reserva
+     * @param fechaReserva 
+     */
     public void setFechaReserva(LocalDateTime fechaReserva) {
         this.fechaReserva = fechaReserva;
     }
 
+    /**
+     * getter del importe de la reserva
+     * @return importe de la reserva
+     */
     public BigDecimal getImporte() {
         return importe;
     }
 
+    /**
+     * setter del importe de la reserva
+     * @param importe 
+     */
     public void setImporte(BigDecimal importe) {
         this.importe = importe;
     }
 
+    /**
+     * getter del estado de la reserva
+     * @return estado de la reserva
+     */
     public String getEstado() {
         return estado;
     }
 
+    /**
+     * setter del estado de la reserva
+     * @param estado 
+     */
     public void setEstado(String estado) {
         this.estado = estado;
     }
 
+    /**
+     * getter de la valoracion de la reserva
+     * @return valoracion de la reserva
+     */
     public Short getValoracion() {
         return valoracion;
     }
 
+    /**
+     * setter de la valoracion de la reserva
+     * @param valoracion 
+     */
     public void setValoracion(Short valoracion) {
         this.valoracion = valoracion;
     }
 
+    /**
+     * getter del cliente que ha hecho la reserva
+     * @return cliente que ha hecho la reserva
+     */
     public Cliente getCliente() {
         return cliente;
     }
 
+    /**
+     * setter del cliente que ha hecho la reserva
+     * @param cliente 
+     */
     public void setCliente(Cliente cliente) {
         this.cliente = cliente;
     }
 
+    /**
+     * getter del turno al que pertenece la reserva
+     * @return turno al que pertenece la reserva
+     */
     public Turno getTurno() {
         return turno;
     }
 
+    /**
+     * setter del turno al que pertenece la reserva
+     * @param turno 
+     */
     public void setTurno(Turno turno) {
         this.turno = turno;
     }
 
+    //Metodos heredados por la propia creaacion de la clase para hibernate
     @Override
     public int hashCode() {
         int hash = 0;

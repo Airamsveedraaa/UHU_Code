@@ -17,6 +17,8 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 
 /**
+ * Clase principal que hace uso de los Modelos de la BD y los usa contra la BD
+ * junto a una sesión y transacción
  *
  * @author Airam
  */
@@ -24,50 +26,62 @@ public class Practica1 {
 
     public static void main(String[] args) {
 
+        //Scanner para registrar la opcion elegida en el menu
         Scanner scanner = new Scanner(System.in);
 
         int opcion = 0;
         do {
+            //Invocar mostrar menu y registrar opcion
             menu();
             opcion = scanner.nextInt();
+
+            //Inicializar sesion y transaccion
             Session sesion = null;
             Transaction tr = null;
+
+            //Cases del menu
             switch (opcion) {
                 case 1:
+                    //Intentar abrir sesion y transaccion y hacer la query
                     try {
                         sesion = conectarBD().openSession();
                         tr = sesion.beginTransaction();
                         Query<Guia> consultaHQL = sesion.createQuery("FROM Guia g", Guia.class);
                         List<Guia> guias = consultaHQL.getResultList();
-                        mostrarGuias(guias);
-                        tr.commit();
+                        mostrarGuias(guias); //para cases 1,2,3 -> muestra todos los guias
+                        tr.commit(); //commit al acabar
                     } catch (Exception e) {
+                        //Si falla rollback y mostramos error
                         if (tr != null) {
                             tr.rollback();
                         }
                         System.out.println("Error en la consulta" + e.getMessage());
                     } finally {
+                        //Siempre al acabar, acabe como acabe cierro sesion
                         if (sesion != null) {
                             sesion.close();
                         }
                     }
                     break;
                 case 2:
+                    //Intentar abrir sesion y transaccion y hacer la query
                     try {
 
                         sesion = conectarBD().openSession();
                         tr = sesion.beginTransaction();
                         Query<Guia> consultaSQL = sesion.createNativeQuery("SELECT * FROM GUIA g", Guia.class);
                         List<Guia> guias = consultaSQL.getResultList();
-                        mostrarGuias(guias);
-                        
-                        tr.commit();
+                        mostrarGuias(guias);//para cases 1,2,3 -> muestra todos los guias
+
+                        tr.commit();//commit al acabar
                     } catch (Exception e) {
+                        //Si falla rollback y mostramos error
                         if (tr != null) {
                             tr.rollback();
                         }
                         System.out.println("Error en la Query " + e.getMessage());
                     } finally {
+                        //Siempre al acabar, acabe como acabe cierro sesion
                         if (sesion != null) {
                             sesion.close();
                         }
@@ -75,20 +89,23 @@ public class Practica1 {
                     break;
 
                 case 3:
+                    //Intentar abrir sesion y transaccion y hacer la query
                     try {
                         sesion = conectarBD().openSession();
                         tr = sesion.beginTransaction();
                         Query<Guia> consultaNombrada = sesion.createNamedQuery("Guia.findAll", Guia.class);
                         List<Guia> guias = consultaNombrada.getResultList();
-                        mostrarGuias(guias);
+                        mostrarGuias(guias);//para cases 1,2,3 -> muestra todos los guias
 
-                        tr.commit();
+                        tr.commit();//commit al acabar
                     } catch (Exception e) {
+                        //Si falla rollback y mostramos error
                         if (tr != null) {
                             tr.rollback();
                         }
                         System.out.println("Error en la Query" + e.getMessage());
                     } finally {
+                        //Siempre al acabar, acabe como acabe cierro sesion
                         if (sesion != null) {
                             sesion.close();
                         }
@@ -96,6 +113,7 @@ public class Practica1 {
                     break;
 
                 case 4:
+                    //Intentar abrir sesion y transaccion y hacer la query
                     try {
                         sesion = conectarBD().openSession();
                         tr = sesion.beginTransaction();
@@ -106,13 +124,15 @@ public class Practica1 {
                             System.out.println(tupla[0] + "\t" + tupla[1]);
 
                         }
-                        tr.commit();
+                        tr.commit();//commit al acabar
                     } catch (Exception e) {
+                        //Si falla rollback y mostramos error
                         if (tr != null) {
                             tr.rollback();
                         }
                         System.out.println("Error en la Query" + e.getMessage());
                     } finally {
+                        //Siempre al acabar, acabe como acabe cierro sesion
                         if (sesion != null) {
                             sesion.close();
                         }
@@ -120,6 +140,7 @@ public class Practica1 {
                     break;
 
                 case 5:
+                    //Intentar abrir sesion y transaccion y hacer la query
                     try {
                         sesion = conectarBD().openSession();
                         tr = sesion.beginTransaction();
@@ -136,14 +157,16 @@ public class Practica1 {
                             System.out.println(tupla[0] + "\t" + tupla[1]);
 
                         }
-                        tr.commit();
+                        tr.commit();//commit al acabar
 
                     } catch (Exception e) {
+                        //Si falla rollback y mostramos error
                         if (tr != null) {
                             tr.rollback();
                         }
                         System.out.println("Error en la Query" + e.getMessage());
                     } finally {
+                        //Siempre al acabar, acabe como acabe cierro sesion
                         if (sesion != null) {
                             sesion.close();
                         }
@@ -151,6 +174,7 @@ public class Practica1 {
                     break;
 
                 case 6:
+                    //Intentar abrir sesion y transaccion y hacer la query
                     try {
                         sesion = conectarBD().openSession();
                         tr = sesion.beginTransaction();
@@ -167,14 +191,16 @@ public class Practica1 {
                             System.out.println(tupla[0] + " , " + tupla[1]);
 
                         }
-                        tr.commit();
+                        tr.commit();//commit al acabar
 
                     } catch (Exception e) {
+                        //Si falla rollback y mostramos error
                         if (tr != null) {
                             tr.rollback();
                         }
                         System.out.println("Error en la Query " + e.getMessage());
                     } finally {
+                        //Siempre al acabar, acabe como acabe cierro sesion
                         if (sesion != null) {
                             sesion.close();
                         }
@@ -183,6 +209,7 @@ public class Practica1 {
                     break;
 
                 case 7:
+                    //Intentar abrir sesion y transaccion y hacer la query
                     try {
                         sesion = conectarBD().openSession();
                         tr = sesion.beginTransaction();
@@ -205,13 +232,15 @@ public class Practica1 {
                         System.out.println("\nPrecio: " + aventura.getPrecio());
                         System.out.println("\nTurnos: " + aventura.getTurnos());
 
-                        tr.commit();
+                        tr.commit();//commit al acabar
                     } catch (Exception e) {
                         if (tr != null) {
+                            //Si falla rollback y mostramos error
                             tr.rollback();
                         }
                         System.out.println("Error en la Query " + e.getMessage());
                     } finally {
+                        //Siempre al acabar, acabe como acabe cierro sesion
                         if (sesion != null) {
                             sesion.close();
                         }
@@ -219,6 +248,7 @@ public class Practica1 {
                     break;
 
                 case 8:
+                    //Intentar abrir sesion y transaccion y hacer la query
                     try {
 
                         sesion = conectarBD().openSession();
@@ -240,17 +270,19 @@ public class Practica1 {
                         List<Turno> turnos = consulta.getResultList();
                         for (int i = 0; i < turnos.size(); i++) {
                             System.out.println(turnos.get(i));
-                            //PONER GETTERS PARA MOSTRAR INFO COMPLETA
+                            //TODO: PONER GETTERS PARA MOSTRAR INFO COMPLETA
                         }
 
-                        tr.commit();
+                        tr.commit();//commit al acabar
 
                     } catch (Exception e) {
+                        //Si falla rollback y mostramos error
                         if (tr != null) {
                             tr.rollback();
                         }
                         System.out.println("Error en la Query " + e.getMessage());
                     } finally {
+                        //Siempre al acabar, acabe como acabe cierro sesion
                         if (sesion != null) {
                             sesion.close();
                         }
@@ -258,6 +290,7 @@ public class Practica1 {
                     break;
 
                 case 9:
+                    //Intentar abrir sesion y transaccion y hacer la query
                     try {
 
                         sesion = conectarBD().openSession();
@@ -273,18 +306,20 @@ public class Practica1 {
                         List<Reserva> reservas = consulta.getResultList();
                         for (int i = 0; i < reservas.size(); i++) {
                             System.out.println(reservas.get(i));
+                            //TODO: PONER GETTERS PARA MOSTRAR INFO COMPLETA
 
                         }
 
-                        tr.commit();
+                        tr.commit();//commit al acabar
 
                     } catch (Exception e) {
-
+                        //Si falla rollback y mostramos error
                         if (tr != null) {
                             tr.rollback();
                         }
                         System.out.println("Error en la Query " + e.getMessage());
                     } finally {
+                        //Siempre al acabar, acabe como acabe cierro sesion
                         if (sesion != null) {
                             sesion.close();
                         }
@@ -292,7 +327,7 @@ public class Practica1 {
                     break;
 
                 case 10:
-
+                    //Intentar abrir sesion y transaccion y hacer la query
                     try {
 
                         sesion = conectarBD().openSession();
@@ -308,17 +343,20 @@ public class Practica1 {
                         List<Cliente> clientes = consulta.getResultList();
                         for (int i = 0; i < clientes.size(); i++) {
                             System.out.println(clientes.get(i));
+                            //TODO: PONER GETTERS PARA MOSTRAR INFO COMPLETA
 
                         }
 
-                        tr.commit();
+                        tr.commit();//commit al acabar
 
                     } catch (Exception e) {
+                        //Si falla rollback y mostramos error
                         if (tr != null) {
                             tr.rollback();
                         }
                         System.out.println("Error en la Query " + e.getMessage());
                     } finally {
+                        //Siempre al acabar, acabe como acabe cierro sesion
                         if (sesion != null) {
                             sesion.close();
                         }
@@ -326,10 +364,14 @@ public class Practica1 {
                     break;
 
             }
-        } while (opcion != 0);
+        } while (opcion != 0); //Si elige la opcion 0 sale del menu automaticamente
 
     }
 
+    /**
+     * Metodo estatico para conectarnos a la base de datos mediante una sesion
+     * @return la sesion en caso favorable de conexion a la BD, en caso contrario lanza excepcion
+     */
     public static SessionFactory conectarBD() {
         try {
 // Se obtiene la SessionFactory definida en HibernateUtil
@@ -344,6 +386,9 @@ public class Practica1 {
 
     }
 
+    /**
+     * Metodo estatico para mostrar el menu
+     */
     public static void menu() {
         System.out.println("Querys disponibles: ");
         System.out.println("\n1.- Informacion Guias (HQL)");
@@ -360,6 +405,10 @@ public class Practica1 {
         System.out.println("\nElige opcion: ");
     }
 
+    /**
+     * Metodo estatico para mostrar los guias en los case 1,2,3
+     * @param guias -> Lista de objetos tipo guias a recorrer 
+     */
     public static void mostrarGuias(List<Guia> guias) {
         System.out.println("Guias: ");
         for (int i = 0; i < guias.size(); i++) {

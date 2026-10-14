@@ -20,6 +20,8 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
+ * Clase Cliente generada automaticamente para hibernate y poder usarla contra
+ * la BD
  *
  * @author Airam
  */
@@ -67,13 +69,31 @@ public class Cliente implements Serializable {
     @OneToMany(mappedBy = "cliente")
     private Set<Reserva> reservas = new HashSet<Reserva>();
 
+    /**
+     * Constructor vacio
+     */
     public Cliente() {
     }
 
+    /**
+     * Constructor con un unico parametro de la clase cliente
+     *
+     * @param idCliente -> identificador del cliente
+     */
     public Cliente(String idCliente) {
         this.idCliente = idCliente;
     }
 
+    /**
+     * Constructor parametrizado de la clase cliente
+     *
+     * @param idCliente -> identificador del cliente
+     * @param nombre -> nombre del cliente
+     * @param apellidos -> apellidos del cliente
+     * @param fechaNacimiento -> fecha de nacimiento del cliente
+     * @param idiomaPreferido -> idioma preferido del cliente
+     * @param categoria -> categoria del cliente
+     */
     public Cliente(String idCliente, String nombre, String apellidos, LocalDate fechaNacimiento, String idiomaPreferido, String categoria) {
         this.idCliente = idCliente;
         this.nombre = nombre;
@@ -83,6 +103,18 @@ public class Cliente implements Serializable {
         this.categoria = categoria;
     }
 
+    /**
+     * Constructor totalmente parametrizado de la clase cliente
+     *
+     * @param idCliente
+     * @param nombre
+     * @param apellidos
+     * @param telefono -> telefono del cliente
+     * @param fechaNacimiento
+     * @param email -> email del cliente
+     * @param idiomaPreferido
+     * @param categoria
+     */
     public Cliente(String idCliente, String nombre, String apellidos, String telefono, LocalDate fechaNacimiento, String email, String idiomaPreferido, String categoria) {
         this.idCliente = idCliente;
         this.nombre = nombre;
@@ -95,78 +127,169 @@ public class Cliente implements Serializable {
 
     }
 
+    /**
+     * getter del id del cliente
+     *
+     * @return id del cliente
+     */
     public String getIdCliente() {
         return idCliente;
     }
 
+    /**
+     * setter del id del cliente
+     *
+     * @param idCliente
+     */
     public void setIdCliente(String idCliente) {
         this.idCliente = idCliente;
     }
 
+    /**
+     * getter del nombre del cliente
+     *
+     * @return nombre del cliente
+     */
     public String getNombre() {
         return nombre;
     }
 
+    /**
+     * setter del nombre del cliente
+     *
+     * @param nombre
+     */
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
 
+    /**
+     * getter de los apellidos del cliente
+     *
+     * @return apellidos del cliente
+     */
     public String getApellidos() {
         return apellidos;
     }
 
+    /**
+     * setter de los apellidos del cliente
+     *
+     * @param apellidos
+     */
     public void setApellidos(String apellidos) {
         this.apellidos = apellidos;
     }
 
+    /**
+     * getter del tlf del cliente
+     *
+     * @return tlf del cliente
+     */
     public String getTelefono() {
         return telefono;
     }
 
+    /**
+     * setter del tlf del cliente
+     *
+     * @param telefono
+     */
     public void setTelefono(String telefono) {
         this.telefono = telefono;
     }
 
+    /**
+     * getter de la fecha de nacimiento del cliente
+     *
+     * @return fecha de nacimiento del cliente
+     */
     public LocalDate getFechaNacimiento() {
         return fechaNacimiento;
     }
 
+    /**
+     * setter de la fecha de nacimiento del cliente
+     *
+     * @param fechaNacimiento
+     */
     public void setFechaNacimiento(LocalDate fechaNacimiento) {
         this.fechaNacimiento = fechaNacimiento;
     }
 
+    /**
+     * getter del email del cliente
+     *
+     * @return email del cliente
+     */
     public String getEmail() {
         return email;
     }
 
+    /**
+     * setter del email del cliente
+     *
+     * @param email
+     */
     public void setEmail(String email) {
         this.email = email;
     }
 
+    /**
+     * getter del idioma preferido del cliente
+     *
+     * @return idioma preferido del cliente
+     */
     public String getIdiomaPreferido() {
         return idiomaPreferido;
     }
 
+    /**
+     * setter del idioma preferido del cliente
+     *
+     * @param idiomaPreferido
+     */
     public void setIdiomaPreferido(String idiomaPreferido) {
         this.idiomaPreferido = idiomaPreferido;
     }
 
+    /**
+     * getter de la categoria del cliente
+     *
+     * @return categoria del cliente
+     */
     public String getCategoria() {
         return categoria;
     }
 
+    /**
+     * setter de la categoria del cliente
+     *
+     * @param categoria
+     */
     public void setCategoria(String categoria) {
         this.categoria = categoria;
     }
 
+    /**
+     * getter del conjunto de reservas del cliente
+     *
+     * @return conjunto de reservas del cliente
+     */
     public Set<Reserva> getReservas() {
         return reservas;
     }
 
+    /**
+     * setter del conjunto de reservas del cliente
+     *
+     * @param reservaSet
+     */
     public void setReservas(Set<Reserva> reservaSet) {
         this.reservas = reservaSet;
     }
 
+    //Metodos heredados por la propia creaacion de la clase para hibernate
     @Override
     public int hashCode() {
         int hash = 0;

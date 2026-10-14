@@ -21,6 +21,8 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
+ * Clase Turno generada automaticamente para hibernate y poder usarla contra la
+ * BD
  *
  * @author Airam
  */
@@ -53,19 +55,43 @@ public class Turno implements Serializable {
     @OneToMany(mappedBy = "turno")
     private Set<Reserva> reservas = new HashSet<Reserva>();
 
+    /**
+     * Constructor vacio de la clase
+     */
     public Turno() {
     }
 
+    /**
+     * Constructor con un unico parametro de la clase
+     *
+     * @param idTurno -> id del turno
+     */
     public Turno(String idTurno) {
         this.idTurno = idTurno;
     }
 
+    /**
+     * Constructor parametrizado de la clase
+     *
+     * @param idTurno
+     * @param fechaHora -> fecha y hora del turno
+     * @param capacidad -> capaacidad del turno
+     */
     public Turno(String idTurno, LocalDateTime fechaHora, short capacidad) {
         this.idTurno = idTurno;
         this.fechaHora = fechaHora;
         this.capacidad = capacidad;
     }
 
+    /**
+     * Constructor totalmente parametrizado de la clase
+     *
+     * @param idTurno
+     * @param fechaHora
+     * @param capacidad
+     * @param aventura -> aventura a la que pertenece el turno
+     * @param guia -> guia que lleva el turno
+     */
     public Turno(String idTurno, LocalDateTime fechaHora, short capacidad, Aventura aventura, Guia guia) {
         this.idTurno = idTurno;
         this.fechaHora = fechaHora;
@@ -74,54 +100,115 @@ public class Turno implements Serializable {
         this.guia = guia;
     }
 
+    /**
+     * getter del id del turno
+     *
+     * @return id del turno
+     */
     public String getIdTurno() {
         return idTurno;
     }
 
+    /**
+     * setter del id del turno
+     *
+     * @param idTurno
+     */
     public void setIdTurno(String idTurno) {
         this.idTurno = idTurno;
     }
 
+    /**
+     * getter de la fecha y hora del turno
+     *
+     * @return fecha y hora del turno
+     */
     public LocalDateTime getFechaHora() {
         return fechaHora;
     }
 
+    /**
+     * setter de la fecha y hora del turno
+     *
+     * @param fechaHora
+     */
     public void setFechaHora(LocalDateTime fechaHora) {
         this.fechaHora = fechaHora;
     }
 
+    /**
+     * getter de la capacidad del turno
+     *
+     * @return capacidad del turno
+     */
     public short getCapacidad() {
         return capacidad;
     }
 
+    /**
+     * setter de la capacidad del turno
+     *
+     * @param capacidad
+     */
     public void setCapacidad(short capacidad) {
         this.capacidad = capacidad;
     }
 
+    /**
+     * getter de la aventura a la que pertenece el turno
+     *
+     * @return aventura a la que pertenece el turno
+     */
     public Aventura getAventura() {
         return aventura;
     }
 
+    /**
+     * setter de la aventura a la que pertenece el turno
+     *
+     * @param aventura
+     */
     public void setAventura(Aventura aventura) {
         this.aventura = aventura;
     }
 
+    /**
+     * getter del guia que lleva el turno
+     *
+     * @return guia que lleva el turno
+     */
     public Guia getGuia() {
         return guia;
     }
 
+    /**
+     * setter del guia que lleva el turno
+     *
+     * @param guia
+     */
     public void setGuia(Guia guia) {
         this.guia = guia;
     }
 
+    /**
+     * getter del conjunto de reservas
+     *
+     * @return conjunto de reservas
+     */
     public Set<Reserva> getReservas() {
         return reservas;
     }
 
+    /**
+     * setter del conjunto de reservas
+     *
+     * @param reservas
+     */
     public void setReservas(Set<Reserva> reservas) {
         this.reservas = reservas;
     }
 
+    //Metodos heredados por la propia creaacion de la clase para hibernate
     @Override
     public int hashCode() {
         int hash = 0;

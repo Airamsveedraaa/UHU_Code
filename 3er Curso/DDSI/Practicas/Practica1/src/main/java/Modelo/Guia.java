@@ -18,6 +18,8 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
+ * Clase Guia generada automaticamente para hibernate y poder usarla contra la
+ * BD
  *
  * @author Airam
  */
@@ -56,13 +58,31 @@ public class Guia implements Serializable {
     @OneToMany(mappedBy = "guia")
     private Set<Turno> turnos = new HashSet<Turno>();
 
+    /**
+     * Constructor vacio de la clase
+     */
     public Guia() {
     }
 
+    /**
+     * Constructor con unico parametro de la clase
+     *
+     * @param idGuia -> id del guia
+     */
     public Guia(String idGuia) {
         this.idGuia = idGuia;
     }
 
+    /**
+     * Constructor parametrizado de la clase
+     *
+     * @param idGuia -> id del guia
+     * @param nombre -> nombre del guia
+     * @param apellidos -> apellidos del guia
+     * @param telefono -> tlf del guia
+     * @param email -> email del guia
+     * @param fechaAlta -> fecha de alta como guia
+     */
     public Guia(String idGuia, String nombre, String apellidos, String telefono, String email, Date fechaAlta) {
         this.idGuia = idGuia;
         this.nombre = nombre;
@@ -72,62 +92,133 @@ public class Guia implements Serializable {
         this.fechaAlta = fechaAlta;
     }
 
+    /**
+     * getter del id del guia
+     *
+     * @return id del guia
+     */
     public String getIdGuia() {
         return idGuia;
     }
 
+    /**
+     * setter del id del guia
+     *
+     * @param idGuia
+     */
     public void setIdGuia(String idGuia) {
         this.idGuia = idGuia;
     }
 
+    /**
+     * getter del nombre del guia
+     *
+     * @return nombre del guia
+     */
     public String getNombre() {
         return nombre;
     }
 
+    /**
+     * setter del nombre del guia
+     *
+     * @param nombre
+     */
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
 
+    /**
+     * getter de los apellidos del guia
+     *
+     * @return apellidos del guia
+     */
     public String getApellidos() {
         return apellidos;
     }
 
+    /**
+     * setter de los apellidos del guia
+     *
+     * @param apellidos
+     */
     public void setApellidos(String apellidos) {
         this.apellidos = apellidos;
     }
 
+    /**
+     * getter del tlf del guia
+     *
+     * @return tlf del guia
+     */
     public String getTelefono() {
         return telefono;
     }
 
+    /**
+     * setter del tlf del guia
+     *
+     * @param telefono
+     */
     public void setTelefono(String telefono) {
         this.telefono = telefono;
     }
 
+    /**
+     * getter del email del guia
+     *
+     * @return email del guia
+     */
     public String getEmail() {
         return email;
     }
 
+    /**
+     * setter del email del guia
+     *
+     * @param email
+     */
     public void setEmail(String email) {
         this.email = email;
     }
 
+    /**
+     * getter de la fecha de alta ddel guia
+     *
+     * @return fecha de alta del guia
+     */
     public Date getFechaAlta() {
         return fechaAlta;
     }
 
+    /**
+     * setter de la fecha de alta del guia
+     *
+     * @param fechaAlta
+     */
     public void setFechaAlta(Date fechaAlta) {
         this.fechaAlta = fechaAlta;
     }
 
+    /**
+     * getter del conjunto de turnos que el guia hace
+     *
+     * @return conjunto de turnos
+     */
     public Set<Turno> getTurnos() {
         return turnos;
     }
 
+    /**
+     * setter del conjunto de turnos
+     *
+     * @param turnos
+     */
     public void setTurnos(Set<Turno> turnos) {
         this.turnos = turnos;
     }
 
+    //Metodos heredados por la propia creaacion de la clase para hibernate
     @Override
     public int hashCode() {
         int hash = 0;
@@ -152,5 +243,5 @@ public class Guia implements Serializable {
     public String toString() {
         return "Modelo.Guia[ idGuia=" + idGuia + " ]";
     }
-    
+
 }
