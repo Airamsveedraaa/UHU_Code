@@ -8,6 +8,8 @@ import jakarta.persistence.Basic;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToMany;
@@ -23,6 +25,9 @@ import java.util.Set;
  */
 @Entity
 @Table(name = "CLIENTE")
+@NamedNativeQueries({
+    @NamedNativeQuery(name = "Cliente.findPorIdioma", query = "SELECT * FROM CLIENTE C WHERE C.IDIOMAPREFERIDO= :idiomaPreferido", resultClass = Cliente.class)
+})
 @NamedQueries({
     @NamedQuery(name = "Cliente.findAll", query = "SELECT c FROM Cliente c"),
     @NamedQuery(name = "Cliente.findByIdCliente", query = "SELECT c FROM Cliente c WHERE c.idCliente = :idCliente"),

@@ -7,6 +7,8 @@ import Config.HibernateUtil;
 import Modelo.Aventura;
 import Modelo.Cliente;
 import Modelo.Guia;
+import Modelo.Reserva;
+import Modelo.Turno;
 import java.util.List;
 import org.hibernate.query.Query;
 import java.util.Scanner;
@@ -37,11 +39,7 @@ public class Practica1 {
                         tr = sesion.beginTransaction();
                         Query<Guia> consultaHQL = sesion.createQuery("FROM Guia g", Guia.class);
                         List<Guia> guias = consultaHQL.getResultList();
-                        System.out.println("Guias: ");
-
-                        for (int i = 0; i < guias.size(); i++) {
-                            System.out.println("\n" + guias.get(i) + "\n");
-                        }
+                        mostrarGuias(guias);
                         tr.commit();
                     } catch (Exception e) {
                         if (tr != null) {
@@ -61,11 +59,9 @@ public class Practica1 {
                         tr = sesion.beginTransaction();
                         Query<Guia> consultaSQL = sesion.createNativeQuery("SELECT * FROM GUIA g", Guia.class);
                         List<Guia> guias = consultaSQL.getResultList();
-                        System.out.println("Guias: a");
-                        for (int i = 0; i < guias.size(); i++) {
-                            System.out.println("\n" + guias.get(i) + "\n");
-
-                        }
+                        mostrarGuias(guias);
+                        
+                        tr.commit();
                     } catch (Exception e) {
                         if (tr != null) {
                             tr.rollback();
@@ -84,11 +80,9 @@ public class Practica1 {
                         tr = sesion.beginTransaction();
                         Query<Guia> consultaNombrada = sesion.createNamedQuery("Guia.findAll", Guia.class);
                         List<Guia> guias = consultaNombrada.getResultList();
-                        System.out.println("Guias: ");
-                        for (int i = 0; i < guias.size(); i++) {
-                            System.out.println("\n" + guias.get(i) + "\n");
+                        mostrarGuias(guias);
 
-                        }
+                        tr.commit();
                     } catch (Exception e) {
                         if (tr != null) {
                             tr.rollback();
@@ -124,32 +118,212 @@ public class Practica1 {
                         }
                     }
                     break;
-                    
+
                 case 5:
-                    try{
+                    try {
                         sesion = conectarBD().openSession();
                         tr = sesion.beginTransaction();
-                        
-                        String tipo=null;
+
+                        String tipo = null;
                         Scanner scannerMetodo = new Scanner(System.in);
                         System.out.println("Dime el tipo de aventuras a mostrar: ");
                         tipo = scannerMetodo.nextLine();
-                        Query<Object[]> consulta = sesion.createNativeQuery("SELECT a.nombre,a.dificultad FROM AVENTURA a WHERE a.tipo= :tipo",Object[].class);
-                        consulta.setParameter("tipo",tipo);
+                        Query<Object[]> consulta = sesion.createNativeQuery("SELECT a.nombre,a.dificultad FROM AVENTURA a WHERE a.tipo= :tipo", Object[].class);
+                        consulta.setParameter("tipo", tipo);
                         List<Object[]> aventuras = consulta.getResultList();
                         for (int i = 0; i < aventuras.size(); i++) {
                             Object[] tupla = aventuras.get(i);
                             System.out.println(tupla[0] + "\t" + tupla[1]);
-                            
+
                         }
                         tr.commit();
-                        
-                    }catch(Exception e){
-                        if(tr != null) tr.rollback();
+
+                    } catch (Exception e) {
+                        if (tr != null) {
+                            tr.rollback();
+                        }
                         System.out.println("Error en la Query" + e.getMessage());
-                    }finally{
-                        if(sesion != null) sesion.close();
+                    } finally {
+                        if (sesion != null) {
+                            sesion.close();
+                        }
                     }
+                    break;
+
+                case 6:
+                    try {
+                        sesion = conectarBD().openSession();
+                        tr = sesion.beginTransaction();
+                        String tlf = null;
+                        Scanner scannerMetodo = new Scanner(System.in);
+                        System.out.println("Tlf del guia a buscar en la BD: ");
+                        tlf = scannerMetodo.nextLine();
+
+                        Query<Object[]> consulta = sesion.createNativeQuery("SELECT g.nombre, g.apellidos FROM GUIA g WHERE TELEFONO= :telefono", Object[].class);
+                        consulta.setParameter("telefono", tlf);
+                        List<Object[]> guias = consulta.getResultList();
+                        for (int i = 0; i < guias.size(); i++) {
+                            Object[] tupla = guias.get(i);
+                            System.out.println(tupla[0] + " , " + tupla[1]);
+
+                        }
+                        tr.commit();
+
+                    } catch (Exception e) {
+                        if (tr != null) {
+                            tr.rollback();
+                        }
+                        System.out.println("Error en la Query " + e.getMessage());
+                    } finally {
+                        if (sesion != null) {
+                            sesion.close();
+                        }
+
+                    }
+                    break;
+
+                case 7:
+                    try {
+                        sesion = conectarBD().openSession();
+                        tr = sesion.beginTransaction();
+
+                        String nomAventura = null;
+                        Scanner scannerMetodo = new Scanner(System.in);
+                        System.out.println("Nombre de la aaventura a buscar: ");
+                        nomAventura = scannerMetodo.nextLine();
+
+                        Query<Aventura> consulta = sesion.createNativeQuery("SELECT * FROM AVENTURA A WHERE A.NOMBRE= :nomAventura", Aventura.class);
+                        consulta.setParameter("nomAventura", nomAventura);
+                        Aventura aventura = (Aventura) consulta.getSingleResult();
+                        System.out.println("Informacion de la aventura: " + nomAventura);
+                        System.out.println("\nID: " + aventura.getIdAventura());
+                        System.out.println("\nDescripcion: " + aventura.getDescripcion());
+                        System.out.println("\nDificultad: " + aventura.getDificultad());
+                        System.out.println("\nTipo: " + aventura.getTipo());
+                        System.out.println("\nDuracion: " + aventura.getDuracion());
+                        System.out.println("\nEdad minima: " + aventura.getEdadMinima());
+                        System.out.println("\nPrecio: " + aventura.getPrecio());
+                        System.out.println("\nTurnos: " + aventura.getTurnos());
+
+                        tr.commit();
+                    } catch (Exception e) {
+                        if (tr != null) {
+                            tr.rollback();
+                        }
+                        System.out.println("Error en la Query " + e.getMessage());
+                    } finally {
+                        if (sesion != null) {
+                            sesion.close();
+                        }
+                    }
+                    break;
+
+                case 8:
+                    try {
+
+                        sesion = conectarBD().openSession();
+                        tr = sesion.beginTransaction();
+
+                        String idAventura = null;
+                        short capacidadTurno = 0;
+
+                        Scanner scannerMetodo = new Scanner(System.in);
+                        System.out.println("ID de la aventura: ");
+                        idAventura = scannerMetodo.nextLine();
+                        System.out.println("Capacidad minima del turno: ");
+                        capacidadTurno = (short) scannerMetodo.nextInt();
+
+                        Query<Turno> consulta = sesion.createNativeQuery("SELECT * FROM TURNO T WHERE T.IDAVENTURA= :idAventura AND T.CAPACIDAD >= :capacidadTurno", Turno.class);
+                        consulta.setParameter("idAventura", idAventura);
+                        consulta.setParameter("capacidadTurno", capacidadTurno);
+
+                        List<Turno> turnos = consulta.getResultList();
+                        for (int i = 0; i < turnos.size(); i++) {
+                            System.out.println(turnos.get(i));
+                            //PONER GETTERS PARA MOSTRAR INFO COMPLETA
+                        }
+
+                        tr.commit();
+
+                    } catch (Exception e) {
+                        if (tr != null) {
+                            tr.rollback();
+                        }
+                        System.out.println("Error en la Query " + e.getMessage());
+                    } finally {
+                        if (sesion != null) {
+                            sesion.close();
+                        }
+                    }
+                    break;
+
+                case 9:
+                    try {
+
+                        sesion = conectarBD().openSession();
+                        tr = sesion.beginTransaction();
+
+                        String estado = null;
+                        Scanner scannerMetodo = new Scanner(System.in);
+                        System.out.println("Estado de las reservas a buscar: ");
+                        estado = scannerMetodo.nextLine();
+
+                        Query<Reserva> consulta = sesion.createNamedQuery("Reserva.findByEstado", Reserva.class);
+                        consulta.setParameter("estado", estado);
+                        List<Reserva> reservas = consulta.getResultList();
+                        for (int i = 0; i < reservas.size(); i++) {
+                            System.out.println(reservas.get(i));
+
+                        }
+
+                        tr.commit();
+
+                    } catch (Exception e) {
+
+                        if (tr != null) {
+                            tr.rollback();
+                        }
+                        System.out.println("Error en la Query " + e.getMessage());
+                    } finally {
+                        if (sesion != null) {
+                            sesion.close();
+                        }
+                    }
+                    break;
+
+                case 10:
+
+                    try {
+
+                        sesion = conectarBD().openSession();
+                        tr = sesion.beginTransaction();
+
+                        String idioma = null;
+                        Scanner scannerMetodo = new Scanner(System.in);
+                        System.out.println("Idioma preferido de los clientes a buscar: ");
+                        idioma = scannerMetodo.nextLine();
+
+                        Query<Cliente> consulta = sesion.createNamedQuery("Cliente.findPorIdioma", Cliente.class);
+                        consulta.setParameter("idiomaPreferido", idioma);
+                        List<Cliente> clientes = consulta.getResultList();
+                        for (int i = 0; i < clientes.size(); i++) {
+                            System.out.println(clientes.get(i));
+
+                        }
+
+                        tr.commit();
+
+                    } catch (Exception e) {
+                        if (tr != null) {
+                            tr.rollback();
+                        }
+                        System.out.println("Error en la Query " + e.getMessage());
+                    } finally {
+                        if (sesion != null) {
+                            sesion.close();
+                        }
+                    }
+                    break;
 
             }
         } while (opcion != 0);
@@ -182,6 +356,16 @@ public class Practica1 {
         System.out.println("\n8.- Turnos de una aventura por capacidad minima");
         System.out.println("\n9.- Informacion de reservas por estado (HQL)");
         System.out.println("\n10.- Informacion de clientes por idioma preferido (SQL Nativo)");
+        System.out.println("\n0.- Salir");
         System.out.println("\nElige opcion: ");
+    }
+
+    public static void mostrarGuias(List<Guia> guias) {
+        System.out.println("Guias: ");
+        for (int i = 0; i < guias.size(); i++) {
+            System.out.println("\n" + guias.get(i) + "\n");
+
+        }
+
     }
 }
