@@ -9,7 +9,7 @@ package Practica3;
  * Clase consumidor que hara el funcionamiento de desacolar numeros mediante hilos
  * @author Airam
  */
-public class Consumidor implements Runnable {
+public class Consumidor extends Thread {
 
     private ColaLenta lacola;
 
@@ -33,7 +33,7 @@ public class Consumidor implements Runnable {
      * Método que mediante hilos desacolará números de la cola y mostrará el id del hilo y número desacolado
      */
     public void consumir() {
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 100; i++) {
             Thread h1 = Thread.currentThread();
             try {
                 System.out.println("Soy el hilo tipo B con id " + h1.threadId() + " y he desacolado el numero : " + lacola.desacola() + " de la cola.");

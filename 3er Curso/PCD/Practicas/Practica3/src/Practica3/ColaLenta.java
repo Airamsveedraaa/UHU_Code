@@ -16,19 +16,22 @@ public class ColaLenta implements ICola {
     private int capacidad;
     private int numelementos;
     private Object[] datos;
+    private CanvasCola canvas;
 
     /**
      * Constructor parametrizado de la clase cola
      *
-     * @param elementos -> número de elementos que pueden almacenarse en el array
+     * @param elementos -> número de elementos que pueden almacenarse en el
+     * array
      */
-    public ColaLenta(int elementos) {
+    public ColaLenta(int elementos, CanvasCola canvas) {
 
         this.capacidad = elementos;
         this.datos = new Object[this.capacidad];
         this.head = 0;
         this.tail = 0;
         this.numelementos = 0;
+        this.canvas = canvas;
     }
 
     /**
@@ -44,7 +47,7 @@ public class ColaLenta implements ICola {
     /**
      * Método sincronizado para pruebas que intenta acolar un número en la cola
      * esperando retardos de 100 ms entre operaciones.
-     * 
+     *
      * @param elemento -> Objeto a acolar en la cola
      * @throws Exception si la cola esta llena lanza excepción
      */
@@ -52,24 +55,27 @@ public class ColaLenta implements ICola {
     public synchronized void acola(Object elemento) throws Exception {
 
         if (colallena()) {
+            canvas.avisa("COLA LLENA");
             throw new Exception("Cola llena");
         } else {
             this.datos[this.tail] = elemento;
             Thread.sleep(100);
-            
+
             this.numelementos++;
             Thread.sleep(100);
-            
+
             this.tail = (this.tail + 1) % this.capacidad;
             Thread.sleep(100);
+
+            canvas.representar(this.datos, this.head, this.tail, this.numelementos);
 
         }
 
     }
 
     /**
-     * Método sincronizado para pruebas que intenta desacolar un número de la cola
-     * esperando retardos de 100 ms entre operaciones
+     * Método sincronizado para pruebas que intenta desacolar un número de la
+     * cola esperando retardos de 100 ms entre operaciones
      *
      * @return el Objeto que se ha desacolado de la cola
      * @throws Exception si la cola esta vacia lanza excepción
@@ -79,6 +85,7 @@ public class ColaLenta implements ICola {
 
         Object devolver;
         if (colavacia()) {
+            canvas.avisa("COLA VACIA");
             throw new Exception("Cola vacia");
         } else {
             devolver = this.datos[this.head];
@@ -92,6 +99,8 @@ public class ColaLenta implements ICola {
 
             this.numelementos--;
             Thread.sleep(100);
+            
+            canvas.representar(this.datos, this.head, this.tail, this.numelementos);
 
         }
 

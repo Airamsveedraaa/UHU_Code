@@ -38,8 +38,8 @@ public class Productor extends Thread {
         Random r = new Random(System.currentTimeMillis());
         Thread h1 = Thread.currentThread();
 
-        for (int i = 0; i < 10; i++) {
-            float num = r.nextFloat();
+        for (int i = 0; i < 101; i++) {
+            float num = r.nextFloat(0,100);
             try {
                 lacola.acola(num);
                 System.out.println("Soy el hilo tipo A con id " + h1.threadId() + " y he introducido el numero : " + num + " en la cola.");

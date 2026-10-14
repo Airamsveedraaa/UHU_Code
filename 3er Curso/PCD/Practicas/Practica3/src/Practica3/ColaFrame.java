@@ -7,15 +7,16 @@ package Practica3;
 import java.awt.Color;
 
 /**
+ * Clase principal que hará uso de la cola así como el Frame y Canvas
  *
  * @author Airam
  */
-public class ClaseP3APP extends java.awt.Frame {
+public class ColaFrame extends java.awt.Frame {
 
     /**
      * Creates new form ClaseP3APP
      */
-    public ClaseP3APP() {
+    public ColaFrame() {
         initComponents();
     }
 
@@ -57,23 +58,40 @@ public class ClaseP3APP extends java.awt.Frame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
+    public static void main(String args[]) throws InterruptedException {
 
-        int alto=400;
-        int ancho=600;
-       ClaseP3APP frame = new ClaseP3APP();
-       frame.setSize(ancho,alto);
-       frame.setTitle("Practica 3");
-       frame.setBackground(Color.blue);
-       frame.setLocation(100,50);
-       
-       ElCanvas cv = new ElCanvas(ancho,alto);
-       frame.add(cv);
-       
-       
-       frame.setVisible(true);
+        int alto = 1080;
+        int ancho = 1920;
+        int capacidad = 10;
+
+        ColaFrame frame = new ColaFrame();
+        frame.setSize(ancho, alto);
+        frame.setTitle("Practica 3: Cola Sincronizada");
+        frame.setBackground(Color.CYAN);
+        frame.setLocation(1, 1);
+
+        CanvasCola cv = new CanvasCola(capacidad);
+        frame.add(cv);
+        frame.setVisible(true);
+
+        ColaLenta cola = new ColaLenta(capacidad, cv);
+
+        Productor p = new Productor(cola);
+        Productor p2 = new Productor(cola);
+
+        Consumidor c = new Consumidor(cola);
+
+        p.start();
+        p2.start();
+        c.start();
+        p.join();
+        c.join();
+        p2.join();
+        
+        Thread.sleep(5000);
+        System.exit(0);
+
     }
-
 }
 
 
