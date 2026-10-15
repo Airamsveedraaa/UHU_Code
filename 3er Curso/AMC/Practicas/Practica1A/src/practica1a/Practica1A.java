@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package practica1a;
 
 import java.util.ArrayList;
@@ -41,10 +37,10 @@ public class Practica1A {
         ParPuntos minimos1 = exhaustivo(puntos);
         ParPuntos minimos2 = exhaustivoMejorado(puntos);
 
-        System.out.println("La distancia minima es aquella entre los puntos: " + minimos1.getP1() + " y " + minimos1.getP2());
+        System.out.println("La distancia minima (con el exhaustivo) es aquella entre los puntos: " + minimos1.getP1() + " y " + minimos1.getP2());
         System.out.println("Con una distancia de: " + minimos1.getP1().distancia(minimos1.getP2()) + " unidades");
 
-        System.out.println("La distancia minima es aquella entre los puntos: " + minimos2.getP1() + " y " + minimos2.getP2());
+        System.out.println("La distancia minima (con el mejorado) es aquella entre los puntos: " + minimos2.getP1() + " y " + minimos2.getP2());
         System.out.println("Con una distancia de: " + minimos2.getP1().distancia(minimos2.getP2()) + " unidades");
     }
 

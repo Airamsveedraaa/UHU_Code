@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package practica1a;
 
 import java.util.ArrayList;
@@ -42,12 +38,14 @@ public class Algoritmos {
         if (puntos.size() < 2 || puntos == null) {
             return null;
         }
-
+        //poda cuando la distancia es mayor
         double distanciaMin = Double.MAX_VALUE;
         ParPuntos minimos = new ParPuntos(puntos.get(0), puntos.get(1));
         heapSort(puntos);
         for (int i = 0; i < puntos.size() - 1; i++) {
             int j = i + 1;
+            
+            //continua solo si la distancia es menor a la minima q tengo en ese momento
             while (j < puntos.size() && (puntos.get(j).getX() - puntos.get(i).getX() < distanciaMin)) {
 
                 double distanciaActual = puntos.get(i).distancia(puntos.get(j));
