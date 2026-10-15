@@ -14,6 +14,10 @@ import java.util.ArrayList;
 public class Algoritmos {
 
     public static ParPuntos exhaustivo(ArrayList<Punto> puntos) {
+        if (puntos.size() < 2 || puntos == null) {
+            return null;
+        }
+
         //Distancia minima inicial a max para que se cumpla condicion
         double distanciaMin = Double.MAX_VALUE;
         //Suponemos 0 y 1 los mas cercanos inicialmente
@@ -34,6 +38,10 @@ public class Algoritmos {
     }
 
     public static ParPuntos exhaustivoMejorado(ArrayList<Punto> puntos) {
+
+        if (puntos.size() < 2 || puntos == null) {
+            return null;
+        }
 
         double distanciaMin = Double.MAX_VALUE;
         ParPuntos minimos = new ParPuntos(puntos.get(0), puntos.get(1));
