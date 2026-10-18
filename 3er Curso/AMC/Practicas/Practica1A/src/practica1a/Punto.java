@@ -6,12 +6,24 @@ package practica1a;
  */
 public class Punto {
 
+    private int id;      // número del punto/ciudad tal como aparece en el fichero .tsp
     private double x;
     private double y;
 
-    public Punto(double x, double y) {
+    // Constructor completo: se usa al leer un .tsp o al generar puntos aleatorios
+    public Punto(int id, double x, double y) {
+        this.id = id;
         this.x = x;
         this.y = y;
+    }
+
+    // Constructor antiguo (sin id) para no romper el código que ya lo usa; el id queda a 0
+    public Punto(double x, double y) {
+        this(0, x, y);   // this(...) llama al otro constructor de esta misma clase
+    }
+
+    public int getId() {
+        return id;
     }
     
     public double distancia(Punto p){

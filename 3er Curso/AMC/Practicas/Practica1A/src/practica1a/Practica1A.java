@@ -34,8 +34,10 @@ public class Practica1A {
 
         }
 
-        ParPuntos minimos1 = exhaustivo(puntos);
-        ParPuntos minimos2 = exhaustivoMejorado(puntos);
+        //Hacer copia de los puntos como indica el enunciado
+        ArrayList <Punto> copia = new ArrayList<>(puntos);
+        ParPuntos minimos1 = exhaustivo(copia);
+        ParPuntos minimos2 = exhaustivoMejorado(copia);
 
         System.out.println("La distancia minima (con el exhaustivo) es aquella entre los puntos: " + minimos1.getP1() + " y " + minimos1.getP2());
         System.out.println("Con una distancia de: " + minimos1.getP1().distancia(minimos1.getP2()) + " unidades");
