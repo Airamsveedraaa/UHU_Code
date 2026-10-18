@@ -10,65 +10,41 @@ import static practica1a.Algoritmos.exhaustivoMejorado;
  * @author Airam
  * @author Laura
  */
-  
+public class Practica1A {
 
-    public class Practica1A {
+    private static int pruebas = 0;
+    private static int fallos = 0;
 
-        private static int pruebas = 0;
-        private static int fallos = 0;
-
-        /**
-         * @param args the command line arguments
-         */
-        public static void main(String[] args) {
-        System.out.println (
-                
-
-        "== Casos pequenos ==");
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String[] args) {
+        System.out.println(
+                "== Casos pequenos ==");
         probar(
-                
-
-        "2 puntos", lista(0, 0, 1, 1), true);
+                "2 puntos", lista(0, 0, 1, 1), true);
         probar(
-                
-
-        "3 puntos", lista(0, 0, 5, 5, 5.5, 5), true);
+                "3 puntos", lista(0, 0, 5, 5, 5.5, 5), true);
         probar(
-                
-
-        "4 puntos", lista(0, 0, 1, 0, 10, 10, 10, 10.5), true);
+                "4 puntos", lista(0, 0, 1, 0, 10, 10, 10, 10.5), true);
         // El par (4.9,5)-(5.1,5) queda uno a cada lado: solo lo encuentra la franja
         probar(
-                
-
-        "par que cruza la linea", lista(0, 0, 2, 8, 4.9, 5, 5.1, 5, 8, 0, 9, 9), true);
+                "par que cruza la linea", lista(0, 0, 2, 8, 4.9, 5, 5.1, 5, 8, 0, 9, 9), true);
         probar(
-                
-
-        "todos en la misma X", lista(1, 0, 1, 5, 1, 2, 1, 2.3, 1, 9, 1, 7), true);
+                "todos en la misma X", lista(1, 0, 1, 5, 1, 2, 1, 2.3, 1, 9, 1, 7), true);
         // dmin = 0 -> la franja queda vacia
         probar(
-                
+                "dos puntos repetidos", lista(0, 0, 3, 3, 7, 1, 3, 3, 9, 9), true);
 
-        "dos puntos repetidos", lista(0, 0, 3, 3, 7, 1, 3, 3, 9, 9), true);
-
-        System.out.println (
-                
-
-        "\n== Entradas no validas ==");
+        System.out.println(
+                "\n== Entradas no validas ==");
         comprobar(
-                
-
-        "null devuelve null", Algoritmos.DivideYVenceras(null) == null);
+                "null devuelve null", Algoritmos.DivideYVenceras(null) == null);
         comprobar(
-                
+                "1 punto devuelve null", Algoritmos.DivideYVenceras(lista(1, 1)) == null);
 
-        "1 punto devuelve null", Algoritmos.DivideYVenceras(lista(1, 1)) == null);
-
-        System.out.println (
-                
-
-        "\n== Aleatorios, caso medio (solo se muestran fallos) ==");
+        System.out.println(
+                "\n== Aleatorios, caso medio (solo se muestran fallos) ==");
         for (int n = 4; n <= 60; n++) {
             for (int rep = 0; rep < 20; rep++) {
                 probar("medio n=" + n, GeneradorPuntos.rellenarPuntos(n, false), false);
@@ -80,18 +56,14 @@ import static practica1a.Algoritmos.exhaustivoMejorado;
             }
         }
 
-        System.out.println (
-                
-
-        "\n== Aleatorios, peor caso (misma X) ==");
+        System.out.println(
+                "\n== Aleatorios, peor caso (misma X) ==");
         for (int n : new int[]{4, 5, 10, 200, 1500}) {
             probar("peor n=" + n, GeneradorPuntos.rellenarPuntos(n, true), true);
         }
 
-        System.out.println (
-                
-
-        "\n== Ficheros TSP ==");
+        System.out.println(
+                "\n== Ficheros TSP ==");
         for (String f : new String[]{"berlin52.tsp", "ch130.tsp", "ch150.tsp", "d493.tsp", "d657.tsp"}) {
             try {
                 probar(f, FicheroTSP.leer(f), true);
@@ -100,11 +72,8 @@ import static practica1a.Algoritmos.exhaustivoMejorado;
             }
         }
 
-        System.out.println (
-                
-    
-
-    "\n" + (pruebas - fallos) + "/" + pruebas + " pruebas correctas");
+        System.out.println(
+                "\n" + (pruebas - fallos) + "/" + pruebas + " pruebas correctas");
     }
 
     // Ejecuta los 3 algoritmos, cada uno con su propia copia, y compara las distancias
