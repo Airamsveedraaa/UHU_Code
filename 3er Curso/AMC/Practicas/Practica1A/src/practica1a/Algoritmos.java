@@ -10,7 +10,7 @@ import java.util.ArrayList;
 public class Algoritmos {
 
     public static ParPuntos exhaustivo(ArrayList<Punto> puntos) {
-        if (puntos.size() < 2 || puntos == null) {
+        if (puntos == null || puntos.size() < 2) {
             return null;
         }
 
@@ -35,7 +35,7 @@ public class Algoritmos {
 
     public static ParPuntos exhaustivoMejorado(ArrayList<Punto> puntos) {
 
-        if (puntos.size() < 2 || puntos == null) {
+        if (puntos == null || puntos.size() < 2) {
             return null;
         }
         //poda cuando la distancia es mayor
@@ -44,7 +44,7 @@ public class Algoritmos {
         heapSort(puntos);
         for (int i = 0; i < puntos.size() - 1; i++) {
             int j = i + 1;
-            
+
             //continua solo si la distancia es menor a la minima q tengo en ese momento
             while (j < puntos.size() && (puntos.get(j).getX() - puntos.get(i).getX() < distanciaMin)) {
 
@@ -59,6 +59,74 @@ public class Algoritmos {
 
         }
         return minimos;
+    }
+
+    public static ParPuntos DivideYVenceras(ArrayList<Punto> puntos) {
+
+        //Si tiene menos de 2 puntos o ningún punto devuelve null
+        if (puntos == null || puntos.size() < 2) {
+            return null;
+        }
+
+        //Ordenar por coordenada X
+        heapSort(puntos);
+
+        return DivideYVencerasRecursivo(puntos);
+    }
+
+    private static ParPuntos DivideYVencerasRecursivo(ArrayList<Punto> puntos) {
+
+        ParPuntos minimos = null;
+
+        //Caso base, 3 puntos o menos, resolver por fuerza bruta
+        if (puntos.size() <= 3) {
+            return exhaustivo(puntos);
+        } else {
+
+            //Si no entra, pasar a subdivisiones
+            int mitad = puntos.size() / 2;
+            ArrayList<Punto> izq = new ArrayList<Punto>();
+            ArrayList<Punto> der = new ArrayList<Punto>();
+
+            //Rellenar arrays de subdivisiones
+            for (int i = 0; i < mitad; i++) {
+                izq.add(puntos.get(i));
+            }
+            for (int i = mitad; i < puntos.size(); i++) {
+                der.add(puntos.get(i));
+
+            }
+
+            //Llamadas recursivas de las divisiones para obtener par minimo de ambos lados
+            ParPuntos minIzq = DivideYVencerasRecursivo(izq);
+            ParPuntos minDer = DivideYVencerasRecursivo(der);
+
+            //Quedarnos con la distancia minima de los 2 lados
+            ParPuntos minIzqDer = MenorDist(minIzq, minDer);
+            double dmin = minIzqDer.getP1().distancia(minIzqDer.getP2());
+
+            //Obtener punto medio para calculos
+            Punto medio = puntos.get(mitad);
+
+            //Construir ArrayList de los puntos de la franja
+            ArrayList<Punto> franja = new ArrayList<Punto>();
+            for (int i = 0; i < puntos.size(); i++) {
+                if ((puntos.get(i).getX() - medio.getX()) < dmin) {
+                    franja.add(puntos.get(i));
+                }
+
+            }
+
+            return minimos;
+        }
+    }
+
+    private static ParPuntos MenorDist(ParPuntos p1, ParPuntos p2) {
+
+        double dist1 = p1.getP1().distancia(p1.getP2());
+        double dist2 = p2.getP1().distancia(p2.getP2());
+
+        return dist1 < dist2 ? p1 : p2;
     }
 
     public static void heapSort(ArrayList<Punto> puntos) {
