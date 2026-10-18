@@ -111,10 +111,35 @@ public class Algoritmos {
             //Construir ArrayList de los puntos de la franja
             ArrayList<Punto> franja = new ArrayList<Punto>();
             for (int i = 0; i < puntos.size(); i++) {
-                if ((puntos.get(i).getX() - medio.getX()) < dmin) {
+                if (Math.abs(puntos.get(i).getX() - medio.getX()) < dmin) {
                     franja.add(puntos.get(i));
                 }
 
+            }
+
+            //Resolver la franja recurriendo a la estrategia del exhaustivo mejorado
+            double distanciaMin = dmin;
+            ParPuntos minFranja = null;
+            for (int i = 0; i < franja.size() - 1; i++) {
+                int j = i + 1;
+
+                //continua solo si la distancia es menor a la minima q tengo en ese momento
+                while (j < franja.size() && (franja.get(j).getX() - franja.get(i).getX() < distanciaMin)) {
+
+                    double distanciaActual = franja.get(i).distancia(franja.get(j));
+                    if (distanciaActual < distanciaMin) {
+                        distanciaMin = distanciaActual;
+                        minFranja = new ParPuntos(franja.get(i), franja.get(j));
+                    }
+                    j++;
+                }
+
+            }
+
+            if (minFranja != null) {
+                minimos = minFranja;
+            } else {
+                minimos = minIzqDer;
             }
 
             return minimos;
@@ -171,3 +196,5 @@ public class Algoritmos {
     }
 
 }
+
+
