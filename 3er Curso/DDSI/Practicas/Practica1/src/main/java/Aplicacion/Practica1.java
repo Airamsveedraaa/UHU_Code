@@ -9,12 +9,15 @@ import Modelo.Cliente;
 import Modelo.Guia;
 import Modelo.Reserva;
 import Modelo.Turno;
+import java.time.LocalDate;
+import java.time.Period;
 import java.util.List;
 import org.hibernate.query.Query;
 import java.util.Scanner;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.query.NativeQuery;
 
 /**
  * Clase principal que hace uso de los Modelos de la BD y los usa contra la BD
@@ -363,6 +366,71 @@ public class Practica1 {
                     }
                     break;
 
+                case 11:
+                    try {
+                        //Inicializacion
+                        sesion = conectarBD().openSession();
+                        tr = sesion.beginTransaction();
+                        
+                     
+                        Scanner scannerMetodo = new Scanner(System.in);
+                        String nombre,apellidos,tlf,email,idiomaPref,categoria=null;
+                        LocalDate fechaNac = null;
+                        
+                        //Buscar maximo ID 
+                        NativeQuery<String> consulta = sesion.createNativeQuery("SELECT MAX(c.id) FROM CLIENTE C", String.class);
+                        String ultimo = consulta.getSingleResult();
+                        
+                        //Pedir datos del cliente
+                        System.out.println("Nombre del cliente a insertar: ");
+                        nombre = scannerMetodo.nextLine();
+                        System.out.println("Apellidos del cliente a insertar: ");
+                        apellidos = scannerMetodo.nextLine();
+                        System.out.println("Telefono del cliente a insertar: ");
+                        tlf = scannerMetodo.nextLine();
+                        System.out.println("Email del cliente a insertar: ");
+                        email = scannerMetodo.nextLine();
+                        System.out.println("Idioma preferido del cliente a insertar: ");
+                        idiomaPref = scannerMetodo.nextLine();
+                        System.out.println("Categoria de edad del cliente a insertar :");
+                        categoria = scannerMetodo.nextLine();
+                        System.out.println("Fecha de nacimiento del cliente a insertar :");
+                        fechaNac = LocalDate.parse(scannerMetodo.nextLine());
+                        
+                        if("INFANTIL".equals(categoria)){
+                            if(Period.between(fechaNac,LocalDate.now()).getYears() > 14){
+                                throw new IllegalArgumentException("Edad no valida");
+                                
+                            }
+                        }
+                        else if ("SENIOR".equals(categoria)){
+                            if(Period.between(fechaNac, LocalDate.now()).getYears() <=65){
+                                throw new IllegalArgumentException("Edad no valida");
+                            }
+                        }
+                        else if(!fechaNac.isBefore(LocalDate.now())){
+                            throw new IllegalArgumentException("Fecha de nacimiento no valida");
+                        }
+                        
+                        //Convertir ID para generar el siguiente
+                        String numeros = ultimo.substring(2); //corto y me quedo con todo a partir del 2 caracter
+                        int valor = Integer.parseInt(numeros);
+                        int siguiente = valor+1;
+                        String siguienteID = "CL" + String.format("%03d", siguiente);
+                        Cliente cliente = new Cliente(siguienteID, nombre, apellidos, tlf, fechaNac, email, idiomaPref, categoria);
+                        
+                    } catch (Exception e) {
+                        if (tr != null) {
+                            tr.rollback();
+                        }
+                        System.out.println("Error en la Query" + e.getMessage());
+                    } finally {
+                        if (sesion != null) {
+                            sesion.close();
+                        }
+                    }
+                    break;
+
             }
         } while (opcion != 0); //Si elige la opcion 0 sale del menu automaticamente
 
@@ -370,7 +438,9 @@ public class Practica1 {
 
     /**
      * Metodo estatico para conectarnos a la base de datos mediante una sesion
-     * @return la sesion en caso favorable de conexion a la BD, en caso contrario lanza excepcion
+     *
+     * @return la sesion en caso favorable de conexion a la BD, en caso
+     * contrario lanza excepcion
      */
     public static SessionFactory conectarBD() {
         try {
@@ -401,13 +471,24 @@ public class Practica1 {
         System.out.println("\n8.- Turnos de una aventura por capacidad minima");
         System.out.println("\n9.- Informacion de reservas por estado (HQL)");
         System.out.println("\n10.- Informacion de clientes por idioma preferido (SQL Nativo)");
+        System.out.println("\n11.- Insercion de un cliente ");
+        System.out.println("\n12.- Borrado de un cliente");
+        System.out.println("\n13.- Consulta de Turnos asignados a un Guia");
+        System.out.println("\n14.- Consulta de Aventuras reservadas por un Cliente");
+        System.out.println("\n15.- Consulta de Clientes con reserva en una Aventura");
+        System.out.println("\n16.- Consulta de Reservas de un Cliente por Turno");
+        System.out.println("\n17.- Cancelar Reserva");
+        System.out.println("\n18.- Consulta de la agenda de un Guia");
+        System.out.println("\n19.- Consultar Reservas e importes de un Cliente");
+        System.out.println("\n20.- Consultar Clientes mayores de una edad");
         System.out.println("\n0.- Salir");
         System.out.println("\nElige opcion: ");
     }
 
     /**
      * Metodo estatico para mostrar los guias en los case 1,2,3
-     * @param guias -> Lista de objetos tipo guias a recorrer 
+     *
+     * @param guias -> Lista de objetos tipo guias a recorrer
      */
     public static void mostrarGuias(List<Guia> guias) {
         System.out.println("Guias: ");
