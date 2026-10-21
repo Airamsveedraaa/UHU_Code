@@ -419,6 +419,8 @@ public class Practica1 {
                         String siguienteID = "CL" + String.format("%03d", siguiente);
                         Cliente cliente = new Cliente(siguienteID, nombre, apellidos, tlf, fechaNac, email, idiomaPref, categoria);
                         
+                        sesion.persist(cliente);
+                        tr.commit();
                     } catch (Exception e) {
                         if (tr != null) {
                             tr.rollback();
@@ -430,6 +432,15 @@ public class Practica1 {
                         }
                     }
                     break;
+                    
+                case 12:
+                    try{
+                        
+                    }catch(Exception e){
+                        if(tr != null){
+                            
+                        }
+                    }
 
             }
         } while (opcion != 0); //Si elige la opcion 0 sale del menu automaticamente
