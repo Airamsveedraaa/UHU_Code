@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/AWTForms/Frame.java to edit this template
  */
-package Practica3;
+package Practica4;
 
 import java.awt.Color;
 
@@ -76,21 +76,35 @@ public class ColaFrame extends java.awt.Frame {
 
         ColaLenta cola = new ColaLenta(capacidad, cv);
 
-        Productor p = new Productor(cola);
-        Productor p2 = new Productor(cola);
+        Productor productores[] = new Productor[4];
+        for (int i = 0; i < 4; i++) {
+            productores[i] = new Productor(cola);
+
+        }
 
         Consumidor c = new Consumidor(cola);
+        for (int i = 0; i < 4; i++) {
+            productores[i].start();
 
-        p.start();
-        p2.start();
+        }
         c.start();
-        p.join();
         c.join();
-        p2.join();
-        
-        Thread.sleep(5000);
-        System.exit(0);
 
+        try {
+            for (int i = 0; i < 3; i++) {
+                synchronized (cola) {
+                    cola.notifyAll();
+                }
+                Thread.sleep(1000);
+            }
+        } catch (InterruptedException e) {
+        }
+        
+        for (int i = 0; i < 4; i++) {
+            productores[i].join();
+        }
+        
+      cv.avisa("FIN DE EJECUCION");
     }
 }
 

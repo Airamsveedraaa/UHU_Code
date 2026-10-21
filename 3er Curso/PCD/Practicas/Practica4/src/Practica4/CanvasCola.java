@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package Practica3;
+package Practica4;
 
 import java.awt.Color;
 import java.awt.Font;
@@ -38,7 +38,7 @@ public class CanvasCola extends Canvas {
         this.tail = 0;
         this.numelementos = 0;
         this.datos = new Object[this.capacidad];
-        this.mensaje = null;
+        this.mensaje = "";
         this.setSize(1920, 1080);
         this.setBackground(Color.PINK);
 

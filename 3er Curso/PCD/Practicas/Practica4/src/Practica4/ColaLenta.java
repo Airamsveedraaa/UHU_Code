@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package Practica3;
+package Practica4;
 
 /**
  * Clase ColaLenta que implementa los metodos de la interfaz ICola
@@ -10,7 +10,7 @@ package Practica3;
  * @author Airam
  */
 public class ColaLenta implements ICola {
-
+    
     private int head;
     private int tail;
     private int capacidad;
@@ -25,7 +25,7 @@ public class ColaLenta implements ICola {
      * array
      */
     public ColaLenta(int elementos, CanvasCola canvas) {
-
+        
         this.capacidad = elementos;
         this.datos = new Object[this.capacidad];
         this.head = 0;
@@ -53,24 +53,30 @@ public class ColaLenta implements ICola {
      */
     @Override
     public synchronized void acola(Object elemento) throws Exception {
-
-        if (colallena()) {
-            canvas.avisa("COLA LLENA");
-            throw new Exception("Cola llena");
-        } else {
+        
+        int intentos = 0;
+        while (colallena() && intentos < 3) {
+            wait();
+            intentos++;
+        }
+        if (!colallena()) {
             this.datos[this.tail] = elemento;
             Thread.sleep(100);
-
+            
             this.numelementos++;
             Thread.sleep(100);
-
+            
             this.tail = (this.tail + 1) % this.capacidad;
             Thread.sleep(100);
-
+            
             canvas.representar(this.datos, this.head, this.tail, this.numelementos);
-
+            notifyAll();
+        } else {
+            canvas.avisa("COLA LLENA");
+            throw new Exception("COLA LLENA");
+            
         }
-
+        
     }
 
     /**
@@ -82,28 +88,33 @@ public class ColaLenta implements ICola {
      */
     @Override
     public synchronized Object desacola() throws Exception {
-
+        
         Object devolver;
-        if (colavacia()) {
-            canvas.avisa("COLA VACIA");
-            throw new Exception("Cola vacia");
-        } else {
+        int intentos = 0;
+        while (colavacia() && intentos < 3) {
+            wait();
+            intentos++;
+        }
+        if (!colavacia()) {
             devolver = this.datos[this.head];
             Thread.sleep(100);
-
+            
             this.datos[this.head] = null;
             Thread.sleep(100);
-
+            
             this.head = (this.head + 1) % this.capacidad;
             Thread.sleep(100);
-
+            
             this.numelementos--;
             Thread.sleep(100);
             
             canvas.representar(this.datos, this.head, this.tail, this.numelementos);
-
+            notifyAll();
+        } else {
+            canvas.avisa("COLA VACIA");
+            throw new Exception("COLA VACIA");
         }
-
+        
         return devolver;
     }
 
@@ -115,7 +126,7 @@ public class ColaLenta implements ICola {
      */
     @Override
     public Object primero() throws Exception {
-
+        
         if (colavacia()) {
             throw new Exception("Cola vacia, no existe primero");
         } else {
@@ -129,7 +140,7 @@ public class ColaLenta implements ICola {
      * @return true si esta vacía, false en caso contrario
      */
     private boolean colavacia() {
-
+        
         return this.numelementos == 0;
     }
 
@@ -139,9 +150,9 @@ public class ColaLenta implements ICola {
      * @return true si esta llena, false en caso contrario
      */
     private boolean colallena() {
-
+        
         return this.numelementos == this.capacidad;
-
+        
     }
-
+    
 }
