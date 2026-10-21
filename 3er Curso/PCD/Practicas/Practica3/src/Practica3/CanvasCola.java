@@ -46,7 +46,7 @@ public class CanvasCola extends Canvas {
 
     @Override
     public void paint(Graphics g) {
-
+        /*
         Font fuente1 = new Font("Comic Sans MS", Font.BOLD, 20);
         Image img = createImage(getWidth(), getHeight());
         Graphics og = img.getGraphics();
@@ -80,6 +80,50 @@ public class CanvasCola extends Canvas {
             g.drawImage(img, 0, 0, null);
 
         }
+         */
+        
+        //Fuente e imagen
+        Font fuente1 = new Font("Comic Sans MS",Font.BOLD , 20);
+        Image img = createImage(getWidth(), getHeight());
+        
+        //graficos y fuente del grafico
+        Graphics og = img.getGraphics();
+        og.setFont(fuente1);
+        og.setColor(getBackground()); //color de fondo
+        og.fillRect(0, 0, getWidth(), getHeight()); //pintar del mismo tamaño que frame
+        
+        //titulo
+        og.setColor(Color.BLACK);
+        og.drawString("Numero de elementos en la cola: " + numelementos, 50, 50);
+        
+        //celdas
+        for (int i = 0; i < capacidad; i++) {
+            int x = 50 + (i*100);
+            if(datos[i] != null)
+            {
+                og.setColor(Color.RED);
+                og.fillRect(x, 150, 100, 50);
+                og.setColor(Color.BLACK);
+                og.drawString("" + datos[i], x, 180);
+            }
+            //dibujar celdas
+            og.setColor(Color.BLACK);
+            og.drawRect(x, 150, 100, 50);
+            
+            //HEAD Y TAIL
+            og.setColor(Color.YELLOW);
+            og.drawString("HEAD", 50 + head * 100 + 30, 230);
+            og.setColor(Color.BLUE);
+            og.drawString("TAIL", 50 + tail * 100 + 30, 130);
+            
+            //mensaje 
+            og.setColor(Color.RED);
+            og.drawString(mensaje,50,300);
+            
+        }
+        
+        g.drawImage(img, 0, 0, null);
+    
     }
 
     @Override
