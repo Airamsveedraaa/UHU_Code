@@ -82,7 +82,7 @@ public class CanvasCola extends Canvas {
             og.drawRect(x, 150, 100, 50);
 
             //HEAD Y TAIL
-            og.setColor(Color.YELLOW);
+            og.setColor(Color.BLUE);
             og.drawString("HEAD", 50 + head * 100 + 30, 230);
             og.setColor(Color.BLUE);
             og.drawString("TAIL", 50 + tail * 100 + 30, 130);
