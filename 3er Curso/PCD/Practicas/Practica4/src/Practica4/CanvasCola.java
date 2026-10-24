@@ -40,98 +40,82 @@ public class CanvasCola extends Canvas {
         this.datos = new Object[this.capacidad];
         this.mensaje = "";
         this.setSize(1920, 1080);
-        this.setBackground(Color.PINK);
+        this.setBackground(Color.CYAN);
 
     }
 
+    /**
+     * Metodo sobrecargado paint para pintar en nuestro frame un canvas con
+     * ciertas caracteristicas concretas para resolver nuestro problema
+     *
+     * @param g -> graficos sobre los que se va a pintar
+     */
     @Override
     public void paint(Graphics g) {
-        /*
+
+        //Fuente e imagen del canvas
         Font fuente1 = new Font("Comic Sans MS", Font.BOLD, 20);
         Image img = createImage(getWidth(), getHeight());
-        Graphics og = img.getGraphics();
 
-        og.setFont(fuente1);
-        og.setColor(getBackground());
-        og.fillRect(0, 0, getWidth(), getHeight());
-
-        og.setColor(Color.BLACK);
-        og.drawString("Elementos de la cola: " + numelementos, 50, 50);
-
-        for (int i = 0; i < capacidad; i++) {
-            int x = 50 + (i * 100);
-            if (datos[i] != null) {
-                og.setColor(Color.RED);
-                og.fillRect(x, 150, 100, 50);
-                og.setColor(Color.BLACK);
-                og.drawString("" + datos[i], x, 180);
-            }
-            og.setColor(Color.BLACK);
-            og.drawRect(x, 150, 100, 50);
-
-            og.setColor(Color.RED);
-            og.drawString("HEAD", 50 + head * 100 + 30, 230);
-            og.setColor(Color.BLUE);
-            og.drawString("TAIL", 50 + tail * 100 + 30, 130);
-            
-            og.setColor(Color.YELLOW);
-            og.drawString(mensaje, 50, 300);
-
-            g.drawImage(img, 0, 0, null);
-
-        }
-         */
-        
-        //Fuente e imagen
-        Font fuente1 = new Font("Comic Sans MS",Font.BOLD , 20);
-        Image img = createImage(getWidth(), getHeight());
-        
         //graficos y fuente del grafico
         Graphics og = img.getGraphics();
         og.setFont(fuente1);
         og.setColor(getBackground()); //color de fondo
         og.fillRect(0, 0, getWidth(), getHeight()); //pintar del mismo tamaño que frame
-        
+
         //titulo
         og.setColor(Color.BLACK);
         og.drawString("Numero de elementos en la cola: " + numelementos, 50, 50);
-        
-        //celdas
+
+        //celdas para pintar array
         for (int i = 0; i < capacidad; i++) {
-            int x = 50 + (i*100);
-            if(datos[i] != null)
-            {
+            int x = 50 + (i * 100); //tamaño de cada celda + offset
+            if (datos[i] != null) {
+                //Si no es null quiere decir que hay que pintar el fondo de rojo y el numero introducido
                 og.setColor(Color.RED);
                 og.fillRect(x, 150, 100, 50);
                 og.setColor(Color.BLACK);
                 og.drawString("" + datos[i], x, 180);
             }
-            //dibujar celdas
+            //dibujar celdas vacias en caso contrario
             og.setColor(Color.BLACK);
             og.drawRect(x, 150, 100, 50);
-            
+
             //HEAD Y TAIL
             og.setColor(Color.YELLOW);
             og.drawString("HEAD", 50 + head * 100 + 30, 230);
             og.setColor(Color.BLUE);
             og.drawString("TAIL", 50 + tail * 100 + 30, 130);
-            
-            //mensaje 
+
+            //mensajes de Cola llena o vacia
             og.setColor(Color.RED);
-            og.drawString(mensaje,50,300);
-            
+            og.drawString(mensaje, 50, 300);
+
         }
-        
+
+        //dibujar imagen con todo lo añadido
         g.drawImage(img, 0, 0, null);
-    
+
     }
 
+    /**
+     * Metodo sobrecargado update que llamara a paint para que realice una
+     * ejecucion concreta y no la definida por defecto
+     *
+     * @param g -> graficos utilizados para repintar
+     */
     @Override
     public void update(Graphics g) {
 
         paint(g);
     }
 
+    /**
+     * Metodo que pintara un mensaje por pantalla, en este caso los utilizados
+     * para indicar que la cola esta llena o vacia
+     *
+     * @param mensaje -> mensaje a pintar por pantalla
+     */
     public void avisa(String mensaje) {
 
         this.mensaje = mensaje;
@@ -139,6 +123,15 @@ public class CanvasCola extends Canvas {
 
     }
 
+    /**
+     * Metodo utilizado para pintar los diferentes datos en la pantalla
+     *
+     * @param buf -> array de Object[], en este caso es el que contiene los
+     * numeros a pintar
+     * @param head -> puntero a la posicion del primer elemento
+     * @param tail -> puntero a la posicion del ultimo elemento
+     * @param numele -> numero de elementos efectivos en el buffer
+     */
     public void representar(Object buf[], int head, int tail, int numele) {
 
         this.datos = buf;

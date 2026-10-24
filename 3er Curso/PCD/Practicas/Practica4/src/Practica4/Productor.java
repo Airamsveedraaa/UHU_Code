@@ -49,7 +49,7 @@ public class Productor extends Thread {
                 float num = r.nextFloat(0, 100);
                 int dormir = r.nextInt(1000, 3001);
                 lacola.acola(num);
-                System.out.println("Soy el hilo tipo A con id " + h1.threadId() + " y he introducido el numero : " + num + " en la cola.");
+                System.out.println("Soy el hilo tipo Productor con id " + h1.threadId() + " y he introducido el numero : " + num + " en la cola.");
                 Thread.sleep(dormir);
             }
         } catch (Exception e) {

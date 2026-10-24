@@ -7,7 +7,7 @@ package Practica4;
 import java.awt.Color;
 
 /**
- * Clase principal que hará uso de la cola así como el Frame y Canvas
+ * Clase principal que hará uso de la cola así como del Frame y del Canvas
  *
  * @author Airam
  */
@@ -56,42 +56,56 @@ public class ColaFrame extends java.awt.Frame {
     }//GEN-LAST:event_exitForm
 
     /**
+     * Metodo principal en el que se creara el Frame, el Canvas, la Cola y los
+     * hilos y se realizara la ejecucion de la praactica
+     *
      * @param args the command line arguments
      */
     public static void main(String args[]) throws InterruptedException {
 
+        //Datos iniciales del frame
         int alto = 1080;
         int ancho = 1920;
         int capacidad = 10;
 
-        ColaFrame frame = new ColaFrame();
+        ColaFrame frame = new ColaFrame(); //creacion del frame
         frame.setSize(ancho, alto);
-        frame.setTitle("Practica 3: Cola Sincronizada");
+        frame.setTitle("Practica 3: Cola Sincronizada"); //titulo, dimensiones y color de fondo
         frame.setBackground(Color.CYAN);
         frame.setLocation(1, 1);
 
+        //Creacion del canvas
         CanvasCola cv = new CanvasCola(capacidad);
         frame.add(cv);
         frame.setVisible(true);
 
+        //Creacion de la cola
         ColaLenta cola = new ColaLenta(capacidad, cv);
 
+        //Creacion de los hilos productores
         Productor productores[] = new Productor[4];
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < productores.length; i++) {
             productores[i] = new Productor(cola);
 
         }
 
-        Consumidor c = new Consumidor(cola);
-        for (int i = 0; i < 4; i++) {
+        Consumidor c = new Consumidor(cola); //Crear hilo consumidor
+
+        //Lanzar los hilos productores
+        for (int i = 0; i < productores.length; i++) {
             productores[i].start();
 
         }
+
+        //Lanzar hilo consumidor y esperar a que este termine su ejecucion
         c.start();
         c.join();
 
+        //Una vez termina, avisar hasta 3 veces a los productores que hayan podido quedar en ejecucion para que agoten intentos y terminen desistiendo
         try {
             for (int i = 0; i < 3; i++) {
+
+                Thread.sleep(1000);
                 synchronized (cola) {
                     cola.notifyAll();
                 }
@@ -99,12 +113,13 @@ public class ColaFrame extends java.awt.Frame {
             }
         } catch (InterruptedException e) {
         }
-        
+
+        //Esperar a finalizacion de los hilos productores
         for (int i = 0; i < 4; i++) {
             productores[i].join();
         }
-        
-      cv.avisa("FIN DE EJECUCION");
+
+        cv.avisa("FIN DE EJECUCION"); //mensaje en pantalla que indique el fin de ejecucion exitoso
     }
 }
 

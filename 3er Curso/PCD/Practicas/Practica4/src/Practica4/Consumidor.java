@@ -44,7 +44,7 @@ public class Consumidor extends Thread {
         try {
             for (int i = 0; i < 15; i++) {
                 int dormir = r.nextInt(1000, 3001);
-                System.out.println("Soy el hilo tipo B con id " + h1.threadId() + " y he sacado el numero : " + lacola.desacola() +" de la cola.");
+                System.out.println("Soy el hilo tipo Consumidor con id " + h1.threadId() + " y he sacado el numero : " + lacola.desacola() +" de la cola.");
                 Thread.sleep(dormir);
             }
         } catch (Exception e) {
