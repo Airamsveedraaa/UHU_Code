@@ -17,6 +17,7 @@ public class ColaLenta implements ICola {
     private int numelementos;
     private Object[] datos;
     private CanvasCola canvas;
+    private boolean fin;
 
     /**
      * Constructor parametrizado de la clase cola
@@ -32,6 +33,7 @@ public class ColaLenta implements ICola {
         this.tail = 0;
         this.numelementos = 0;
         this.canvas = canvas;
+        this.fin = false;
     }
 
     /**
@@ -55,12 +57,15 @@ public class ColaLenta implements ICola {
     public synchronized void acola(Object elemento) throws Exception {
 
         int intentos = 0;
-        while (colallena() && intentos < 3) {
+        while (colallena() && intentos < 3 && !fin) {
             //Mientras la cola este llena y no haya llegado a 3 intentos espera e incrementa en 1 el numero de intentos
             wait();
             intentos++;
         }
-        if (!colallena()) {
+        if (fin) {
+            //Si sale del bucle while porque el consumidor ya ha terminado, el productor deja de esperar y finaliza
+            throw new Exception("FIN, el consumidor ha terminado");
+        } else if (!colallena()) {
             //Si sale del bucle while, comprobamos si es porque hay hueco en la cola
             //de ser así, inserta el elemento
             this.datos[this.tail] = elemento;
@@ -126,6 +131,15 @@ public class ColaLenta implements ICola {
         }
 
         return devolver;
+    }
+
+    /**
+     * Metodo sincronizado que avisara a todos los metodos cuando el consumidor
+     * termine su ejecucion de que pueden terminar
+     */
+    public synchronized void finalizar() {
+        this.fin = true;
+        notifyAll();
     }
 
     /**

@@ -102,7 +102,7 @@ public class ColaFrame extends java.awt.Frame {
         c.join();
 
         //Una vez termina, avisar hasta 3 veces a los productores que hayan podido quedar en ejecucion para que agoten intentos y terminen desistiendo
-        try {
+        /*try {
             for (int i = 0; i < 3; i++) {
 
                 Thread.sleep(1000);
@@ -112,7 +112,7 @@ public class ColaFrame extends java.awt.Frame {
                 Thread.sleep(1000);
             }
         } catch (InterruptedException e) {
-        }
+        }*/ //por si acaso comentado para volver
 
         //Esperar a finalizacion de los hilos productores
         for (int i = 0; i < 4; i++) {

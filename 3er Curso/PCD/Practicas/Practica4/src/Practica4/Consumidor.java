@@ -49,6 +49,8 @@ public class Consumidor extends Thread {
             }
         } catch (Exception e) {
             System.out.println("El hilo " + this.threadId() + " desiste: " + e.getMessage());
+        } finally {
+            lacola.finalizar(); //al terminar, avisa a los productores que esperan hueco para que finalicen
         }
     }
 

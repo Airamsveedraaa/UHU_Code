@@ -77,18 +77,15 @@ public class ColaFrame extends java.awt.Frame {
         ColaLenta cola = new ColaLenta(capacidad, cv);
 
         Productor p = new Productor(cola);
-        Productor p2 = new Productor(cola);
 
         Consumidor c = new Consumidor(cola);
 
         p.start();
-        p2.start();
         c.start();
         p.join();
         c.join();
-        p2.join();
         
-        Thread.sleep(5000);
+        Thread.sleep(3000);
         System.exit(0);
 
     }

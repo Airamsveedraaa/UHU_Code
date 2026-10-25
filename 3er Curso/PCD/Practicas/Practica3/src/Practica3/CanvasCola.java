@@ -38,7 +38,7 @@ public class CanvasCola extends Canvas {
         this.tail = 0;
         this.numelementos = 0;
         this.datos = new Object[this.capacidad];
-        this.mensaje = null;
+        this.mensaje = "";
         this.setSize(1920, 1080);
         this.setBackground(Color.PINK);
 
