@@ -12,6 +12,8 @@ import Modelo.Turno;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.Period;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import org.hibernate.query.Query;
@@ -29,17 +31,16 @@ import org.hibernate.query.NativeQuery;
  * @author Airam
  */
 public class Practica1 {
+    
+    private static final Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
-
-        //Scanner para registrar la opcion elegida en el menu
-        Scanner scanner = new Scanner(System.in);
 
         int opcion = 0;
         do {
             //Invocar mostrar menu y registrar opcion
             menu();
-            opcion = scanner.nextInt();
+            opcion = Integer.parseInt(sc.nextLine());
 
             //Inicializar sesion y transaccion
             Session sesion = null;
@@ -152,9 +153,8 @@ public class Practica1 {
                         tr = sesion.beginTransaction();
 
                         String tipo = null;
-                        Scanner scannerMetodo = new Scanner(System.in);
                         System.out.println("Dime el tipo de aventuras a mostrar: ");
-                        tipo = scannerMetodo.nextLine();
+                        tipo = sc.nextLine();
                         Query<Object[]> consulta = sesion.createNativeQuery("SELECT a.nombre,a.dificultad FROM AVENTURA a WHERE a.tipo= :tipo", Object[].class);
                         consulta.setParameter("tipo", tipo);
                         List<Object[]> aventuras = consulta.getResultList();
@@ -185,9 +185,8 @@ public class Practica1 {
                         sesion = conectarBD().openSession();
                         tr = sesion.beginTransaction();
                         String tlf = null;
-                        Scanner scannerMetodo = new Scanner(System.in);
                         System.out.println("Tlf del guia a buscar en la BD: ");
-                        tlf = scannerMetodo.nextLine();
+                        tlf = sc.nextLine();
 
                         Query<Object[]> consulta = sesion.createNativeQuery("SELECT g.nombre, g.apellidos FROM GUIA g WHERE TELEFONO= :telefono", Object[].class);
                         consulta.setParameter("telefono", tlf);
@@ -221,9 +220,8 @@ public class Practica1 {
                         tr = sesion.beginTransaction();
 
                         String nomAventura = null;
-                        Scanner scannerMetodo = new Scanner(System.in);
                         System.out.println("Nombre de la aaventura a buscar: ");
-                        nomAventura = scannerMetodo.nextLine();
+                        nomAventura = sc.nextLine();
 
                         Query<Aventura> consulta = sesion.createNativeQuery("SELECT * FROM AVENTURA A WHERE A.NOMBRE= :nomAventura", Aventura.class);
                         consulta.setParameter("nomAventura", nomAventura);
@@ -263,11 +261,10 @@ public class Practica1 {
                         String idAventura = null;
                         short capacidadTurno = 0;
 
-                        Scanner scannerMetodo = new Scanner(System.in);
                         System.out.println("ID de la aventura: ");
-                        idAventura = scannerMetodo.nextLine();
+                        idAventura = sc.nextLine();
                         System.out.println("Capacidad minima del turno: ");
-                        capacidadTurno = (short) scannerMetodo.nextInt();
+                        capacidadTurno = (short) Integer.parseInt(sc.nextLine());
 
                         Query<Turno> consulta = sesion.createNativeQuery("SELECT * FROM TURNO T WHERE T.IDAVENTURA= :idAventura AND T.CAPACIDAD >= :capacidadTurno", Turno.class);
                         consulta.setParameter("idAventura", idAventura);
@@ -303,9 +300,8 @@ public class Practica1 {
                         tr = sesion.beginTransaction();
 
                         String estado = null;
-                        Scanner scannerMetodo = new Scanner(System.in);
                         System.out.println("Estado de las reservas a buscar: ");
-                        estado = scannerMetodo.nextLine();
+                        estado = sc.nextLine();
 
                         Query<Reserva> consulta = sesion.createNamedQuery("Reserva.findByEstado", Reserva.class);
                         consulta.setParameter("estado", estado);
@@ -340,9 +336,8 @@ public class Practica1 {
                         tr = sesion.beginTransaction();
 
                         String idioma = null;
-                        Scanner scannerMetodo = new Scanner(System.in);
                         System.out.println("Idioma preferido de los clientes a buscar: ");
-                        idioma = scannerMetodo.nextLine();
+                        idioma = sc.nextLine();
 
                         Query<Cliente> consulta = sesion.createNamedQuery("Cliente.findPorIdioma", Cliente.class);
                         consulta.setParameter("idiomaPreferido", idioma);
@@ -375,7 +370,6 @@ public class Practica1 {
                         sesion = conectarBD().openSession();
                         tr = sesion.beginTransaction();
 
-                        Scanner scannerMetodo = new Scanner(System.in);
                         String nombre, apellidos, tlf, email, idiomaPref, categoria = null;
                         LocalDate fechaNac = null;
 
@@ -385,19 +379,19 @@ public class Practica1 {
 
                         //Pedir datos del cliente
                         System.out.println("Nombre del cliente a insertar: ");
-                        nombre = scannerMetodo.nextLine();
+                        nombre = sc.nextLine();
                         System.out.println("Apellidos del cliente a insertar: ");
-                        apellidos = scannerMetodo.nextLine();
+                        apellidos = sc.nextLine();
                         System.out.println("Telefono del cliente a insertar: ");
-                        tlf = scannerMetodo.nextLine();
+                        tlf = sc.nextLine();
                         System.out.println("Email del cliente a insertar: ");
-                        email = scannerMetodo.nextLine();
+                        email = sc.nextLine();
                         System.out.println("Idioma preferido del cliente a insertar: ");
-                        idiomaPref = scannerMetodo.nextLine();
+                        idiomaPref = sc.nextLine();
                         System.out.println("Categoria de edad del cliente a insertar :");
-                        categoria = scannerMetodo.nextLine();
+                        categoria = sc.nextLine();
                         System.out.println("Fecha de nacimiento del cliente a insertar :");
-                        fechaNac = LocalDate.parse(scannerMetodo.nextLine());
+                        fechaNac = LocalDate.parse(sc.nextLine());
 
                         //Comprobaciones
                         if (!fechaNac.isBefore(LocalDate.now())) {
@@ -409,7 +403,7 @@ public class Practica1 {
 
                             }
                         } else if ("SENIOR".equals(categoria)) {
-                            if (Period.between(fechaNac, LocalDate.now()).getYears() <= 65) {
+                            if (Period.between(fechaNac, LocalDate.now()).getYears() < 65) {
                                 throw new IllegalArgumentException("Edad no valida");
                             }
                         }
@@ -442,12 +436,11 @@ public class Practica1 {
 
                         //Inicializacion y pedir email
                         String email = "";
-                        Scanner scannerMetodo = new Scanner(System.in);
                         sesion = conectarBD().openSession();
                         tr = sesion.beginTransaction();
 
                         System.out.println("Email del cliente a eliminar del sistema: ");
-                        email = scannerMetodo.nextLine();
+                        email = sc.nextLine();
 
                         //Buscar cliente
                         Query<Cliente> consulta = sesion.createNamedQuery("Cliente.findByEmail", Cliente.class);
@@ -489,10 +482,9 @@ public class Practica1 {
                         tr = sesion.beginTransaction();
 
                         String email = "";
-                        Scanner scannerMetodo = new Scanner(System.in);
 
                         System.out.println("Email del guia a buscar: ");
-                        email = scannerMetodo.nextLine();
+                        email = sc.nextLine();
 
                         //Obtener guia y sus hashsets
                         Query<Guia> consulta = sesion.createNamedQuery("Guia.findByEmail", Guia.class);
@@ -547,10 +539,9 @@ public class Practica1 {
                         tr = sesion.beginTransaction();
 
                         String email = "";
-                        Scanner scannerMetodo = new Scanner(System.in);
 
                         System.out.println("Email del cliente a buscar: ");
-                        email = scannerMetodo.nextLine();
+                        email = sc.nextLine();
 
                         Query<Cliente> consulta = sesion.createNamedQuery("Cliente.findByEmail", Cliente.class);
                         consulta.setParameter("email", email);
@@ -609,10 +600,9 @@ public class Practica1 {
                         tr = sesion.beginTransaction();
 
                         String nomAventura = "";
-                        Scanner scannerMetodo = new Scanner(System.in);
 
                         System.out.println("Nombre de la aventura: ");
-                        nomAventura = scannerMetodo.nextLine();
+                        nomAventura = sc.nextLine();
 
                         Query<Aventura> consulta = sesion.createNamedQuery("Aventura.findByNombre", Aventura.class);
                         consulta.setParameter("nombre", nomAventura);
@@ -672,13 +662,12 @@ public class Practica1 {
                         tr = sesion.beginTransaction();
 
                         String idCl, idTr = "";
-                        Scanner scannerMetodo = new Scanner(System.in);
 
                         System.out.println("Id del cliente que va a reservar: ");
-                        idCl = scannerMetodo.nextLine();
+                        idCl = sc.nextLine();
 
                         System.out.println("Id del turno en el que se va a reservar: ");
-                        idTr = scannerMetodo.nextLine();
+                        idTr = sc.nextLine();
 
                         //Comprobar que el cliente no tiene reservas en ese turno
                         Query<Cliente> consulta = sesion.createNamedQuery("Cliente.findByIdCliente", Cliente.class);
@@ -780,13 +769,12 @@ public class Practica1 {
                         tr = sesion.beginTransaction();
 
                         String idCl, idTr = "";
-                        Scanner scannerMetodo = new Scanner(System.in);
 
                         System.out.println("Id del cliente cuya reserva se va a cancelar: ");
-                        idCl = scannerMetodo.nextLine();
+                        idCl = sc.nextLine();
 
                         System.out.println("Id del turno al que pertenece la reserva a cancelar: ");
-                        idTr = scannerMetodo.nextLine();
+                        idTr = sc.nextLine();
 
                         //Ver si existe cliente o turno
                         Query<Cliente> consulta = sesion.createNamedQuery("Cliente.findByIdCliente", Cliente.class);
@@ -828,7 +816,7 @@ public class Practica1 {
                             aCancelar.setEstado("CANCELADA");
 
                             tr.commit();
-                            System.out.println("Reserva canceladaa");
+                            System.out.println("Reserva cancelada");
                         }
 
                     } catch (Exception e) {
@@ -841,6 +829,165 @@ public class Practica1 {
                             sesion.close();
                         }
                     }
+                    break;
+
+                case 18:
+
+                    try {
+
+                        sesion = conectarBD().openSession();
+                        tr = sesion.beginTransaction();
+
+                        String email = "";
+
+                        System.out.println("Email del guiaa a consultar su agenda: ");
+                        email = sc.nextLine();
+
+                        Query<Object[]> consulta = sesion.createQuery("SELECT a.nombre, t.fechaHora,a.duracion FROM Turno t JOIN t.aventura a WHERE t.guia.email =:email ORDER BY t.fechaHora", Object[].class);
+                        consulta.setParameter("email", email);
+
+                        List<Object[]> tuplas = consulta.getResultList();
+
+                        List<Guia> guias = sesion.createNamedQuery("Guia.findByEmail", Guia.class).setParameter("email", email).getResultList();
+                        if (guias.isEmpty()) {
+                            throw new IllegalArgumentException("No existe guia con ese email");
+
+                        }
+                        if (tuplas.isEmpty()) {
+                            System.out.println("El guia no tiene turnos asignados");
+                        } else {
+
+                            System.out.println("Agenda del guia con email " + email);
+                            for (Object[] tupla : tuplas) {
+                                String nombre = (String) tupla[0];
+                                LocalDateTime inicio = (LocalDateTime) tupla[1];
+                                short duracion = (Short) tupla[2];
+                                LocalDateTime fin = inicio.plusMinutes(duracion);
+                                System.out.println(nombre + "\t" + inicio + "\t" + fin.toLocalTime());
+                            }
+                        }
+
+                        tr.commit();
+
+                    } catch (Exception e) {
+                        if (tr != null) {
+                            tr.rollback();
+                        }
+                        System.out.println("Error en la Query" + e.getMessage());
+                    } finally {
+                        if (sesion != null) {
+                            sesion.close();
+                        }
+                    }
+
+                    break;
+
+                case 19:
+
+                    try {
+
+                        sesion = conectarBD().openSession();
+                        tr = sesion.beginTransaction();
+
+                        String idCl = "";
+
+                        System.out.println("Id del cliente a ver sus reservas e importes: ");
+                        idCl = sc.nextLine();
+
+                        Query<Cliente> consulta = sesion.createNamedQuery("Cliente.findByIdCliente", Cliente.class);
+                        consulta.setParameter("idCliente", idCl);
+
+                        List<Cliente> clientes = consulta.getResultList();
+
+                        if (clientes.isEmpty()) {
+                            throw new IllegalArgumentException("No existen clientes con ese id");
+                        } else {
+
+                            Cliente cliente = clientes.get(0);
+                            Set<Reserva> reservas = cliente.getReservas();
+
+                            int activas = 0;
+
+                            System.out.println("Informacion de las reservas del cliente con id " + idCl);
+
+                            for (Reserva reserva : reservas) {
+
+                                if (!"CANCELADA".equals(reserva.getEstado())) {
+                                    System.out.println(reserva.getTurno().getAventura().getNombre() + "\t"
+                                            + reserva.getTurno().getFechaHora() + "\t"
+                                            + reserva.getImporte());
+                                    activas++;
+                                }
+
+                            }
+                            if (activas == 0) {
+                                System.out.println("El cliente no tiene reservas activas");
+                            }
+
+                            tr.commit();
+                        }
+
+                    } catch (Exception e) {
+                        if (tr != null) {
+                            tr.rollback();
+                        }
+                        System.out.println("Error en la Query" + e.getMessage());
+                    } finally {
+                        if (sesion != null) {
+                            sesion.close();
+                        }
+                    }
+
+                    break;
+
+                case 20:
+
+                    try {
+
+                        sesion = conectarBD().openSession();
+                        tr = sesion.beginTransaction();
+
+                        int edad = 0;
+
+                        System.out.println("Edad minima de los clientes a imprimir: ");
+                        edad = Integer.parseInt(sc.nextLine());
+
+                        LocalDate tope = LocalDate.now().minusYears(edad + 1);
+
+                        Query<Cliente> consulta = sesion.createNativeQuery("SELECT * FROM CLIENTE C WHERE C.FECHANACIMIENTO <=:tope", Cliente.class);
+                        consulta.setParameter("tope", tope);
+
+                        List<Cliente> clientes = consulta.getResultList();
+
+                        if (clientes.isEmpty()) {
+                            throw new IllegalArgumentException("No existen clientes mayores a esa edad");
+                        }
+
+                        System.out.println("Informacion de los clientes mayores de " + edad + " años");
+                        for (Cliente cliente : clientes) {
+                            System.out.println(cliente.getNombre() + "\t"
+                                    + cliente.getApellidos() + "\t"
+                                    + cliente.getIdCliente() + "\t"
+                                    + cliente.getCategoria() + "\t"
+                                    + cliente.getFechaNacimiento() + "\t"
+                                    + cliente.getEmail() + "\t"
+                                    + cliente.getIdiomaPreferido() + "\t"
+                                    + cliente.getTelefono());
+                        }
+
+                        tr.commit();
+
+                    } catch (Exception e) {
+                        if (tr != null) {
+                            tr.rollback();
+                        }
+                        System.out.println("Error en la Query" + e.getMessage());
+                    } finally {
+                        if (sesion != null) {
+                            sesion.close();
+                        }
+                    }
+
                     break;
             }
         } while (opcion != 0); //Si elige la opcion 0 sale del menu automaticamente
