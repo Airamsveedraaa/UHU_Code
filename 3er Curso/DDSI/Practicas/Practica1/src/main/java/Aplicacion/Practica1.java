@@ -10,6 +10,7 @@ import Modelo.Guia;
 import Modelo.Reserva;
 import Modelo.Turno;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.Period;
 import java.util.HashSet;
 import java.util.List;
@@ -378,7 +379,7 @@ public class Practica1 {
                         String nombre, apellidos, tlf, email, idiomaPref, categoria = null;
                         LocalDate fechaNac = null;
 
-                        //Buscar maximo ID 
+                        //Buscar maximo ID
                         NativeQuery<String> consulta = sesion.createNativeQuery("SELECT MAX(C.idCliente) FROM CLIENTE C", String.class);
                         String ultimo = consulta.getSingleResult();
 
@@ -448,7 +449,7 @@ public class Practica1 {
                         System.out.println("Email del cliente a eliminar del sistema: ");
                         email = scannerMetodo.nextLine();
 
-                        //Buscar cliente 
+                        //Buscar cliente
                         Query<Cliente> consulta = sesion.createNamedQuery("Cliente.findByEmail", Cliente.class);
                         consulta.setParameter("email", email);
 
@@ -663,6 +664,184 @@ public class Practica1 {
 
                     break;
 
+                case 16:
+
+                    try {
+
+                        sesion = conectarBD().openSession();
+                        tr = sesion.beginTransaction();
+
+                        String idCl, idTr = "";
+                        Scanner scannerMetodo = new Scanner(System.in);
+
+                        System.out.println("Id del cliente que va a reservar: ");
+                        idCl = scannerMetodo.nextLine();
+
+                        System.out.println("Id del turno en el que se va a reservar: ");
+                        idTr = scannerMetodo.nextLine();
+
+                        //Comprobar que el cliente no tiene reservas en ese turno
+                        Query<Cliente> consulta = sesion.createNamedQuery("Cliente.findByIdCliente", Cliente.class);
+                        consulta.setParameter("idCliente", idCl);
+
+                        List<Cliente> clientes = consulta.getResultList();
+
+                        if (clientes.isEmpty()) {
+                            throw new IllegalArgumentException("No existe ningun cliente con ese id");
+                        }
+
+                        //Buscar el turno
+                        Query<Turno> consulta2 = sesion.createNamedQuery("Turno.findByIdTurno", Turno.class);
+                        consulta2.setParameter("idTurno", idTr);
+
+                        List<Turno> turnos = consulta2.getResultList();
+
+                        if (turnos.isEmpty()) {
+                            throw new IllegalArgumentException("No existe ningun turno con ese id");
+                        }
+
+                        Cliente cliente = clientes.get(0);
+                        Turno turno = turnos.get(0);
+                        Aventura aventura = turno.getAventura();
+
+                        Set<Reserva> reservas = clientes.get(0).getReservas();
+                        boolean tiene = false;
+
+                        for (Reserva reserva : reservas) {
+                            if (idTr.equals(reserva.getTurno().getIdTurno())) {
+                                tiene = true;
+                            }
+                        }
+
+                        if (tiene) {
+                            System.out.println("El cliente ya tiene reservas para ese turno");
+                        } else {
+
+                            LocalDateTime fechaH = LocalDateTime.now();
+
+                            //R6
+                            if (!fechaH.isBefore(turno.getFechaHora())) {
+                                throw new IllegalArgumentException("R6: El turno ya ha comenzado");
+                            }
+
+                            //R7
+                            int edad = Period.between(cliente.getFechaNacimiento(), turno.getFechaHora().toLocalDate()).getYears();
+
+                            if (edad < aventura.getEdadMinima()) {
+                                throw new IllegalArgumentException("R7: el cliente no tiene la edad minima");
+                            }
+
+                            //R8
+                            int confirmadas = 0;
+
+                            for (Reserva reserva : turno.getReservas()) {
+                                if ("CONFIRMADA".equals(reserva.getEstado())) {
+                                    confirmadas++;
+                                }
+                            }
+
+                            if (confirmadas >= turno.getCapacidad()) {
+                                throw new IllegalArgumentException("R8: Supera la capacidad del turno");
+                            }
+
+                            //R13
+                            String ultimo = sesion.createNativeQuery("SELECT MAX(r.idReserva) FROM RESERVA r", String.class).getSingleResult();
+                            int valor = (ultimo == null) ? 0 : Integer.parseInt(ultimo.substring(1));
+                            String idReserva = "R" + String.format("%04d", valor + 1);
+
+                            Reserva reserva = new Reserva(idReserva, fechaH, aventura.getPrecio(), "CONFIRMADA");
+                            reserva.setCliente(cliente);
+                            reserva.setTurno(turno);
+
+                            sesion.persist(reserva);
+                            tr.commit();
+                            System.out.println("Reserva " + idReserva + " creada");
+
+                        }
+                    } catch (Exception e) {
+                        if (tr != null) {
+                            tr.rollback();
+                        }
+                        System.out.println("Error en la Query" + e.getMessage());
+                    } finally {
+                        if (sesion != null) {
+                            sesion.close();
+                        }
+                    }
+
+                    break;
+
+                case 17:
+
+                    try {
+
+                        sesion = conectarBD().openSession();
+
+                        tr = sesion.beginTransaction();
+
+                        String idCl, idTr = "";
+                        Scanner scannerMetodo = new Scanner(System.in);
+
+                        System.out.println("Id del cliente cuya reserva se va a cancelar: ");
+                        idCl = scannerMetodo.nextLine();
+
+                        System.out.println("Id del turno al que pertenece la reserva a cancelar: ");
+                        idTr = scannerMetodo.nextLine();
+
+                        //Ver si existe cliente o turno
+                        Query<Cliente> consulta = sesion.createNamedQuery("Cliente.findByIdCliente", Cliente.class);
+                        consulta.setParameter("idCliente", idCl);
+
+                        List<Cliente> clientes = consulta.getResultList();
+
+                        if (clientes.isEmpty()) {
+                            throw new IllegalArgumentException("No existe ningun cliente con ese id");
+                        }
+
+                        //Buscar el turno
+                        Query<Turno> consulta2 = sesion.createNamedQuery("Turno.findByIdTurno", Turno.class);
+                        consulta2.setParameter("idTurno", idTr);
+
+                        List<Turno> turnos = consulta2.getResultList();
+
+                        if (turnos.isEmpty()) {
+                            throw new IllegalArgumentException("No existe ningun turno con ese id");
+                        }
+
+                        Cliente cliente = clientes.get(0);
+
+                        Turno turno = turnos.get(0);
+                        Reserva aCancelar = null;
+                        for (Reserva reserva : cliente.getReservas()) {
+                            if (idTr.equals(reserva.getTurno().getIdTurno())) {
+                                aCancelar = reserva;
+                            }
+                        }
+
+                        if (aCancelar == null) {
+                            throw new IllegalArgumentException("No existe la reserva");
+                        }
+                        if ("CANCELADA".equals(aCancelar.getEstado())) {
+                            System.out.println("La reserva ya esta cancelada");
+                            tr.rollback();
+                        } else {
+                            aCancelar.setEstado("CANCELADA");
+
+                            tr.commit();
+                            System.out.println("Reserva canceladaa");
+                        }
+
+                    } catch (Exception e) {
+                        if (tr != null) {
+                            tr.rollback();
+                        }
+                        System.out.println("Error en la Query " + e.getMessage());
+                    } finally {
+                        if (sesion != null) {
+                            sesion.close();
+                        }
+                    }
+                    break;
             }
         } while (opcion != 0); //Si elige la opcion 0 sale del menu automaticamente
 
