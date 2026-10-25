@@ -14,6 +14,7 @@ import java.time.Period;
 import java.util.List;
 import org.hibernate.query.Query;
 import java.util.Scanner;
+import java.util.Set;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -371,16 +372,15 @@ public class Practica1 {
                         //Inicializacion
                         sesion = conectarBD().openSession();
                         tr = sesion.beginTransaction();
-                        
-                     
+
                         Scanner scannerMetodo = new Scanner(System.in);
-                        String nombre,apellidos,tlf,email,idiomaPref,categoria=null;
+                        String nombre, apellidos, tlf, email, idiomaPref, categoria = null;
                         LocalDate fechaNac = null;
-                        
+
                         //Buscar maximo ID 
-                        NativeQuery<String> consulta = sesion.createNativeQuery("SELECT MAX(c.id) FROM CLIENTE C", String.class);
+                        NativeQuery<String> consulta = sesion.createNativeQuery("SELECT MAX(C.idCliente) FROM CLIENTE C", String.class);
                         String ultimo = consulta.getSingleResult();
-                        
+
                         //Pedir datos del cliente
                         System.out.println("Nombre del cliente a insertar: ");
                         nombre = scannerMetodo.nextLine();
@@ -396,31 +396,33 @@ public class Practica1 {
                         categoria = scannerMetodo.nextLine();
                         System.out.println("Fecha de nacimiento del cliente a insertar :");
                         fechaNac = LocalDate.parse(scannerMetodo.nextLine());
-                        
-                        if("INFANTIL".equals(categoria)){
-                            if(Period.between(fechaNac,LocalDate.now()).getYears() > 14){
-                                throw new IllegalArgumentException("Edad no valida");
-                                
-                            }
-                        }
-                        else if ("SENIOR".equals(categoria)){
-                            if(Period.between(fechaNac, LocalDate.now()).getYears() <=65){
-                                throw new IllegalArgumentException("Edad no valida");
-                            }
-                        }
-                        else if(!fechaNac.isBefore(LocalDate.now())){
+
+                        //Comprobaciones
+                        if (!fechaNac.isBefore(LocalDate.now())) {
                             throw new IllegalArgumentException("Fecha de nacimiento no valida");
                         }
-                        
-                        //Convertir ID para generar el siguiente
-                        String numeros = ultimo.substring(2); //corto y me quedo con todo a partir del 2 caracter
-                        int valor = Integer.parseInt(numeros);
-                        int siguiente = valor+1;
+                        if ("INFANTIL".equals(categoria)) {
+                            if (Period.between(fechaNac, LocalDate.now()).getYears() > 14) {
+                                throw new IllegalArgumentException("Edad no valida");
+
+                            }
+                        } else if ("SENIOR".equals(categoria)) {
+                            if (Period.between(fechaNac, LocalDate.now()).getYears() <= 65) {
+                                throw new IllegalArgumentException("Edad no valida");
+                            }
+                        }
+
+                        //corto y me quedo con todo a partir del 2 caracter
+                        int valor = (ultimo == null) ? 0 : Integer.parseInt(ultimo.substring(2));
+                        int siguiente = valor + 1;
                         String siguienteID = "CL" + String.format("%03d", siguiente);
                         Cliente cliente = new Cliente(siguienteID, nombre, apellidos, tlf, fechaNac, email, idiomaPref, categoria);
-                        
+
                         sesion.persist(cliente);
+
                         tr.commit();
+                        System.out.println("Cliente insertado");
+
                     } catch (Exception e) {
                         if (tr != null) {
                             tr.rollback();
@@ -432,15 +434,106 @@ public class Practica1 {
                         }
                     }
                     break;
-                    
+
                 case 12:
-                    try{
+                    try {
+
+                        //Inicializacion y pedir email
+                        String email = "";
+                        Scanner scannerMetodo = new Scanner(System.in);
+                        sesion = conectarBD().openSession();
+                        tr = sesion.beginTransaction();
+
+                        System.out.println("Email del cliente a eliminar del sistema: ");
+                        email = scannerMetodo.nextLine();
+
+                        //Buscar cliente 
+                        Query<Cliente> consulta = sesion.createNamedQuery("Cliente.findByEmail", Cliente.class);
+                        consulta.setParameter("email", email);
                         
-                    }catch(Exception e){
-                        if(tr != null){
-                            
+                        List<Cliente> clientes = consulta.getResultList();
+                        if (clientes.isEmpty()) {
+                            System.out.println("No existe ese cliente");
+                            tr.rollback();
+                        } else {
+                            try {
+                                sesion.remove(clientes.get(0));
+                                tr.commit();
+                                System.out.println("El cliente con email " + email + " ha sido eliminado");
+
+                            } catch (jakarta.persistence.PersistenceException e) {
+                                tr.rollback();
+                                System.out.println("No se puede eliminar el cliente, aun tiene reservas");
+                            }
+                        }
+                    } catch (Exception e) {
+                        if (tr != null) {
+                            tr.rollback();
+                        }
+                        System.out.println("Error en la Query" + e.getMessage());
+                    } finally {
+                        if (sesion != null) {
+                            sesion.close();
                         }
                     }
+                    break;
+
+                case 13:
+
+                    try {
+
+                        //Inicializacion
+                        sesion = conectarBD().openSession();
+                        tr = sesion.beginTransaction();
+
+                        String email = "";
+                        Scanner scannerMetodo = new Scanner(System.in);
+
+                        System.out.println("Email del guia a buscar: ");
+                        email = scannerMetodo.nextLine();
+
+                        //Obtener guia y sus hashsets
+                        Query<Guia> consulta = sesion.createNamedQuery("Guia.findByEmail", Guia.class);
+                        consulta.setParameter("email", email);
+
+                        List<Guia> guias = consulta.getResultList();
+                        
+                        if (guias.isEmpty()) {
+                            System.out.println("No existe ningun guia con ese email");
+                        } else {
+
+                            Guia guia = guias.get(0);
+                            Set<Turno> turnos = guia.getTurnos();
+
+                            System.out.println("Informacion de los turnos y nombres de aventuras asignados al guia con email " + email);
+                            
+                            if(turnos.isEmpty()) System.out.println("Este guia no tiene turnos asignados");
+                            
+                            for (Turno turno : turnos) {
+                                System.out.println(turno.getIdTurno() + "\t"
+                                        + turno.getCapacidad() + "\t"
+                                        + turno.getFechaHora() + "\t"
+                                        + turno.getAventura().getNombre());
+
+                            }
+
+                        }
+
+                        tr.commit();
+
+                    } catch (Exception e) {
+                        if (tr != null) {
+                            tr.rollback();
+                        }
+                        System.out.println("Error en la Query" + e.getMessage());
+                    } finally {
+
+                        if (sesion != null) {
+                            sesion.close();
+                        }
+                    }
+
+                    break;
 
             }
         } while (opcion != 0); //Si elige la opcion 0 sale del menu automaticamente
