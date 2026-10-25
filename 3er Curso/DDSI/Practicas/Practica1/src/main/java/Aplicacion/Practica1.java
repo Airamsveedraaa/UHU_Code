@@ -11,6 +11,7 @@ import Modelo.Reserva;
 import Modelo.Turno;
 import java.time.LocalDate;
 import java.time.Period;
+import java.util.HashSet;
 import java.util.List;
 import org.hibernate.query.Query;
 import java.util.Scanner;
@@ -450,7 +451,7 @@ public class Practica1 {
                         //Buscar cliente 
                         Query<Cliente> consulta = sesion.createNamedQuery("Cliente.findByEmail", Cliente.class);
                         consulta.setParameter("email", email);
-                        
+
                         List<Cliente> clientes = consulta.getResultList();
                         if (clientes.isEmpty()) {
                             System.out.println("No existe ese cliente");
@@ -497,7 +498,7 @@ public class Practica1 {
                         consulta.setParameter("email", email);
 
                         List<Guia> guias = consulta.getResultList();
-                        
+
                         if (guias.isEmpty()) {
                             System.out.println("No existe ningun guia con ese email");
                         } else {
@@ -506,9 +507,11 @@ public class Practica1 {
                             Set<Turno> turnos = guia.getTurnos();
 
                             System.out.println("Informacion de los turnos y nombres de aventuras asignados al guia con email " + email);
-                            
-                            if(turnos.isEmpty()) System.out.println("Este guia no tiene turnos asignados");
-                            
+
+                            if (turnos.isEmpty()) {
+                                System.out.println("Este guia no tiene turnos asignados");
+                            }
+
                             for (Turno turno : turnos) {
                                 System.out.println(turno.getIdTurno() + "\t"
                                         + turno.getCapacidad() + "\t"
@@ -528,6 +531,131 @@ public class Practica1 {
                         System.out.println("Error en la Query" + e.getMessage());
                     } finally {
 
+                        if (sesion != null) {
+                            sesion.close();
+                        }
+                    }
+
+                    break;
+
+                case 14:
+                    try {
+
+                        //Inicializacion
+                        sesion = conectarBD().openSession();
+                        tr = sesion.beginTransaction();
+
+                        String email = "";
+                        Scanner scannerMetodo = new Scanner(System.in);
+
+                        System.out.println("Email del cliente a buscar: ");
+                        email = scannerMetodo.nextLine();
+
+                        Query<Cliente> consulta = sesion.createNamedQuery("Cliente.findByEmail", Cliente.class);
+                        consulta.setParameter("email", email);
+
+                        List<Cliente> clientes = consulta.getResultList();
+
+                        if (clientes.isEmpty()) {
+                            System.out.println("No existen clientes con ese email");
+                        } else {
+
+                            Set<Reserva> reservas = clientes.get(0).getReservas();
+                            //Set para coger aventuras
+                            Set<Aventura> aventuras = new HashSet<>();
+
+                            for (Reserva reserva : reservas) {
+                                if (!"CANCELADA".equals(reserva.getEstado())) {
+                                    aventuras.add(reserva.getTurno().getAventura());
+                                }
+                            }
+
+                            if (aventuras.isEmpty()) {
+                                System.out.println("El cliente no tiene reservas activas");
+                            } else {
+                                System.out.println("Informacion de las aventuras reservadas del cliente con email: " + email);
+                                for (Aventura aventura : aventuras) {
+                                    System.out.println(aventura.getDescripcion() + "\t"
+                                            + aventura.getDificultad() + "\t"
+                                            + aventura.getIdAventura() + "\t"
+                                            + aventura.getNombre() + "\t"
+                                            + aventura.getEdadMinima() + "\t"
+                                            + aventura.getTipo() + "\t"
+                                            + aventura.getPrecio() + "\t"
+                                            + aventura.getDuracion());
+                                }
+                            }
+                        }
+                        tr.commit();
+
+                    } catch (Exception e) {
+                        if (tr != null) {
+                            tr.rollback();
+                        }
+                        System.out.println("Error en la Query" + e.getMessage());
+                    } finally {
+                        if (sesion != null) {
+                            sesion.close();
+                        }
+                    }
+                    break;
+
+                case 15:
+
+                    try {
+
+                        sesion = conectarBD().openSession();
+                        tr = sesion.beginTransaction();
+
+                        String nomAventura = "";
+                        Scanner scannerMetodo = new Scanner(System.in);
+
+                        System.out.println("Nombre de la aventura: ");
+                        nomAventura = scannerMetodo.nextLine();
+
+                        Query<Aventura> consulta = sesion.createNamedQuery("Aventura.findByNombre", Aventura.class);
+                        consulta.setParameter("nombre", nomAventura);
+
+                        List<Aventura> aventuras = consulta.getResultList();
+
+                        if (aventuras.isEmpty()) {
+                            System.out.println("No existen aventuras con ese nombre");
+                        } else {
+
+                            Set<Cliente> clientes = new HashSet<>();
+
+                            for (Turno turno : aventuras.get(0).getTurnos()) {
+                                for (Reserva reserva : turno.getReservas()) {
+                                    if (!"CANCELADA".equals(reserva.getEstado())) {
+                                        clientes.add(reserva.getCliente());
+                                    }
+                                }
+                            }
+
+                            if (clientes.isEmpty()) {
+                                System.out.println("La aventura no tiene clientes con reservas activas");
+                            } else {
+                                for (Cliente cliente : clientes) {
+                                    System.out.println(cliente.getIdCliente() + "\t"
+                                            + cliente.getNombre() + "\t"
+                                            + cliente.getApellidos() + "\t"
+                                            + cliente.getTelefono() + "\t"
+                                            + cliente.getEmail() + "\t"
+                                            + cliente.getFechaNacimiento() + "\t"
+                                            + cliente.getIdiomaPreferido() + "\t"
+                                            + cliente.getCategoria());
+                                }
+                            }
+                        }
+                        tr.commit();
+
+                    } catch (Exception e) {
+                        if (tr != null) {
+                            tr.rollback();
+                        }
+                        System.out.println("Error en la Query" + e.getMessage());
+
+                    } finally {
                         if (sesion != null) {
                             sesion.close();
                         }
