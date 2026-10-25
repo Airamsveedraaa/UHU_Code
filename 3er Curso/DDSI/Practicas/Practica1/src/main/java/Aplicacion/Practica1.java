@@ -12,8 +12,6 @@ import Modelo.Turno;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.Period;
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import org.hibernate.query.Query;
@@ -22,7 +20,6 @@ import java.util.Set;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.query.NativeQuery;
 
 /**
  * Clase principal que hace uso de los Modelos de la BD y los usa contra la BD
@@ -31,774 +28,331 @@ import org.hibernate.query.NativeQuery;
  * @author Airam
  */
 public class Practica1 {
-    
+
     private static final Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
 
         int opcion = 0;
         do {
-            //Invocar mostrar menu y registrar opcion
+            //Invocar mostrar menu y registrar opcion (si no es un numero, opcion no valida)
             menu();
-            opcion = Integer.parseInt(sc.nextLine());
+            try {
+                opcion = Integer.parseInt(sc.nextLine());
+            } catch (NumberFormatException e) {
+                opcion = -1;
+            }
+
+            if (opcion == 0) {
+                break;
+            }
 
             //Inicializar sesion y transaccion
             Session sesion = null;
             Transaction tr = null;
 
-            //Cases del menu
-            switch (opcion) {
-                case 1:
-                    //Intentar abrir sesion y transaccion y hacer la query
-                    try {
-                        sesion = conectarBD().openSession();
-                        tr = sesion.beginTransaction();
+            //Intentar abrir sesion y transaccion y ejecutar la opcion elegida
+            try {
+                sesion = conectarBD().openSession();
+                tr = sesion.beginTransaction();
+
+                //Cases del menu (cada case entre llaves para que sus variables no choquen)
+                switch (opcion) {
+                    case 1: {
                         Query<Guia> consultaHQL = sesion.createQuery("FROM Guia g", Guia.class);
-                        List<Guia> guias = consultaHQL.getResultList();
-                        mostrarGuias(guias); //para cases 1,2,3 -> muestra todos los guias
-                        tr.commit(); //commit al acabar
-                    } catch (Exception e) {
-                        //Si falla rollback y mostramos error
-                        if (tr != null) {
-                            tr.rollback();
-                        }
-                        System.out.println("Error en la consulta" + e.getMessage());
-                    } finally {
-                        //Siempre al acabar, acabe como acabe cierro sesion
-                        if (sesion != null) {
-                            sesion.close();
-                        }
+                        mostrarGuias(consultaHQL.getResultList()); //para cases 1,2,3 -> muestra todos los guias
+                        break;
                     }
-                    break;
-                case 2:
-                    //Intentar abrir sesion y transaccion y hacer la query
-                    try {
 
-                        sesion = conectarBD().openSession();
-                        tr = sesion.beginTransaction();
+                    case 2: {
                         Query<Guia> consultaSQL = sesion.createNativeQuery("SELECT * FROM GUIA g", Guia.class);
-                        List<Guia> guias = consultaSQL.getResultList();
-                        mostrarGuias(guias);//para cases 1,2,3 -> muestra todos los guias
-
-                        tr.commit();//commit al acabar
-                    } catch (Exception e) {
-                        //Si falla rollback y mostramos error
-                        if (tr != null) {
-                            tr.rollback();
-                        }
-                        System.out.println("Error en la Query " + e.getMessage());
-                    } finally {
-                        //Siempre al acabar, acabe como acabe cierro sesion
-                        if (sesion != null) {
-                            sesion.close();
-                        }
+                        mostrarGuias(consultaSQL.getResultList());
+                        break;
                     }
-                    break;
 
-                case 3:
-                    //Intentar abrir sesion y transaccion y hacer la query
-                    try {
-                        sesion = conectarBD().openSession();
-                        tr = sesion.beginTransaction();
+                    case 3: {
                         Query<Guia> consultaNombrada = sesion.createNamedQuery("Guia.findAll", Guia.class);
-                        List<Guia> guias = consultaNombrada.getResultList();
-                        mostrarGuias(guias);//para cases 1,2,3 -> muestra todos los guias
-
-                        tr.commit();//commit al acabar
-                    } catch (Exception e) {
-                        //Si falla rollback y mostramos error
-                        if (tr != null) {
-                            tr.rollback();
-                        }
-                        System.out.println("Error en la Query" + e.getMessage());
-                    } finally {
-                        //Siempre al acabar, acabe como acabe cierro sesion
-                        if (sesion != null) {
-                            sesion.close();
-                        }
+                        mostrarGuias(consultaNombrada.getResultList());
+                        break;
                     }
-                    break;
 
-                case 4:
-                    //Intentar abrir sesion y transaccion y hacer la query
-                    try {
-                        sesion = conectarBD().openSession();
-                        tr = sesion.beginTransaction();
+                    case 4: {
                         Query<Object[]> consulta = sesion.createNativeQuery("SELECT g.nombre, g.telefono FROM GUIA g ", Object[].class);
-                        List<Object[]> guias = consulta.getResultList();
-                        for (int i = 0; i < guias.size(); i++) {
-                            Object[] tupla = guias.get(i);
+                        for (Object[] tupla : consulta.getResultList()) {
                             System.out.println(tupla[0] + "\t" + tupla[1]);
-
                         }
-                        tr.commit();//commit al acabar
-                    } catch (Exception e) {
-                        //Si falla rollback y mostramos error
-                        if (tr != null) {
-                            tr.rollback();
-                        }
-                        System.out.println("Error en la Query" + e.getMessage());
-                    } finally {
-                        //Siempre al acabar, acabe como acabe cierro sesion
-                        if (sesion != null) {
-                            sesion.close();
-                        }
+                        break;
                     }
-                    break;
 
-                case 5:
-                    //Intentar abrir sesion y transaccion y hacer la query
-                    try {
-                        sesion = conectarBD().openSession();
-                        tr = sesion.beginTransaction();
-
-                        String tipo = null;
+                    case 5: {
                         System.out.println("Dime el tipo de aventuras a mostrar: ");
-                        tipo = sc.nextLine();
+                        String tipo = sc.nextLine();
+
                         Query<Object[]> consulta = sesion.createNativeQuery("SELECT a.nombre,a.dificultad FROM AVENTURA a WHERE a.tipo= :tipo", Object[].class);
                         consulta.setParameter("tipo", tipo);
-                        List<Object[]> aventuras = consulta.getResultList();
-                        for (int i = 0; i < aventuras.size(); i++) {
-                            Object[] tupla = aventuras.get(i);
+                        for (Object[] tupla : consulta.getResultList()) {
                             System.out.println(tupla[0] + "\t" + tupla[1]);
-
                         }
-                        tr.commit();//commit al acabar
-
-                    } catch (Exception e) {
-                        //Si falla rollback y mostramos error
-                        if (tr != null) {
-                            tr.rollback();
-                        }
-                        System.out.println("Error en la Query" + e.getMessage());
-                    } finally {
-                        //Siempre al acabar, acabe como acabe cierro sesion
-                        if (sesion != null) {
-                            sesion.close();
-                        }
+                        break;
                     }
-                    break;
 
-                case 6:
-                    //Intentar abrir sesion y transaccion y hacer la query
-                    try {
-                        sesion = conectarBD().openSession();
-                        tr = sesion.beginTransaction();
-                        String tlf = null;
+                    case 6: {
                         System.out.println("Tlf del guia a buscar en la BD: ");
-                        tlf = sc.nextLine();
+                        String tlf = sc.nextLine();
 
                         Query<Object[]> consulta = sesion.createNativeQuery("SELECT g.nombre, g.apellidos FROM GUIA g WHERE TELEFONO= :telefono", Object[].class);
                         consulta.setParameter("telefono", tlf);
-                        List<Object[]> guias = consulta.getResultList();
-                        for (int i = 0; i < guias.size(); i++) {
-                            Object[] tupla = guias.get(i);
+                        for (Object[] tupla : consulta.getResultList()) {
                             System.out.println(tupla[0] + " , " + tupla[1]);
-
                         }
-                        tr.commit();//commit al acabar
-
-                    } catch (Exception e) {
-                        //Si falla rollback y mostramos error
-                        if (tr != null) {
-                            tr.rollback();
-                        }
-                        System.out.println("Error en la Query " + e.getMessage());
-                    } finally {
-                        //Siempre al acabar, acabe como acabe cierro sesion
-                        if (sesion != null) {
-                            sesion.close();
-                        }
-
+                        break;
                     }
-                    break;
 
-                case 7:
-                    //Intentar abrir sesion y transaccion y hacer la query
-                    try {
-                        sesion = conectarBD().openSession();
-                        tr = sesion.beginTransaction();
-
-                        String nomAventura = null;
-                        System.out.println("Nombre de la aaventura a buscar: ");
-                        nomAventura = sc.nextLine();
+                    case 7: {
+                        System.out.println("Nombre de la aventura a buscar: ");
+                        String nomAventura = sc.nextLine();
 
                         Query<Aventura> consulta = sesion.createNativeQuery("SELECT * FROM AVENTURA A WHERE A.NOMBRE= :nomAventura", Aventura.class);
                         consulta.setParameter("nomAventura", nomAventura);
-                        Aventura aventura = (Aventura) consulta.getSingleResult();
+                        Aventura aventura = consulta.getSingleResult();
+
                         System.out.println("Informacion de la aventura: " + nomAventura);
-                        System.out.println("\nID: " + aventura.getIdAventura());
-                        System.out.println("\nDescripcion: " + aventura.getDescripcion());
-                        System.out.println("\nDificultad: " + aventura.getDificultad());
-                        System.out.println("\nTipo: " + aventura.getTipo());
-                        System.out.println("\nDuracion: " + aventura.getDuracion());
-                        System.out.println("\nEdad minima: " + aventura.getEdadMinima());
-                        System.out.println("\nPrecio: " + aventura.getPrecio());
-                        System.out.println("\nTurnos: " + aventura.getTurnos());
-
-                        tr.commit();//commit al acabar
-                    } catch (Exception e) {
-                        if (tr != null) {
-                            //Si falla rollback y mostramos error
-                            tr.rollback();
+                        mostrarAventura(aventura);
+                        System.out.println("Turnos: ");
+                        for (Turno turno : aventura.getTurnos()) {
+                            mostrarTurno(turno);
                         }
-                        System.out.println("Error en la Query " + e.getMessage());
-                    } finally {
-                        //Siempre al acabar, acabe como acabe cierro sesion
-                        if (sesion != null) {
-                            sesion.close();
-                        }
+                        break;
                     }
-                    break;
 
-                case 8:
-                    //Intentar abrir sesion y transaccion y hacer la query
-                    try {
-
-                        sesion = conectarBD().openSession();
-                        tr = sesion.beginTransaction();
-
-                        String idAventura = null;
-                        short capacidadTurno = 0;
-
+                    case 8: {
                         System.out.println("ID de la aventura: ");
-                        idAventura = sc.nextLine();
+                        String idAventura = sc.nextLine();
                         System.out.println("Capacidad minima del turno: ");
-                        capacidadTurno = (short) Integer.parseInt(sc.nextLine());
+                        short capacidadTurno = (short) Integer.parseInt(sc.nextLine());
 
                         Query<Turno> consulta = sesion.createNativeQuery("SELECT * FROM TURNO T WHERE T.IDAVENTURA= :idAventura AND T.CAPACIDAD >= :capacidadTurno", Turno.class);
                         consulta.setParameter("idAventura", idAventura);
                         consulta.setParameter("capacidadTurno", capacidadTurno);
 
-                        List<Turno> turnos = consulta.getResultList();
-                        for (int i = 0; i < turnos.size(); i++) {
-                            System.out.println(turnos.get(i));
-                            //TODO: PONER GETTERS PARA MOSTRAR INFO COMPLETA
+                        for (Turno turno : consulta.getResultList()) {
+                            mostrarTurno(turno);
                         }
-
-                        tr.commit();//commit al acabar
-
-                    } catch (Exception e) {
-                        //Si falla rollback y mostramos error
-                        if (tr != null) {
-                            tr.rollback();
-                        }
-                        System.out.println("Error en la Query " + e.getMessage());
-                    } finally {
-                        //Siempre al acabar, acabe como acabe cierro sesion
-                        if (sesion != null) {
-                            sesion.close();
-                        }
+                        break;
                     }
-                    break;
 
-                case 9:
-                    //Intentar abrir sesion y transaccion y hacer la query
-                    try {
-
-                        sesion = conectarBD().openSession();
-                        tr = sesion.beginTransaction();
-
-                        String estado = null;
+                    case 9: {
                         System.out.println("Estado de las reservas a buscar: ");
-                        estado = sc.nextLine();
+                        String estado = sc.nextLine();
 
                         Query<Reserva> consulta = sesion.createNamedQuery("Reserva.findByEstado", Reserva.class);
                         consulta.setParameter("estado", estado);
-                        List<Reserva> reservas = consulta.getResultList();
-                        for (int i = 0; i < reservas.size(); i++) {
-                            System.out.println(reservas.get(i));
-                            //TODO: PONER GETTERS PARA MOSTRAR INFO COMPLETA
-
+                        for (Reserva reserva : consulta.getResultList()) {
+                            mostrarReserva(reserva);
                         }
-
-                        tr.commit();//commit al acabar
-
-                    } catch (Exception e) {
-                        //Si falla rollback y mostramos error
-                        if (tr != null) {
-                            tr.rollback();
-                        }
-                        System.out.println("Error en la Query " + e.getMessage());
-                    } finally {
-                        //Siempre al acabar, acabe como acabe cierro sesion
-                        if (sesion != null) {
-                            sesion.close();
-                        }
+                        break;
                     }
-                    break;
 
-                case 10:
-                    //Intentar abrir sesion y transaccion y hacer la query
-                    try {
-
-                        sesion = conectarBD().openSession();
-                        tr = sesion.beginTransaction();
-
-                        String idioma = null;
+                    case 10: {
                         System.out.println("Idioma preferido de los clientes a buscar: ");
-                        idioma = sc.nextLine();
+                        String idioma = sc.nextLine();
 
                         Query<Cliente> consulta = sesion.createNamedQuery("Cliente.findPorIdioma", Cliente.class);
                         consulta.setParameter("idiomaPreferido", idioma);
-                        List<Cliente> clientes = consulta.getResultList();
-                        for (int i = 0; i < clientes.size(); i++) {
-                            System.out.println(clientes.get(i));
-                            //TODO: PONER GETTERS PARA MOSTRAR INFO COMPLETA
-
+                        for (Cliente cliente : consulta.getResultList()) {
+                            mostrarCliente(cliente);
                         }
-
-                        tr.commit();//commit al acabar
-
-                    } catch (Exception e) {
-                        //Si falla rollback y mostramos error
-                        if (tr != null) {
-                            tr.rollback();
-                        }
-                        System.out.println("Error en la Query " + e.getMessage());
-                    } finally {
-                        //Siempre al acabar, acabe como acabe cierro sesion
-                        if (sesion != null) {
-                            sesion.close();
-                        }
+                        break;
                     }
-                    break;
 
-                case 11:
-                    try {
-                        //Inicializacion
-                        sesion = conectarBD().openSession();
-                        tr = sesion.beginTransaction();
-
-                        String nombre, apellidos, tlf, email, idiomaPref, categoria = null;
-                        LocalDate fechaNac = null;
-
-                        //Buscar maximo ID
-                        NativeQuery<String> consulta = sesion.createNativeQuery("SELECT MAX(C.idCliente) FROM CLIENTE C", String.class);
-                        String ultimo = consulta.getSingleResult();
-
+                    case 11: {
                         //Pedir datos del cliente
                         System.out.println("Nombre del cliente a insertar: ");
-                        nombre = sc.nextLine();
+                        String nombre = sc.nextLine();
                         System.out.println("Apellidos del cliente a insertar: ");
-                        apellidos = sc.nextLine();
+                        String apellidos = sc.nextLine();
                         System.out.println("Telefono del cliente a insertar: ");
-                        tlf = sc.nextLine();
+                        String tlf = sc.nextLine();
                         System.out.println("Email del cliente a insertar: ");
-                        email = sc.nextLine();
+                        String email = sc.nextLine();
                         System.out.println("Idioma preferido del cliente a insertar: ");
-                        idiomaPref = sc.nextLine();
+                        String idiomaPref = sc.nextLine();
                         System.out.println("Categoria de edad del cliente a insertar :");
-                        categoria = sc.nextLine();
+                        String categoria = sc.nextLine();
                         System.out.println("Fecha de nacimiento del cliente a insertar :");
-                        fechaNac = LocalDate.parse(sc.nextLine());
+                        LocalDate fechaNac = LocalDate.parse(sc.nextLine());
 
-                        //Comprobaciones
+                        //Comprobaciones R1 y R2
                         if (!fechaNac.isBefore(LocalDate.now())) {
                             throw new IllegalArgumentException("Fecha de nacimiento no valida");
                         }
-                        if ("INFANTIL".equals(categoria)) {
-                            if (Period.between(fechaNac, LocalDate.now()).getYears() > 14) {
-                                throw new IllegalArgumentException("Edad no valida");
-
-                            }
-                        } else if ("SENIOR".equals(categoria)) {
-                            if (Period.between(fechaNac, LocalDate.now()).getYears() < 65) {
-                                throw new IllegalArgumentException("Edad no valida");
-                            }
+                        int edad = calcularEdad(fechaNac, LocalDate.now());
+                        if ("INFANTIL".equals(categoria) && edad > 14) {
+                            throw new IllegalArgumentException("Edad no valida");
+                        }
+                        if ("SENIOR".equals(categoria) && edad < 65) {
+                            throw new IllegalArgumentException("Edad no valida");
                         }
 
-                        //corto y me quedo con todo a partir del 2 caracter
-                        int valor = (ultimo == null) ? 0 : Integer.parseInt(ultimo.substring(2));
-                        int siguiente = valor + 1;
-                        String siguienteID = "CL" + String.format("%03d", siguiente);
-                        Cliente cliente = new Cliente(siguienteID, nombre, apellidos, tlf, fechaNac, email, idiomaPref, categoria);
+                        //R13
+                        String idCliente = siguienteId(sesion, "CLIENTE", "idCliente", "CL", 3);
+                        Cliente cliente = new Cliente(idCliente, nombre, apellidos, tlf, fechaNac, email, idiomaPref, categoria);
 
                         sesion.persist(cliente);
-
                         tr.commit();
-                        System.out.println("Cliente insertado");
-
-                    } catch (Exception e) {
-                        if (tr != null) {
-                            tr.rollback();
-                        }
-                        System.out.println("Error en la Query" + e.getMessage());
-                    } finally {
-                        if (sesion != null) {
-                            sesion.close();
-                        }
+                        System.out.println("Cliente " + idCliente + " insertado");
+                        break;
                     }
-                    break;
 
-                case 12:
-                    try {
-
-                        //Inicializacion y pedir email
-                        String email = "";
-                        sesion = conectarBD().openSession();
-                        tr = sesion.beginTransaction();
-
+                    case 12: {
                         System.out.println("Email del cliente a eliminar del sistema: ");
-                        email = sc.nextLine();
+                        String email = sc.nextLine();
 
-                        //Buscar cliente
-                        Query<Cliente> consulta = sesion.createNamedQuery("Cliente.findByEmail", Cliente.class);
-                        consulta.setParameter("email", email);
+                        Cliente cliente = buscarClientePorEmail(sesion, email);
 
-                        List<Cliente> clientes = consulta.getResultList();
-                        if (clientes.isEmpty()) {
-                            System.out.println("No existe ese cliente");
-                            tr.rollback();
-                        } else {
-                            try {
-                                sesion.remove(clientes.get(0));
-                                tr.commit();
-                                System.out.println("El cliente con email " + email + " ha sido eliminado");
-
-                            } catch (jakarta.persistence.PersistenceException e) {
+                        //La clave ajena salta al hacer commit, por eso el commit va dentro de este try
+                        try {
+                            sesion.remove(cliente);
+                            tr.commit();
+                            System.out.println("El cliente con email " + email + " ha sido eliminado");
+                        } catch (jakarta.persistence.PersistenceException e) {
+                            if (tr.isActive()) {
                                 tr.rollback();
-                                System.out.println("No se puede eliminar el cliente, aun tiene reservas");
                             }
+                            System.out.println("No se puede eliminar el cliente, aun tiene reservas");
                         }
-                    } catch (Exception e) {
-                        if (tr != null) {
-                            tr.rollback();
-                        }
-                        System.out.println("Error en la Query" + e.getMessage());
-                    } finally {
-                        if (sesion != null) {
-                            sesion.close();
-                        }
+                        break;
                     }
-                    break;
 
-                case 13:
-
-                    try {
-
-                        //Inicializacion
-                        sesion = conectarBD().openSession();
-                        tr = sesion.beginTransaction();
-
-                        String email = "";
-
+                    case 13: {
                         System.out.println("Email del guia a buscar: ");
-                        email = sc.nextLine();
+                        String email = sc.nextLine();
 
-                        //Obtener guia y sus hashsets
-                        Query<Guia> consulta = sesion.createNamedQuery("Guia.findByEmail", Guia.class);
-                        consulta.setParameter("email", email);
+                        Guia guia = buscarGuiaPorEmail(sesion, email);
+                        Set<Turno> turnos = guia.getTurnos();
 
-                        List<Guia> guias = consulta.getResultList();
-
-                        if (guias.isEmpty()) {
-                            System.out.println("No existe ningun guia con ese email");
-                        } else {
-
-                            Guia guia = guias.get(0);
-                            Set<Turno> turnos = guia.getTurnos();
-
-                            System.out.println("Informacion de los turnos y nombres de aventuras asignados al guia con email " + email);
-
-                            if (turnos.isEmpty()) {
-                                System.out.println("Este guia no tiene turnos asignados");
-                            }
-
-                            for (Turno turno : turnos) {
-                                System.out.println(turno.getIdTurno() + "\t"
-                                        + turno.getCapacidad() + "\t"
-                                        + turno.getFechaHora() + "\t"
-                                        + turno.getAventura().getNombre());
-
-                            }
-
+                        System.out.println("Informacion de los turnos y nombres de aventuras asignados al guia con email " + email);
+                        if (turnos.isEmpty()) {
+                            System.out.println("Este guia no tiene turnos asignados");
                         }
-
-                        tr.commit();
-
-                    } catch (Exception e) {
-                        if (tr != null) {
-                            tr.rollback();
+                        for (Turno turno : turnos) {
+                            mostrarTurno(turno);
                         }
-                        System.out.println("Error en la Query" + e.getMessage());
-                    } finally {
-
-                        if (sesion != null) {
-                            sesion.close();
-                        }
+                        break;
                     }
 
-                    break;
-
-                case 14:
-                    try {
-
-                        //Inicializacion
-                        sesion = conectarBD().openSession();
-                        tr = sesion.beginTransaction();
-
-                        String email = "";
-
+                    case 14: {
                         System.out.println("Email del cliente a buscar: ");
-                        email = sc.nextLine();
+                        String email = sc.nextLine();
 
-                        Query<Cliente> consulta = sesion.createNamedQuery("Cliente.findByEmail", Cliente.class);
-                        consulta.setParameter("email", email);
+                        Cliente cliente = buscarClientePorEmail(sesion, email);
 
-                        List<Cliente> clientes = consulta.getResultList();
-
-                        if (clientes.isEmpty()) {
-                            System.out.println("No existen clientes con ese email");
-                        } else {
-
-                            Set<Reserva> reservas = clientes.get(0).getReservas();
-                            //Set para coger aventuras
-                            Set<Aventura> aventuras = new HashSet<>();
-
-                            for (Reserva reserva : reservas) {
-                                if (!"CANCELADA".equals(reserva.getEstado())) {
-                                    aventuras.add(reserva.getTurno().getAventura());
-                                }
-                            }
-
-                            if (aventuras.isEmpty()) {
-                                System.out.println("El cliente no tiene reservas activas");
-                            } else {
-                                System.out.println("Informacion de las aventuras reservadas del cliente con email: " + email);
-                                for (Aventura aventura : aventuras) {
-                                    System.out.println(aventura.getDescripcion() + "\t"
-                                            + aventura.getDificultad() + "\t"
-                                            + aventura.getIdAventura() + "\t"
-                                            + aventura.getNombre() + "\t"
-                                            + aventura.getEdadMinima() + "\t"
-                                            + aventura.getTipo() + "\t"
-                                            + aventura.getPrecio() + "\t"
-                                            + aventura.getDuracion());
-                                }
+                        //Set para coger aventuras sin duplicados
+                        Set<Aventura> aventuras = new HashSet<>();
+                        for (Reserva reserva : cliente.getReservas()) {
+                            if (!"CANCELADA".equals(reserva.getEstado())) {
+                                aventuras.add(reserva.getTurno().getAventura());
                             }
                         }
-                        tr.commit();
-
-                    } catch (Exception e) {
-                        if (tr != null) {
-                            tr.rollback();
-                        }
-                        System.out.println("Error en la Query" + e.getMessage());
-                    } finally {
-                        if (sesion != null) {
-                            sesion.close();
-                        }
-                    }
-                    break;
-
-                case 15:
-
-                    try {
-
-                        sesion = conectarBD().openSession();
-                        tr = sesion.beginTransaction();
-
-                        String nomAventura = "";
-
-                        System.out.println("Nombre de la aventura: ");
-                        nomAventura = sc.nextLine();
-
-                        Query<Aventura> consulta = sesion.createNamedQuery("Aventura.findByNombre", Aventura.class);
-                        consulta.setParameter("nombre", nomAventura);
-
-                        List<Aventura> aventuras = consulta.getResultList();
 
                         if (aventuras.isEmpty()) {
-                            System.out.println("No existen aventuras con ese nombre");
+                            System.out.println("El cliente no tiene reservas activas");
                         } else {
-
-                            Set<Cliente> clientes = new HashSet<>();
-
-                            for (Turno turno : aventuras.get(0).getTurnos()) {
-                                for (Reserva reserva : turno.getReservas()) {
-                                    if (!"CANCELADA".equals(reserva.getEstado())) {
-                                        clientes.add(reserva.getCliente());
-                                    }
-                                }
-                            }
-
-                            if (clientes.isEmpty()) {
-                                System.out.println("La aventura no tiene clientes con reservas activas");
-                            } else {
-                                for (Cliente cliente : clientes) {
-                                    System.out.println(cliente.getIdCliente() + "\t"
-                                            + cliente.getNombre() + "\t"
-                                            + cliente.getApellidos() + "\t"
-                                            + cliente.getTelefono() + "\t"
-                                            + cliente.getEmail() + "\t"
-                                            + cliente.getFechaNacimiento() + "\t"
-                                            + cliente.getIdiomaPreferido() + "\t"
-                                            + cliente.getCategoria());
-                                }
+                            System.out.println("Informacion de las aventuras reservadas del cliente con email: " + email);
+                            for (Aventura aventura : aventuras) {
+                                mostrarAventura(aventura);
                             }
                         }
-                        tr.commit();
-
-                    } catch (Exception e) {
-                        if (tr != null) {
-                            tr.rollback();
-                        }
-                        System.out.println("Error en la Query" + e.getMessage());
-
-                    } finally {
-                        if (sesion != null) {
-                            sesion.close();
-                        }
+                        break;
                     }
 
-                    break;
+                    case 15: {
+                        System.out.println("Nombre de la aventura: ");
+                        String nomAventura = sc.nextLine();
 
-                case 16:
+                        Aventura aventura = buscarAventuraPorNombre(sesion, nomAventura);
 
-                    try {
-
-                        sesion = conectarBD().openSession();
-                        tr = sesion.beginTransaction();
-
-                        String idCl, idTr = "";
-
-                        System.out.println("Id del cliente que va a reservar: ");
-                        idCl = sc.nextLine();
-
-                        System.out.println("Id del turno en el que se va a reservar: ");
-                        idTr = sc.nextLine();
-
-                        //Comprobar que el cliente no tiene reservas en ese turno
-                        Query<Cliente> consulta = sesion.createNamedQuery("Cliente.findByIdCliente", Cliente.class);
-                        consulta.setParameter("idCliente", idCl);
-
-                        List<Cliente> clientes = consulta.getResultList();
+                        //Set para coger clientes sin duplicados
+                        Set<Cliente> clientes = new HashSet<>();
+                        for (Turno turno : aventura.getTurnos()) {
+                            for (Reserva reserva : turno.getReservas()) {
+                                if (!"CANCELADA".equals(reserva.getEstado())) {
+                                    clientes.add(reserva.getCliente());
+                                }
+                            }
+                        }
 
                         if (clientes.isEmpty()) {
-                            throw new IllegalArgumentException("No existe ningun cliente con ese id");
+                            System.out.println("La aventura no tiene clientes con reservas activas");
+                        } else {
+                            for (Cliente cliente : clientes) {
+                                mostrarCliente(cliente);
+                            }
                         }
+                        break;
+                    }
 
-                        //Buscar el turno
-                        Query<Turno> consulta2 = sesion.createNamedQuery("Turno.findByIdTurno", Turno.class);
-                        consulta2.setParameter("idTurno", idTr);
+                    case 16: {
+                        System.out.println("Id del cliente que va a reservar: ");
+                        String idCl = sc.nextLine();
+                        System.out.println("Id del turno en el que se va a reservar: ");
+                        String idTr = sc.nextLine();
 
-                        List<Turno> turnos = consulta2.getResultList();
-
-                        if (turnos.isEmpty()) {
-                            throw new IllegalArgumentException("No existe ningun turno con ese id");
-                        }
-
-                        Cliente cliente = clientes.get(0);
-                        Turno turno = turnos.get(0);
+                        Cliente cliente = buscarClientePorId(sesion, idCl);
+                        Turno turno = buscarTurnoPorId(sesion, idTr);
                         Aventura aventura = turno.getAventura();
 
-                        Set<Reserva> reservas = clientes.get(0).getReservas();
-                        boolean tiene = false;
-
-                        for (Reserva reserva : reservas) {
+                        //Comprobar que el cliente no tiene reservas en ese turno (cualquier estado)
+                        for (Reserva reserva : cliente.getReservas()) {
                             if (idTr.equals(reserva.getTurno().getIdTurno())) {
-                                tiene = true;
+                                throw new IllegalArgumentException("El cliente ya tiene reservas para ese turno");
                             }
                         }
 
-                        if (tiene) {
-                            System.out.println("El cliente ya tiene reservas para ese turno");
-                        } else {
+                        LocalDateTime fechaH = LocalDateTime.now();
 
-                            LocalDateTime fechaH = LocalDateTime.now();
-
-                            //R6
-                            if (!fechaH.isBefore(turno.getFechaHora())) {
-                                throw new IllegalArgumentException("R6: El turno ya ha comenzado");
-                            }
-
-                            //R7
-                            int edad = Period.between(cliente.getFechaNacimiento(), turno.getFechaHora().toLocalDate()).getYears();
-
-                            if (edad < aventura.getEdadMinima()) {
-                                throw new IllegalArgumentException("R7: el cliente no tiene la edad minima");
-                            }
-
-                            //R8
-                            int confirmadas = 0;
-
-                            for (Reserva reserva : turno.getReservas()) {
-                                if ("CONFIRMADA".equals(reserva.getEstado())) {
-                                    confirmadas++;
-                                }
-                            }
-
-                            if (confirmadas >= turno.getCapacidad()) {
-                                throw new IllegalArgumentException("R8: Supera la capacidad del turno");
-                            }
-
-                            //R13
-                            String ultimo = sesion.createNativeQuery("SELECT MAX(r.idReserva) FROM RESERVA r", String.class).getSingleResult();
-                            int valor = (ultimo == null) ? 0 : Integer.parseInt(ultimo.substring(1));
-                            String idReserva = "R" + String.format("%04d", valor + 1);
-
-                            Reserva reserva = new Reserva(idReserva, fechaH, aventura.getPrecio(), "CONFIRMADA");
-                            reserva.setCliente(cliente);
-                            reserva.setTurno(turno);
-
-                            sesion.persist(reserva);
-                            tr.commit();
-                            System.out.println("Reserva " + idReserva + " creada");
-
+                        //R6
+                        if (!fechaH.isBefore(turno.getFechaHora())) {
+                            throw new IllegalArgumentException("R6: El turno ya ha comenzado");
                         }
-                    } catch (Exception e) {
-                        if (tr != null) {
-                            tr.rollback();
+
+                        //R7
+                        if (calcularEdad(cliente.getFechaNacimiento(), turno.getFechaHora().toLocalDate()) < aventura.getEdadMinima()) {
+                            throw new IllegalArgumentException("R7: el cliente no tiene la edad minima");
                         }
-                        System.out.println("Error en la Query" + e.getMessage());
-                    } finally {
-                        if (sesion != null) {
-                            sesion.close();
+
+                        //R8
+                        int confirmadas = 0;
+                        for (Reserva reserva : turno.getReservas()) {
+                            if ("CONFIRMADA".equals(reserva.getEstado())) {
+                                confirmadas++;
+                            }
                         }
+                        if (confirmadas >= turno.getCapacidad()) {
+                            throw new IllegalArgumentException("R8: Supera la capacidad del turno");
+                        }
+
+                        //R13 y R9 (importe = precio actual de la aventura)
+                        String idReserva = siguienteId(sesion, "RESERVA", "idReserva", "R", 4);
+                        Reserva reserva = new Reserva(idReserva, fechaH, aventura.getPrecio(), "CONFIRMADA");
+                        reserva.setCliente(cliente);
+                        reserva.setTurno(turno);
+
+                        sesion.persist(reserva);
+                        tr.commit();
+                        System.out.println("Reserva " + idReserva + " creada");
+                        break;
                     }
 
-                    break;
-
-                case 17:
-
-                    try {
-
-                        sesion = conectarBD().openSession();
-
-                        tr = sesion.beginTransaction();
-
-                        String idCl, idTr = "";
-
+                    case 17: {
                         System.out.println("Id del cliente cuya reserva se va a cancelar: ");
-                        idCl = sc.nextLine();
-
+                        String idCl = sc.nextLine();
                         System.out.println("Id del turno al que pertenece la reserva a cancelar: ");
-                        idTr = sc.nextLine();
+                        String idTr = sc.nextLine();
 
-                        //Ver si existe cliente o turno
-                        Query<Cliente> consulta = sesion.createNamedQuery("Cliente.findByIdCliente", Cliente.class);
-                        consulta.setParameter("idCliente", idCl);
+                        Cliente cliente = buscarClientePorId(sesion, idCl);
+                        buscarTurnoPorId(sesion, idTr); //solo para comprobar que el turno existe
 
-                        List<Cliente> clientes = consulta.getResultList();
-
-                        if (clientes.isEmpty()) {
-                            throw new IllegalArgumentException("No existe ningun cliente con ese id");
-                        }
-
-                        //Buscar el turno
-                        Query<Turno> consulta2 = sesion.createNamedQuery("Turno.findByIdTurno", Turno.class);
-                        consulta2.setParameter("idTurno", idTr);
-
-                        List<Turno> turnos = consulta2.getResultList();
-
-                        if (turnos.isEmpty()) {
-                            throw new IllegalArgumentException("No existe ningun turno con ese id");
-                        }
-
-                        Cliente cliente = clientes.get(0);
-
-                        Turno turno = turnos.get(0);
                         Reserva aCancelar = null;
                         for (Reserva reserva : cliente.getReservas()) {
                             if (idTr.equals(reserva.getTurno().getIdTurno())) {
@@ -809,54 +363,30 @@ public class Practica1 {
                         if (aCancelar == null) {
                             throw new IllegalArgumentException("No existe la reserva");
                         }
+                        //R11
                         if ("CANCELADA".equals(aCancelar.getEstado())) {
                             System.out.println("La reserva ya esta cancelada");
-                            tr.rollback();
                         } else {
                             aCancelar.setEstado("CANCELADA");
-
                             tr.commit();
                             System.out.println("Reserva cancelada");
                         }
-
-                    } catch (Exception e) {
-                        if (tr != null) {
-                            tr.rollback();
-                        }
-                        System.out.println("Error en la Query " + e.getMessage());
-                    } finally {
-                        if (sesion != null) {
-                            sesion.close();
-                        }
+                        break;
                     }
-                    break;
 
-                case 18:
+                    case 18: {
+                        System.out.println("Email del guia a consultar su agenda: ");
+                        String email = sc.nextLine();
 
-                    try {
+                        buscarGuiaPorEmail(sesion, email); //solo para comprobar que el guia existe
 
-                        sesion = conectarBD().openSession();
-                        tr = sesion.beginTransaction();
-
-                        String email = "";
-
-                        System.out.println("Email del guiaa a consultar su agenda: ");
-                        email = sc.nextLine();
-
-                        Query<Object[]> consulta = sesion.createQuery("SELECT a.nombre, t.fechaHora,a.duracion FROM Turno t JOIN t.aventura a WHERE t.guia.email =:email ORDER BY t.fechaHora", Object[].class);
+                        Query<Object[]> consulta = sesion.createQuery("SELECT a.nombre, t.fechaHora, a.duracion FROM Turno t JOIN t.aventura a WHERE t.guia.email = :email ORDER BY t.fechaHora", Object[].class);
                         consulta.setParameter("email", email);
-
                         List<Object[]> tuplas = consulta.getResultList();
 
-                        List<Guia> guias = sesion.createNamedQuery("Guia.findByEmail", Guia.class).setParameter("email", email).getResultList();
-                        if (guias.isEmpty()) {
-                            throw new IllegalArgumentException("No existe guia con ese email");
-
-                        }
                         if (tuplas.isEmpty()) {
                             System.out.println("El guia no tiene turnos asignados");
                         } else {
-
                             System.out.println("Agenda del guia con email " + email);
                             for (Object[] tupla : tuplas) {
                                 String nombre = (String) tupla[0];
@@ -866,130 +396,75 @@ public class Practica1 {
                                 System.out.println(nombre + "\t" + inicio + "\t" + fin.toLocalTime());
                             }
                         }
-
-                        tr.commit();
-
-                    } catch (Exception e) {
-                        if (tr != null) {
-                            tr.rollback();
-                        }
-                        System.out.println("Error en la Query" + e.getMessage());
-                    } finally {
-                        if (sesion != null) {
-                            sesion.close();
-                        }
+                        break;
                     }
 
-                    break;
-
-                case 19:
-
-                    try {
-
-                        sesion = conectarBD().openSession();
-                        tr = sesion.beginTransaction();
-
-                        String idCl = "";
-
+                    case 19: {
                         System.out.println("Id del cliente a ver sus reservas e importes: ");
-                        idCl = sc.nextLine();
+                        String idCl = sc.nextLine();
 
-                        Query<Cliente> consulta = sesion.createNamedQuery("Cliente.findByIdCliente", Cliente.class);
-                        consulta.setParameter("idCliente", idCl);
+                        Cliente cliente = buscarClientePorId(sesion, idCl);
 
-                        List<Cliente> clientes = consulta.getResultList();
-
-                        if (clientes.isEmpty()) {
-                            throw new IllegalArgumentException("No existen clientes con ese id");
-                        } else {
-
-                            Cliente cliente = clientes.get(0);
-                            Set<Reserva> reservas = cliente.getReservas();
-
-                            int activas = 0;
-
-                            System.out.println("Informacion de las reservas del cliente con id " + idCl);
-
-                            for (Reserva reserva : reservas) {
-
-                                if (!"CANCELADA".equals(reserva.getEstado())) {
-                                    System.out.println(reserva.getTurno().getAventura().getNombre() + "\t"
-                                            + reserva.getTurno().getFechaHora() + "\t"
-                                            + reserva.getImporte());
-                                    activas++;
-                                }
-
+                        int activas = 0;
+                        System.out.println("Informacion de las reservas del cliente con id " + idCl);
+                        for (Reserva reserva : cliente.getReservas()) {
+                            if (!"CANCELADA".equals(reserva.getEstado())) {
+                                System.out.println(reserva.getTurno().getAventura().getNombre() + "\t"
+                                        + reserva.getTurno().getFechaHora() + "\t"
+                                        + reserva.getImporte());
+                                activas++;
                             }
-                            if (activas == 0) {
-                                System.out.println("El cliente no tiene reservas activas");
-                            }
-
-                            tr.commit();
                         }
-
-                    } catch (Exception e) {
-                        if (tr != null) {
-                            tr.rollback();
+                        if (activas == 0) {
+                            System.out.println("El cliente no tiene reservas activas");
                         }
-                        System.out.println("Error en la Query" + e.getMessage());
-                    } finally {
-                        if (sesion != null) {
-                            sesion.close();
-                        }
+                        break;
                     }
 
-                    break;
+                    case 20: {
+                        System.out.println("Mostrar clientes mayores de (edad): ");
+                        int edad = Integer.parseInt(sc.nextLine());
 
-                case 20:
-
-                    try {
-
-                        sesion = conectarBD().openSession();
-                        tr = sesion.beginTransaction();
-
-                        int edad = 0;
-
-                        System.out.println("Edad minima de los clientes a imprimir: ");
-                        edad = Integer.parseInt(sc.nextLine());
-
+                        //Mayor de "edad" años = nacido como tarde hoy hace edad+1 años
                         LocalDate tope = LocalDate.now().minusYears(edad + 1);
 
-                        Query<Cliente> consulta = sesion.createNativeQuery("SELECT * FROM CLIENTE C WHERE C.FECHANACIMIENTO <=:tope", Cliente.class);
+                        Query<Cliente> consulta = sesion.createNativeQuery("SELECT * FROM CLIENTE C WHERE C.FECHANACIMIENTO <= :tope", Cliente.class);
                         consulta.setParameter("tope", tope);
-
                         List<Cliente> clientes = consulta.getResultList();
 
                         if (clientes.isEmpty()) {
-                            throw new IllegalArgumentException("No existen clientes mayores a esa edad");
+                            System.out.println("No existen clientes mayores de esa edad");
+                        } else {
+                            System.out.println("Informacion de los clientes mayores de " + edad + " años");
+                            for (Cliente cliente : clientes) {
+                                mostrarCliente(cliente);
+                            }
                         }
-
-                        System.out.println("Informacion de los clientes mayores de " + edad + " años");
-                        for (Cliente cliente : clientes) {
-                            System.out.println(cliente.getNombre() + "\t"
-                                    + cliente.getApellidos() + "\t"
-                                    + cliente.getIdCliente() + "\t"
-                                    + cliente.getCategoria() + "\t"
-                                    + cliente.getFechaNacimiento() + "\t"
-                                    + cliente.getEmail() + "\t"
-                                    + cliente.getIdiomaPreferido() + "\t"
-                                    + cliente.getTelefono());
-                        }
-
-                        tr.commit();
-
-                    } catch (Exception e) {
-                        if (tr != null) {
-                            tr.rollback();
-                        }
-                        System.out.println("Error en la Query" + e.getMessage());
-                    } finally {
-                        if (sesion != null) {
-                            sesion.close();
-                        }
+                        break;
                     }
 
-                    break;
+                    default:
+                        System.out.println("Opcion no valida");
+                }
+
+                //Commit al acabar si el case no ha hecho ya commit/rollback
+                if (tr.isActive()) {
+                    tr.commit();
+                }
+
+            } catch (Exception e) {
+                //Si falla rollback y mostramos error
+                if (tr != null && tr.isActive()) {
+                    tr.rollback();
+                }
+                System.out.println("Error: " + e.getMessage());
+            } finally {
+                //Siempre al acabar, acabe como acabe cierro sesion
+                if (sesion != null) {
+                    sesion.close();
+                }
             }
+
         } while (opcion != 0); //Si elige la opcion 0 sale del menu automaticamente
 
     }
@@ -1050,10 +525,184 @@ public class Practica1 {
      */
     public static void mostrarGuias(List<Guia> guias) {
         System.out.println("Guias: ");
-        for (int i = 0; i < guias.size(); i++) {
-            System.out.println("\n" + guias.get(i) + "\n");
-
+        for (Guia guia : guias) {
+            System.out.println(guia.getIdGuia() + "\t"
+                    + guia.getNombre() + "\t"
+                    + guia.getApellidos() + "\t"
+                    + guia.getTelefono() + "\t"
+                    + guia.getEmail() + "\t"
+                    + guia.getFechaAlta());
         }
+    }
 
+    /**
+     * Metodo estatico para mostrar toda la informacion de un cliente
+     *
+     * @param c -> cliente a mostrar
+     */
+    public static void mostrarCliente(Cliente c) {
+        System.out.println(c.getIdCliente() + "\t"
+                + c.getNombre() + "\t"
+                + c.getApellidos() + "\t"
+                + c.getTelefono() + "\t"
+                + c.getEmail() + "\t"
+                + c.getFechaNacimiento() + "\t"
+                + c.getIdiomaPreferido() + "\t"
+                + c.getCategoria());
+    }
+
+    /**
+     * Metodo estatico para mostrar toda la informacion de una aventura
+     *
+     * @param a -> aventura a mostrar
+     */
+    public static void mostrarAventura(Aventura a) {
+        System.out.println(a.getIdAventura() + "\t"
+                + a.getNombre() + "\t"
+                + a.getTipo() + "\t"
+                + a.getDificultad() + "\t"
+                + a.getDuracion() + " min\t"
+                + a.getPrecio() + " euros\t"
+                + "edad minima " + a.getEdadMinima() + "\t"
+                + a.getDescripcion());
+    }
+
+    /**
+     * Metodo estatico para mostrar la informacion de un turno
+     *
+     * @param t -> turno a mostrar
+     */
+    public static void mostrarTurno(Turno t) {
+        System.out.println(t.getIdTurno() + "\t"
+                + t.getAventura().getNombre() + "\t"
+                + t.getFechaHora() + "\t"
+                + "capacidad " + t.getCapacidad() + "\t"
+                + "guia " + t.getGuia().getNombre() + " " + t.getGuia().getApellidos());
+    }
+
+    /**
+     * Metodo estatico para mostrar la informacion de una reserva
+     *
+     * @param r -> reserva a mostrar
+     */
+    public static void mostrarReserva(Reserva r) {
+        String valoracion = (r.getValoracion() == null) ? "sin valorar" : "valoracion " + r.getValoracion();
+        System.out.println(r.getIdReserva() + "\t"
+                + r.getCliente().getIdCliente() + " " + r.getCliente().getNombre() + "\t"
+                + r.getTurno().getIdTurno() + " " + r.getTurno().getAventura().getNombre() + "\t"
+                + r.getFechaReserva() + "\t"
+                + r.getImporte() + " euros\t"
+                + r.getEstado() + "\t"
+                + valoracion);
+    }
+
+    /**
+     * Busca un cliente por su id
+     *
+     * @param sesion -> sesion abierta
+     * @param id -> id del cliente
+     * @return el cliente, si no existe lanza excepcion
+     */
+    public static Cliente buscarClientePorId(Session sesion, String id) {
+        List<Cliente> lista = sesion.createNamedQuery("Cliente.findByIdCliente", Cliente.class)
+                .setParameter("idCliente", id).getResultList();
+        if (lista.isEmpty()) {
+            throw new IllegalArgumentException("No existe ningun cliente con ese id");
+        }
+        return lista.get(0);
+    }
+
+    /**
+     * Busca un cliente por su email
+     *
+     * @param sesion -> sesion abierta
+     * @param email -> email del cliente
+     * @return el cliente, si no existe lanza excepcion
+     */
+    public static Cliente buscarClientePorEmail(Session sesion, String email) {
+        List<Cliente> lista = sesion.createNamedQuery("Cliente.findByEmail", Cliente.class)
+                .setParameter("email", email).getResultList();
+        if (lista.isEmpty()) {
+            throw new IllegalArgumentException("No existe ningun cliente con ese email");
+        }
+        return lista.get(0);
+    }
+
+    /**
+     * Busca un guia por su email
+     *
+     * @param sesion -> sesion abierta
+     * @param email -> email del guia
+     * @return el guia, si no existe lanza excepcion
+     */
+    public static Guia buscarGuiaPorEmail(Session sesion, String email) {
+        List<Guia> lista = sesion.createNamedQuery("Guia.findByEmail", Guia.class)
+                .setParameter("email", email).getResultList();
+        if (lista.isEmpty()) {
+            throw new IllegalArgumentException("No existe ningun guia con ese email");
+        }
+        return lista.get(0);
+    }
+
+    /**
+     * Busca un turno por su id
+     *
+     * @param sesion -> sesion abierta
+     * @param id -> id del turno
+     * @return el turno, si no existe lanza excepcion
+     */
+    public static Turno buscarTurnoPorId(Session sesion, String id) {
+        List<Turno> lista = sesion.createNamedQuery("Turno.findByIdTurno", Turno.class)
+                .setParameter("idTurno", id).getResultList();
+        if (lista.isEmpty()) {
+            throw new IllegalArgumentException("No existe ningun turno con ese id");
+        }
+        return lista.get(0);
+    }
+
+    /**
+     * Busca una aventura por su nombre
+     *
+     * @param sesion -> sesion abierta
+     * @param nombre -> nombre de la aventura
+     * @return la aventura, si no existe lanza excepcion
+     */
+    public static Aventura buscarAventuraPorNombre(Session sesion, String nombre) {
+        List<Aventura> lista = sesion.createNamedQuery("Aventura.findByNombre", Aventura.class)
+                .setParameter("nombre", nombre).getResultList();
+        if (lista.isEmpty()) {
+            throw new IllegalArgumentException("No existen aventuras con ese nombre");
+        }
+        return lista.get(0);
+    }
+
+    /**
+     * Genera el siguiente identificador libre de una tabla (R13). Ej:
+     * siguienteId(sesion, "CLIENTE", "idCliente", "CL", 3) -> "CL011"
+     *
+     * @param sesion -> sesion abierta
+     * @param tabla -> tabla de la BD
+     * @param columna -> columna del id
+     * @param prefijo -> letras del principio del id ("CL", "R"...)
+     * @param digitos -> cantidad de numeros del id
+     * @return el siguiente id
+     */
+    public static String siguienteId(Session sesion, String tabla, String columna, String prefijo, int digitos) {
+        String ultimo = sesion.createNativeQuery("SELECT MAX(" + columna + ") FROM " + tabla, String.class).getSingleResult();
+        //corto el prefijo y me quedo con el numero (0 si la tabla esta vacia)
+        int numero = (ultimo == null) ? 0 : Integer.parseInt(ultimo.substring(prefijo.length()));
+        //con digitos = 3 el formato queda "%03d"
+        return prefijo + String.format("%0" + digitos + "d", numero + 1);
+    }
+
+    /**
+     * Calcula los años cumplidos entre una fecha de nacimiento y otra fecha
+     *
+     * @param nacimiento -> fecha de nacimiento
+     * @param aFecha -> fecha en la que se calcula la edad
+     * @return edad en años cumplidos
+     */
+    public static int calcularEdad(LocalDate nacimiento, LocalDate aFecha) {
+        return Period.between(nacimiento, aFecha).getYears();
     }
 }
