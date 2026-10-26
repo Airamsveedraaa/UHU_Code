@@ -17,7 +17,6 @@ public class ColaLenta implements ICola {
     private int numelementos;
     private Object[] datos;
     private CanvasCola canvas;
-    private boolean fin;
 
     /**
      * Constructor parametrizado de la clase cola
@@ -33,7 +32,6 @@ public class ColaLenta implements ICola {
         this.tail = 0;
         this.numelementos = 0;
         this.canvas = canvas;
-        this.fin = false;
     }
 
     /**
@@ -57,15 +55,18 @@ public class ColaLenta implements ICola {
     public synchronized void acola(Object elemento) throws Exception {
 
         int intentos = 0;
-        while (colallena() && intentos < 3 && !fin) {
+        while (colallena() && intentos < 3) {
+            System.out.println("Hilo " + Thread.currentThread().threadId()
+                    + ": cola llena, espero hueco (intento " + (intentos + 1)
+                    + " de 3)");
             //Mientras la cola este llena y no haya llegado a 3 intentos espera e incrementa en 1 el numero de intentos
             wait();
             intentos++;
+
+            System.out.println("Hilo " + Thread.currentThread().threadId()
+                    + ": despierto, vuelvo a intentarlo");
         }
-        if (fin) {
-            //Si sale del bucle while porque el consumidor ya ha terminado, el productor deja de esperar y finaliza
-            throw new Exception("FIN, el consumidor ha terminado");
-        } else if (!colallena()) {
+        if (!colallena()) {
             //Si sale del bucle while, comprobamos si es porque hay hueco en la cola
             //de ser así, inserta el elemento
             this.datos[this.tail] = elemento;
@@ -103,8 +104,14 @@ public class ColaLenta implements ICola {
         int intentos = 0;
         while (colavacia() && intentos < 3) {
             //mientras la cola este vacia y lleve menos de 3 intentos espera e incrementa el numero de intentos
+            System.out.println("Hilo " + Thread.currentThread().threadId()
+                    + ": cola vacia, espero elemento (intento " + (intentos + 1)
+                    + " de 3)");
             wait();
             intentos++;
+
+            System.out.println("Hilo " + Thread.currentThread().threadId()
+                    + ": despierto, vuelvo a intentarlo");
         }
         if (!colavacia()) {
             //si sale del while, comprobar que es porque la cola tiene elementos a desacolar
@@ -131,15 +138,6 @@ public class ColaLenta implements ICola {
         }
 
         return devolver;
-    }
-
-    /**
-     * Metodo sincronizado que avisara a todos los metodos cuando el consumidor
-     * termine su ejecucion de que pueden terminar
-     */
-    public synchronized void finalizar() {
-        this.fin = true;
-        notifyAll();
     }
 
     /**

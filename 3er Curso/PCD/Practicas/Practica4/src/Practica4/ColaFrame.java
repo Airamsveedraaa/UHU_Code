@@ -70,7 +70,7 @@ public class ColaFrame extends java.awt.Frame {
 
         ColaFrame frame = new ColaFrame(); //creacion del frame
         frame.setSize(ancho, alto);
-        frame.setTitle("Practica 3: Cola Sincronizada"); //titulo, dimensiones y color de fondo
+        frame.setTitle("Practica 4: Cola Sincronizada"); //titulo, dimensiones y color de fondo
         frame.setBackground(Color.CYAN);
         frame.setLocation(1, 1);
 
@@ -102,23 +102,26 @@ public class ColaFrame extends java.awt.Frame {
         c.join();
 
         //Una vez termina, avisar hasta 3 veces a los productores que hayan podido quedar en ejecucion para que agoten intentos y terminen desistiendo
-        /*try {
+        try {
             for (int i = 0; i < 3; i++) {
 
                 Thread.sleep(1000);
                 synchronized (cola) {
                     cola.notifyAll();
+                    System.out.println("Main: aviso " + (i +1) + 
+                            " de 3 a los hilos que esperan");
                 }
                 Thread.sleep(1000);
             }
         } catch (InterruptedException e) {
-        }*/ //por si acaso comentado para volver
+        }
 
         //Esperar a finalizacion de los hilos productores
         for (int i = 0; i < 4; i++) {
             productores[i].join();
         }
 
+        System.out.println("FIN DE EJECUCION");
         cv.avisa("FIN DE EJECUCION"); //mensaje en pantalla que indique el fin de ejecucion exitoso
     }
 }
