@@ -50,6 +50,21 @@ public class Consumidor extends Thread {
         } catch (Exception e) {
             System.out.println("El hilo " + this.threadId() + " desiste: " + e.getMessage());
         }
+        
+                //Una vez termina, avisar hasta 3 veces a los productores que hayan podido quedar en ejecucion para que agoten intentos y terminen desistiendo
+        try {
+            for (int i = 0; i < 3; i++) {
+
+                Thread.sleep(1000);
+                synchronized (lacola) {
+                    lacola.notifyAll();
+                    System.out.println("Consumidor: aviso " + (i +1) + 
+                            " de 3 a los hilos que esperan");
+                }
+                Thread.sleep(1000);
+            }
+        } catch (InterruptedException e) {
+        }
     }
 
 }
