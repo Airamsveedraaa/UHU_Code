@@ -44,22 +44,22 @@ public class Consumidor extends Thread {
         try {
             for (int i = 0; i < 15; i++) {
                 int dormir = r.nextInt(1000, 3001);
-                System.out.println("Soy el hilo tipo Consumidor con id " + h1.threadId() + " y he sacado el numero : " + lacola.desacola() +" de la cola.");
+                System.out.println("Soy el hilo tipo Consumidor con id " + h1.threadId() + " y he sacado el numero : " + lacola.desacola() + " de la cola.");
                 Thread.sleep(dormir);
             }
         } catch (Exception e) {
             System.out.println("El hilo " + this.threadId() + " desiste: " + e.getMessage());
         }
-        
-                //Una vez termina, avisar hasta 3 veces a los productores que hayan podido quedar en ejecucion para que agoten intentos y terminen desistiendo
+
+        //Una vez termina, avisar hasta 3 veces a los productores que hayan podido quedar en ejecucion para que agoten intentos y terminen desistiendo
         try {
             for (int i = 0; i < 3; i++) {
 
                 Thread.sleep(1000);
                 synchronized (lacola) {
                     lacola.notifyAll();
-                    System.out.println("Consumidor: aviso " + (i +1) + 
-                            " de 3 a los hilos que esperan");
+                    System.out.println("Consumidor: aviso " + (i + 1)
+                            + " de 3 a los hilos que esperan");
                 }
                 Thread.sleep(1000);
             }
