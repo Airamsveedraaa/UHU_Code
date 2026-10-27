@@ -55,7 +55,7 @@ public class Consumidor extends Thread {
         try {
             for (int i = 0; i < 3; i++) {
 
-                Thread.sleep(1000);
+                Thread.sleep(3000); //En principio deberia ser sleep de 1000 pero asi termina siempre
                 synchronized (lacola) {
                     lacola.notifyAll();
                     System.out.println("Consumidor: aviso " + (i + 1)

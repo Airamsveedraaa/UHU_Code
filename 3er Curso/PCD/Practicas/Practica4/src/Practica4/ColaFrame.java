@@ -61,7 +61,7 @@ public class ColaFrame extends java.awt.Frame {
      *
      * @param args the command line arguments
      */
-    public static void main(String args[]) throws InterruptedException {
+    public static void main(String args[]) throws InterruptedException{
 
         //Datos iniciales del frame
         int alto = 1080;
@@ -106,7 +106,7 @@ public class ColaFrame extends java.awt.Frame {
         try {
             for (int i = 0; i < 3; i++) {
 
-                Thread.sleep(1000);
+                Thread.sleep(3000);
                 synchronized (cola) {
                     cola.notifyAll();
                     System.out.println("Main: aviso " + (i +1) + 
