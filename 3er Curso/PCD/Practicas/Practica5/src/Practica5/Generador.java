@@ -2,19 +2,51 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
-package ejemplop5;
+package Practica5;
+
+import java.util.ArrayList;
+import java.util.Random;
 
 /**
  *
  * @author Airam
  */
-public class EjemploP5 {
+public class Generador {
 
     /**
      * @param args the command line arguments
      */
-    public static void main(String[] args) {
-        // TODO code application logic here
+    public static void main(String[] args) throws InterruptedException {
+        
+        //Inicializacion de variables y recursos
+        Random r = new Random(System.currentTimeMillis());
+        ArrayList<Thread> hilos = new ArrayList<>();
+        PuntosVenta pVentas = new PuntosVenta();
+        
+        
+        //Creacion de 50 hilos tarjeta/efectivo
+        for (int i = 0; i < 50; i++) {
+            int n = r.nextInt(1,101);
+            if(n <= 70){
+                Thread tarjeta = new Thread(new Tarjeta(i));
+                hilos.add(tarjeta);
+                hilos.get(i).start();
+            }
+            else{
+                Thread efectivo = new Efectivo(i);
+                hilos.add(efectivo);
+                hilos.get(i).start();
+            }
+            
+        }
+        
+        //Esperar a que acaben los 50 hilos
+        for (int i = 0; i < 50; i++) {
+            hilos.get(i).join();
+            
+        }
+        
+        
     }
     //de 4 puntos de ventas, 2 en efectivo y tarjeta
     // clientes que pagan con efectivo solo, y otros que pagan con tarjeta o efectivo
