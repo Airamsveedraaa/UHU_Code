@@ -4,22 +4,37 @@
  */
 package Practica5;
 
+import java.util.Random;
+
 /**
  *
  * @author Airam
  */
-public class Tarjeta implements Runnable{
+public class Tarjeta implements Runnable {
 
     private final int id;
-    
-    public Tarjeta(int id){
+    private PuntosVenta pVentas;
+    private final Random r;
+
+    public Tarjeta(int id, PuntosVenta pVentas) {
+        this.r = new Random();
         this.id = id;
+        this.pVentas = pVentas;
     }
-    
-    
+
     @Override
     public void run() {
-        //punto.pagaTarjeta();
+        String l = "";
+        System.out.println("Soy el Hilo tipo Tarjeta con id " + id);
+        try {
+            System.out.println("Soy el Hilo tipo tarjeta con id " + id + " y voy a intentar pagar");
+            l = pVentas.pagaTarjeta();
+            Thread.sleep(r.nextInt(2000, 4001));
+            pVentas.saleTarjeta(l);
+        } catch (InterruptedException ex) {
+        }
+        System.out.println("Soy el Hilo tipo tarjeta con id " + id + " y ya he pagado");
+
     }
-    
+
 }

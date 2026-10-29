@@ -4,6 +4,8 @@
  */
 package Practica5;
 
+import java.util.Random;
+
 /**
  *
  * @author Airam
@@ -11,9 +13,29 @@ package Practica5;
 public class Efectivo extends Thread{
 
     private final int id;
+    private PuntosVenta pVentas;
+    Random r ;
 
-    public Efectivo(int id) {
+    public Efectivo(int id, PuntosVenta pVentas) {
         this.id=id;
+        this.pVentas= pVentas;
+        this.r = new Random();
+    }
+    
+    @Override
+    public void run(){
+        
+        System.out.println("Soy el Hilo tipo Efectivo con id " + id);
+         try {
+            System.out.println("Soy el Hilo tipo Efectivo con id " + id + " y voy a intentar pagar");
+            pVentas.pagaEfectivo();
+            Thread.sleep(r.nextInt(2000, 4001));
+            pVentas.saleEfectivo();
+        } catch (InterruptedException ex) {
+        }
+        System.out.println("Soy el Hilo tipo Efectivo con id " + id + " y ya he pagado");
+
+        
     }
     
 }

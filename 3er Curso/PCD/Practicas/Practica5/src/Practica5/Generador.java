@@ -26,17 +26,20 @@ public class Generador {
         
         //Creacion de 50 hilos tarjeta/efectivo
         for (int i = 0; i < 50; i++) {
+            //70% seran tarjeta (n <= 70) y el resto efectivo
             int n = r.nextInt(1,101);
             if(n <= 70){
-                Thread tarjeta = new Thread(new Tarjeta(i));
+                Thread tarjeta = new Thread(new Tarjeta(i+1,pVentas));
                 hilos.add(tarjeta);
                 hilos.get(i).start();
             }
             else{
-                Thread efectivo = new Efectivo(i);
+                Thread efectivo = new Efectivo(i+1,pVentas);
                 hilos.add(efectivo);
                 hilos.get(i).start();
             }
+            
+            Thread.sleep(r.nextInt(1000,2001));
             
         }
         
