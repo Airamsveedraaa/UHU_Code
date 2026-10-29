@@ -4,6 +4,8 @@
  */
 package Practica5;
 
+import java.awt.Canvas;
+import java.awt.Frame;
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -21,8 +23,17 @@ public class Generador {
         //Inicializacion de variables y recursos
         Random r = new Random(System.currentTimeMillis());
         ArrayList<Thread> hilos = new ArrayList<>();
-        PuntosVenta pVentas = new PuntosVenta();
         
+        Frame f = new ElFrame();
+        ElCanvas cv = new ElCanvas();
+        
+        f.add(cv);
+        f.setSize(1920,1080);
+        f.setVisible(true);
+        
+        
+        PuntosVenta pVentas = new PuntosVenta(cv);
+
         
         //Creacion de 50 hilos tarjeta/efectivo
         for (int i = 0; i < 50; i++) {

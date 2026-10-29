@@ -4,6 +4,8 @@
  */
 package Practica5;
 
+import java.awt.Canvas;
+
 /**
  *
  * @author Airam
@@ -13,7 +15,14 @@ public class PuntosVenta {
     private int huecosTarjeta = 2;
     private int huecosEfectivo = 2;
     private int esperaEfectivo = 0;
+    private final ElCanvas cv;
 
+    public PuntosVenta(ElCanvas cv){
+        
+        this.cv = cv;
+    }
+    
+    
     public synchronized String pagaTarjeta() throws InterruptedException {
 
         while (huecosTarjeta == 0 && (huecosEfectivo == 0 || esperaEfectivo > 0)) {
