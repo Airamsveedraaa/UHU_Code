@@ -12,11 +12,11 @@ public class PuntosVenta {
 
     private int huecosTarjeta = 2;
     private int huecosEfectivo = 2;
-    
+    private int esperaEfectivo = 0;
 
     public synchronized String pagaTarjeta() throws InterruptedException {
 
-        while (huecosEfectivo == 0 && huecosTarjeta == 0) {
+        while (huecosTarjeta == 0 && (huecosEfectivo == 0 || esperaEfectivo > 0)) {
             wait();
         }
 
@@ -40,10 +40,12 @@ public class PuntosVenta {
     }
 
     public synchronized void pagaEfectivo() throws InterruptedException {
-
+        
+        esperaEfectivo++;
         while (huecosEfectivo == 0) {
             wait();
         }
+        esperaEfectivo--;
         huecosEfectivo--;
     }
 

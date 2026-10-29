@@ -29,7 +29,7 @@ public class Efectivo extends Thread{
          try {
             System.out.println("Soy el Hilo tipo Efectivo con id " + id + " y voy a intentar pagar");
             pVentas.pagaEfectivo();
-            Thread.sleep(r.nextInt(2000, 4001));
+            Thread.sleep(r.nextInt(3000, 5001));
             pVentas.saleEfectivo();
         } catch (InterruptedException ex) {
         }
