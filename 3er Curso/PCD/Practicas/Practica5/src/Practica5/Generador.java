@@ -4,7 +4,6 @@
  */
 package Practica5;
 
-import java.awt.Canvas;
 import java.awt.Frame;
 import java.util.ArrayList;
 import java.util.Random;
@@ -24,11 +23,12 @@ public class Generador {
         Random r = new Random(System.currentTimeMillis());
         ArrayList<Thread> hilos = new ArrayList<>();
         
-        Frame f = new ElFrame();
+        Frame f = new Frame();
         ElCanvas cv = new ElCanvas();
         
         f.add(cv);
         f.setSize(1920,1080);
+        f.setTitle("Practica 5 concurrencia");
         f.setVisible(true);
         
         
@@ -59,6 +59,8 @@ public class Generador {
             hilos.get(i).join();
             
         }
+        
+        System.exit(0);
         
         
     }

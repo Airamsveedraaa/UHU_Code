@@ -4,7 +4,6 @@
  */
 package Practica5;
 
-import java.awt.Canvas;
 
 /**
  *
@@ -17,49 +16,57 @@ public class PuntosVenta {
     private int esperaEfectivo = 0;
     private final ElCanvas cv;
 
-    public PuntosVenta(ElCanvas cv){
-        
+    public PuntosVenta(ElCanvas cv) {
+
         this.cv = cv;
     }
-    
-    
-    public synchronized String pagaTarjeta() throws InterruptedException {
 
+    public synchronized String pagaTarjeta(int id) throws InterruptedException {
+      
+        cv.llegaTarjeta(new Elemento(id, "t"));
         while (huecosTarjeta == 0 && (huecosEfectivo == 0 || esperaEfectivo > 0)) {
             wait();
         }
 
         if (huecosTarjeta > 0) {
+            cv.pagaTarjeta(new Elemento(id, "t"));
             huecosTarjeta--;
             return "t";
         } else {
+            cv.pagaEfectivo(new Elemento(id, "t"));
             huecosEfectivo--;
             return "e";
         }
     }
 
-    public synchronized void saleTarjeta(String l) {
+    public synchronized void saleTarjeta(int id, String l) {
         //irse
         if ("t".equals(l)) {
+            cv.saleTarjeta(new Elemento(id, "t"));
             huecosTarjeta++;
         } else {
+            cv.saleEfectivo(new Elemento(id, "t"));
             huecosEfectivo++;
         }
         notifyAll();
     }
 
-    public synchronized void pagaEfectivo() throws InterruptedException {
+    public synchronized void pagaEfectivo(int id) throws InterruptedException {
         
+        cv.llegaEfectivo(new Elemento(id, "e"));
         esperaEfectivo++;
         while (huecosEfectivo == 0) {
             wait();
         }
+        cv.pagaEfectivo(new Elemento(id, "e"));
         esperaEfectivo--;
         huecosEfectivo--;
     }
 
-    public synchronized void saleEfectivo() {
+    public synchronized void saleEfectivo(int id) {
         //irse
+        cv.saleEfectivo(new Elemento(id, "e"));
+
         huecosEfectivo++;
 
         notifyAll();

@@ -5,6 +5,10 @@
 package Practica5;
 
 import java.awt.Canvas;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.Image;
 import java.util.ArrayList;
 
 /**
@@ -19,50 +23,51 @@ public class ElCanvas extends Canvas {
     private ArrayList<Elemento> pagaTarjeta = new ArrayList<>();
     private ArrayList<Elemento> pagaEfectivo = new ArrayList<>();
 
-    private Elemento e;
+    public ElCanvas() {
+
+        this.setBackground(Color.WHITE);
+        this.setSize(1920, 1080);
+
+    }
 
     public synchronized void llegaTarjeta(Elemento elem) {
 
-        Elemento e = new Elemento(elem.getId(), elem.getTipo());
-        colaTarjeta.add(e);
+        colaTarjeta.add(elem);
         repaint();
 
     }
 
     public synchronized void llegaEfectivo(Elemento elem) {
 
-        Elemento e = new Elemento(elem.getId(), elem.getTipo());
-        colaEfectivo.add(e);
+        colaEfectivo.add(elem);
         repaint();
 
     }
 
     public synchronized void pagaTarjeta(Elemento elem) {
 
-        Elemento e = new Elemento(elem.getId(), elem.getTipo());
-        colaTarjeta.remove(e);
-        pagaTarjeta.add(e);
+
+        colaTarjeta.remove(elem);
+        pagaTarjeta.add(elem);
         repaint();
 
     }
 
     public synchronized void pagaEfectivo(Elemento elem) {
 
-        Elemento e = new Elemento(elem.getId(), elem.getTipo());
 
-        if ("t".equals(e.getTipo())) {
-            colaTarjeta.remove(e);
+        if ("t".equals(elem.getTipo())) {
+            colaTarjeta.remove(elem);
         } else {
-            colaEfectivo.remove(e);
+            colaEfectivo.remove(elem);
         }
-        pagaEfectivo.add(e);
+        pagaEfectivo.add(elem);
         repaint();
 
     }
 
     public synchronized void saleTarjeta(Elemento elem) {
-        Elemento e = new Elemento(elem.getId(), elem.getTipo());
-        pagaTarjeta.remove(e);
+        pagaTarjeta.remove(elem);
         repaint();
     }
 
@@ -72,4 +77,69 @@ public class ElCanvas extends Canvas {
         repaint();
     }
 
+    @Override
+    public void update(Graphics g) {
+
+        paint(g);
+
+    }
+
+    @Override
+    public synchronized void paint(Graphics g) {
+
+        //Fuente del canvas
+        Font fuente1 = new Font("Comic Sans MS", Font.BOLD, 20);
+
+        //Crear imagen y graficos
+        Image img = createImage(getWidth(), getHeight());
+        Graphics og = img.getGraphics();
+        og.setColor(getBackground());
+        og.fillRect(0, 0, getWidth(), getHeight());
+
+        //Fuente y titulo
+        og.setFont(fuente1);
+        og.setColor(Color.BLACK);
+        og.drawString("Practica 5 concurrencia", 50, 40);
+        og.drawString("Punto de pago con tarjeta", 50, 90);
+        og.drawString("Punto de pago con efectivo", 50, 290);
+        og.drawString("Cola de espera tarjeta", 850, 90);
+        og.drawString("Cola espera efectivo", 850, 290);
+
+        //Cola de espera de tarjeta
+        for (int i = 0; i < colaTarjeta.size(); i++) {
+            int x = 850 + (i * 70);
+
+            og.setColor(Color.RED);
+            og.drawString(""+colaTarjeta.get(i).getId(), x+18, 138);
+
+        }
+
+        for (int i = 0; i < colaEfectivo.size(); i++) {
+            int x = 850 + (i * 70);
+            og.setColor(Color.GREEN);
+            og.drawString(""+colaEfectivo.get(i).getId(), x+18, 338);
+
+        }
+        for (int i = 0; i < pagaTarjeta.size(); i++) {
+            int x = 50 + (i * 70);
+            og.setColor(Color.RED);
+            og.drawString(""+pagaTarjeta.get(i).getId(), x+18, 138);
+
+        }
+
+        for (int i = 0; i < pagaEfectivo.size(); i++) {
+            int x = 50 + (i * 70);
+
+            if ("t".equals(pagaEfectivo.get(i).getTipo())) {
+                og.setColor(Color.RED);
+            } else {
+                og.setColor(Color.GREEN);
+            }
+            og.drawString(""+pagaEfectivo.get(i).getId(), x+18, 338);
+
+        }
+
+        g.drawImage(img, 0, 0, null);
+
+    }
 }

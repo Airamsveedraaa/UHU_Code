@@ -28,9 +28,9 @@ public class Tarjeta implements Runnable {
         System.out.println("Soy el Hilo tipo Tarjeta con id " + id);
         try {
             System.out.println("Soy el Hilo tipo tarjeta con id " + id + " y voy a intentar pagar");
-            l = pVentas.pagaTarjeta();
+            l = pVentas.pagaTarjeta(id);
             Thread.sleep(r.nextInt(2000, 4001));
-            pVentas.saleTarjeta(l);
+            pVentas.saleTarjeta(id, l);
         } catch (InterruptedException ex) {
         }
         System.out.println("Soy el Hilo tipo tarjeta con id " + id + " y ya he pagado");

@@ -28,9 +28,9 @@ public class Efectivo extends Thread{
         System.out.println("Soy el Hilo tipo Efectivo con id " + id);
          try {
             System.out.println("Soy el Hilo tipo Efectivo con id " + id + " y voy a intentar pagar");
-            pVentas.pagaEfectivo();
+            pVentas.pagaEfectivo(id);
             Thread.sleep(r.nextInt(3000, 5001));
-            pVentas.saleEfectivo();
+            pVentas.saleEfectivo(id);
         } catch (InterruptedException ex) {
         }
         System.out.println("Soy el Hilo tipo Efectivo con id " + id + " y ya he pagado");
