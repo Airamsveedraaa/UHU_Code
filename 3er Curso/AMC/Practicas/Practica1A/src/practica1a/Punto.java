@@ -1,7 +1,7 @@
 package practica1a;
 
 /**
- *
+ * @author Airam
  * @author Laura
  */
 public class Punto {
@@ -26,7 +26,12 @@ public class Punto {
         return id;
     }
     
+    //Cuenta las distancias euclideas calculadas. Es static: uno solo para todos los puntos.
+    //Se pone a 0 antes de lanzar cada estrategia y se lee al terminar
+    public static long contadorDistancias = 0;
+
     public double distancia(Punto p){
+        contadorDistancias++;
         return Math.sqrt(Math.pow(this.getX() - p.getX(),2)+Math.pow(this.getY() - p.getY(),2));
     }
     

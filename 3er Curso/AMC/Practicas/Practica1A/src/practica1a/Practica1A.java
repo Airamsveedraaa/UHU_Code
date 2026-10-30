@@ -97,9 +97,9 @@ public class Practica1A {
                 System.out.printf("FALLO  %-25s exh=%.8f poda=%.8f dyv=%.8f ordenadaX=%b%n",
                         nombre, de, dp, dd, ordenada);
             }
-        } catch (Throwable t) {   // Throwable para capturar tambien StackOverflowError
+        } catch (Throwable t) {   // capturar tambien StackOverflowError
             fallos++;
-            System.out.println("FALLO  " + nombre + " -> " + t);
+            System.out.println("FALLO  " + nombre + ": " + t);
         }
     }
 
@@ -128,7 +128,7 @@ public class Practica1A {
         return true;
     }
 
-    // lista(x1, y1, x2, y2, ...) -> ArrayList de puntos con ids 1, 2, 3...
+    // lista(x1, y1, x2, y2, ...): ArrayList de puntos con ids 1, 2, 3...
     private static ArrayList<Punto> lista(double... c) {
         ArrayList<Punto> puntos = new ArrayList<>();
         for (int i = 0; i < c.length; i += 2) {

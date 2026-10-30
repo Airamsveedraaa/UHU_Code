@@ -10,7 +10,7 @@ import java.util.ArrayList;
 public class Algoritmos {
 
     // ESTRATEGIA 1: EXHAUSTIVO
-    // Compara todos los pares (i, j) con j > i: siempre n(n-1)/2 distancias (ch130 -> 8385).
+    // Compara todos los pares (i, j) con j > i: siempre n(n-1)/2 distancias
     // Complejidad O(n^2) en mejor, medio y peor caso. No ordena ni modifica la lista.
     public static ParPuntos exhaustivo(ArrayList<Punto> puntos) {
         if (puntos == null || puntos.size() < 2) {
@@ -38,12 +38,12 @@ public class Algoritmos {
     }
 
     // ESTRATEGIA 2: EXHAUSTIVO CON PODA
-    // 1) Ordena por x con heapSort: O(n log n). OJO: ordena la lista recibida -> pasarle una copia
-    // 2) Para cada i recorre los siguientes MIENTRAS la diferencia en x sea < distanciaMin.
+    // 1) Ordena por x con heapSort: O(n log n)
+    // 2) Para cada i recorre los siguientes mientras la diferencia en x sea < distanciaMin.
     // Poda valida: la distancia real >= |xj - xi|. Como esta ordenada por x, si j ya esta
-    // demasiado lejos en x, todos los que vienen detras tambien -> se descartan sin calcular.
+    // demasiado lejos en x, todos los que vienen detras tambien y se descartan sin calcular.
     // Mejor/medio caso O(n log n). Peor caso (todos con la misma x) O(n^2): nunca poda.
-    // Restar x NO cuenta como distancia calculada; solo las llamadas a distancia() (ch130 -> 48)
+    // Restar x no cuenta como distancia calculada, solo las llamadas a distancia()
     public static ParPuntos exhaustivoMejorado(ArrayList<Punto> puntos) {
 
         if (puntos == null || puntos.size() < 2) {
@@ -73,12 +73,11 @@ public class Algoritmos {
     }
 
     // ESTRATEGIA 3: DIVIDE Y VENCERAS
-    // Metodo publico: ordena por x UNA sola vez y lanza la recursion.
-    // T(n) = 2T(n/2) + O(n) -> O(n log n) en caso medio (en la franja caen ~sqrt(n) puntos).
-    // Peor caso (misma x): todos los puntos caen en la franja y la poda por x no descarta
-    // nada -> O(n^2), incluso mas lento que el exhaustivo por el coste extra de la recursion.
+    // Metodo publico: ordena por x una sola vez y lanza la recursion.
+    // T(n) = 2T(n/2) + O(n. O(n log n) en caso medio.
+    // Peor caso (misma x): todos los puntos caen en la franja y la poda por x no descarta nada: O(n^2)
+    // Peor caso: incluso mas lento que el exhaustivo por el coste extra de la recursion.
     public static ParPuntos DivideYVenceras(ArrayList<Punto> puntos) {
-
         //Si tiene menos de 2 puntos o ningún punto devuelve null
         if (puntos == null || puntos.size() < 2) {
             return null;
@@ -99,9 +98,8 @@ public class Algoritmos {
         if (puntos.size() <= 3) {
             return exhaustivo(puntos);
         } else {
-
             //Si no entra, pasar a subdivisiones
-            // DIVIDIR: como la lista esta ordenada por x, toda la izquierda tiene x <= que la derecha
+            // Dividir: como la lista esta ordenada por x, toda la izquierda tiene x <= que la derecha
             int mitad = puntos.size() / 2;
             ArrayList<Punto> izq = new ArrayList<Punto>();
             ArrayList<Punto> der = new ArrayList<Punto>();
@@ -120,12 +118,13 @@ public class Algoritmos {
 
             //Quedarnos con la distancia minima de los 2 lados
             ParPuntos minIzqDer = MenorDist(minIzq, minDer);
-            // MenorDist y esta linea recalculan distancias: devolver la distancia junto al par lo ahorraria
+            
+            //MenorDist y esta linea recalculan distancias
             double dmin = minIzqDer.getP1().distancia(minIzqDer.getP2());
 
             //Obtener punto medio para calculos
-            // COMBINAR: el par minimo puede tener un punto a cada lado de la linea x = medio.getX().
-            // Esos puntos solo pueden estar a menos de dmin de la linea -> franja de anchura 2*dmin
+            //Combinar: el par minimo puede tener un punto a cada lado de la linea x = medio.getX().
+            //Esos puntos solo pueden estar a menos de dmin de la linea: franja de anchura 2*dmin
             Punto medio = puntos.get(mitad);
 
             //Construir ArrayList de los puntos de la franja
@@ -137,7 +136,7 @@ public class Algoritmos {
 
             }
 
-            // La franja sigue ordenada por x, asi que vale la misma poda por x que en el exhaustivo con poda
+            //La franja sigue ordenada por x, asi que vale la misma poda por x que en el exhaustivo con poda
             //Resolver la franja recurriendo a la estrategia del exhaustivo mejorado
             double distanciaMin = dmin;
             ParPuntos minFranja = null;
@@ -157,7 +156,7 @@ public class Algoritmos {
 
             }
 
-            // Si la franja mejora dmin gana su par; si no, el mejor de los dos lados
+            // Si la franja mejora dmin gana su par, si no, el mejor de los dos lados
             if (minFranja != null) {
                 minimos = minFranja;
             } else {
@@ -169,11 +168,10 @@ public class Algoritmos {
     }
     
     // ESTRATEGIA 4: DIVIDE Y VENCERAS MEJORADO
-    // Igual que el DyV salvo la busqueda en la franja: se ordena por y y se poda por y.
-    // Asi cada punto se compara como mucho con sus 11 siguientes (ver comentario de la franja),
-    // por lo que la franja cuesta O(n) aunque todos los puntos caigan en ella (peor caso).
-    // Al reordenar la franja en cada llamada: T(n) = 2T(n/2) + O(n log n) -> O(n log^2 n).
-    // (La version teorica O(n log n) ordena por y una sola vez y mezcla en la recursion, como mergesort)
+    //Igual que el DyV salvo la busqueda en la franja: se ordena por y y se poda por y.
+    //Asi cada punto se compara como mucho con sus 11 siguientes,
+    //por lo que la franja cuesta O(n) aunque todos los puntos caigan en ella (peor caso).
+    //Al reordenar la franja en cada llamada: T(n) = 2T(n/2) + O(n log n) = O(n log^2 n).
     public static ParPuntos DivideYVencerasMejorado(ArrayList<Punto> puntos) {
 
         //Si tiene menos de 2 puntos o ningún punto devuelve null
@@ -228,7 +226,7 @@ public class Algoritmos {
                 }
             }
 
-            // La franja es una lista NUEVA: ordenarla por y no estropea el orden por x de "puntos",
+            // La franja es una lista nueva: ordenarla por y no estropea el orden por x de "puntos",
             // que es el que necesita la recursion
             heapSortY(franja);
 
@@ -239,10 +237,6 @@ public class Algoritmos {
                 int j = i + 1;
 
                 // Ordenada por y, la poda va por y: si j esta a >= distanciaMin en vertical, los siguientes tambien.
-                // Por que como mucho 11: dividiendo la franja (2*dmin de ancho) en cuadrados de dmin/2 x dmin/2
-                //  - en cada cuadrado cabe 1 punto como maximo (diagonal 0,707*dmin < dmin y serian del mismo lado)
-                //  - solo cuentan la fila del punto y las 2 siguientes: 3 filas x 4 columnas = 12 cuadrados
-                //  - quitando el del propio punto quedan 11 -> como mucho 11 comparaciones por punto
                 //continua solo si la distancia es menor a la minima q tengo en ese momento
                 while (j < franja.size() && (franja.get(j).getY() - franja.get(i).getY() < distanciaMin)) {
 
@@ -275,7 +269,7 @@ public class Algoritmos {
         return dist1 < dist2 ? p1 : p2;
     }
 
-    // HEAPSORT (ordenacion obligatoria: HeapSort o QuickSort). Ordena por x, en el propio array.
+    // Ordena por x, en el propio array.
     // O(n log n) en mejor, medio y peor caso. Mejor que QuickSort aqui porque este puede degenerar
     // a O(n^2) con muchas claves iguales, justo el peor caso de la practica (todas las x iguales).
     // Monticulo de maximos guardado en el array: los hijos de i estan en 2i+1 y 2i+2.
@@ -294,7 +288,7 @@ public class Algoritmos {
         }
     }
 
-        // Igual que heapSort pero ordenando por y (usa hundirY). Se usa para la franja del DyV mejorado
+        // Igual que heapSort pero ordenando por y (usa hundirY).
         public static void heapSortY(ArrayList<Punto> puntos) {
         int n = puntos.size();
 
