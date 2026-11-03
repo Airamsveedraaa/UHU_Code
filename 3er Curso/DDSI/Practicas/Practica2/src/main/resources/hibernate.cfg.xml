@@ -7,7 +7,7 @@
         <property name="hibernate.connection.url">jdbc:mariadb://172.18.1.241:3306/DDSI_035</property>
         <property name="hibernate.connection.username">DDSI_035</property>
         <property name="hibernate.connection.password">La2026101005_</property>
-        <property name="hibernate. show_sql">true</property>
+        <property name="hibernate.show_sql">true</property>
         <property name="hibernate.format_sql">true</property>
         <!-- Entidades -->
         <mapping class="Modelo.Cliente"/>

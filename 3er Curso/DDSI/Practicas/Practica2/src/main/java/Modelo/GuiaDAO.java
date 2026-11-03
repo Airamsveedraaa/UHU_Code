@@ -4,6 +4,10 @@
  */
 package Modelo;
 
+import java.util.List;
+import org.hibernate.Session;
+import org.hibernate.query.Query;
+
 
 /**
  * Clase Guia generada automaticamente para hibernate y poder usarla contra la
@@ -14,5 +18,29 @@ package Modelo;
 
 public class GuiaDAO{
 
+    
+    public void actualizarTlf(Guia g, String tlf){
+        
+        g.setTelefono(tlf);
+    }
+    
+    public boolean existeEmail(Session sesion, String email){
+        
+            Query<Guia> consulta = sesion.createNamedQuery("Guia.findByEmail", Guia.class);
+            consulta.setParameter("email", email);
+            List<Guia> g = consulta.getResultList();
+            
+            return !g.isEmpty();
+    }
+    
+    public Guia buscarPorEmail(Session sesion, String email){
+        
+        Query<Guia> consulta = sesion.createNamedQuery("Guia.findByEmail",Guia.class);
+        consulta.setParameter("email", email);
+        List<Guia> g = consulta.getResultList();
+        
+        return g.get(0);
+        
+    }
     
 }

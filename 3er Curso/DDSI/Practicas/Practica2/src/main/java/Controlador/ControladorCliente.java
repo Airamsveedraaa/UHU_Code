@@ -9,6 +9,8 @@ import Modelo.ClienteDAO;
 import Vista.VistaCliente;
 import java.time.LocalDate;
 import java.time.Period;
+import java.time.format.DateTimeFormatter;
+import java.time.format.ResolverStyle;
 import java.util.Scanner;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
@@ -37,7 +39,8 @@ public class ControladorCliente {
 
         String opcion = "";
         do {
-            opcion = vistaC.mostrarMenuCliente();
+            vistaC.mostrarMenuCliente();
+            opcion = sc.nextLine();
             switch (opcion) {
 
                 case "1":
@@ -64,7 +67,7 @@ public class ControladorCliente {
             sesion = sessionFactory.openSession();
             tr = sesion.beginTransaction();
 
-            Cliente c = vistaC.pedirDatosCliente();
+            Cliente c = pedirDatosCliente();
             //Comprobaciones R1 y R2
             if (!c.getFechaNacimiento().isBefore(LocalDate.now())) {
                 throw new IllegalArgumentException("Fecha de nacimiento no valida");
@@ -80,21 +83,24 @@ public class ControladorCliente {
             //R13
             c.setIdCliente(siguienteId(sesion, "CLIENTE", "idCliente", "CL", 3));
 
+            //email unico y existente
+            if (c.getEmail() != null && clienteDAO.existeEmail(sesion, c.getEmail())) {
+                throw new IllegalArgumentException("Email ya existente en la BD");
+            }
             //Insertar cliente
             clienteDAO.insertarCliente(sesion, c);
             tr.commit();
             System.out.println("El cliente ha sido insertado correctamente");
 
-        } catch (IllegalArgumentException  | java.time.format.DateTimeParseException e){
-            
-            if(tr != null && tr.isActive())
-            {
+        } catch (IllegalArgumentException | java.time.format.DateTimeParseException e) {
+
+            if (tr != null && tr.isActive()) {
                 tr.rollback();
             }
-            
+
             System.out.println("Datos no validos " + e.getMessage());
-        
-        }catch (HibernateException e) {
+
+        } catch (HibernateException e) {
             if (tr != null && tr.isActive()) {
                 tr.rollback();
             }
@@ -134,5 +140,34 @@ public class ControladorCliente {
      */
     public static int calcularEdad(LocalDate nacimiento, LocalDate aFecha) {
         return Period.between(nacimiento, aFecha).getYears();
+    }
+
+    public Cliente pedirDatosCliente() {
+
+        Cliente c = new Cliente();
+
+        //Pedir datos del cliente
+        String email = null;
+        System.out.println("Nombre del cliente a insertar: ");
+        c.setNombre(sc.nextLine());
+        System.out.println("Apellidos del cliente a insertar: ");
+        c.setApellidos(sc.nextLine());
+        System.out.println("Telefono del cliente a insertar: ");
+        c.setTelefono(sc.nextLine());
+        System.out.println("Email del cliente a insertar: ");
+        email = sc.nextLine();
+        if (email.equals("")) {
+            email = null;
+        }
+        c.setEmail(email);
+        System.out.println("Idioma preferido del cliente a insertar: ");
+        c.setIdiomaPreferido(sc.nextLine().toUpperCase());
+        sc.nextLine();
+        System.out.println("Categoria de edad del cliente a insertar :");
+        c.setCategoria(sc.nextLine().toUpperCase());
+        System.out.println("Fecha de nacimiento del cliente a insertar (dd/MM/yyyy) :");
+        c.setFechaNacimiento(LocalDate.parse(sc.nextLine(), DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT)));
+
+        return c;
     }
 }
