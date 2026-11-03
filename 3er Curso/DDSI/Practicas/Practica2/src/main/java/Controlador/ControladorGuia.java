@@ -4,10 +4,22 @@
  */
 package Controlador;
 
+import Modelo.GuiaDAO;
+import org.hibernate.SessionFactory;
+
 /**
  *
  * @author Airam
  */
 public class ControladorGuia {
+    
+    private final SessionFactory sessionFactory;
+    private final GuiaDAO guiaDAO;
+    
+    
+    public ControladorGuia(SessionFactory sessionFactory) {
+        this.sessionFactory = sessionFactory;
+        this.guiaDAO = new GuiaDAO();
+    }
     
 }

@@ -4,6 +4,7 @@
  */
 package Controlador;
 
+import Vista.VistaPrincipal;
 import org.hibernate.SessionFactory;
 
 /**
@@ -13,25 +14,38 @@ import org.hibernate.SessionFactory;
 public class ControladorPrincipal {
 
     private final SessionFactory sessionFactory;
+    private final VistaPrincipal vista = new VistaPrincipal();
 
     public ControladorPrincipal(SessionFactory sessionFactory) {
         this.sessionFactory = sessionFactory;
-        //menu();
+        menu();
     }
 
-  /*  private void menu() { // Suponemos que el programa se gestiona con este menú
+    private void menu() { // Suponemos que el programa se gestiona con este menú
+       
+        String opcion = "";
+        do {
+            opcion = vista.mostrarMenu();
+            switch (opcion) {
+                case "1":
+                    new ControladorCliente(sessionFactory);
+                    break;
+                case "2":
+                    new ControladorGuia(sessionFactory);
+                    break;
+                case "3":
+                    new ControladorTurno(sessionFactory);
+                    break;
 
-    
+                case "4":
+                    System.out.println("Saliendo...");
+                    break;
+                default:
+                    System.out.println("Opcion no valida");
+                    break;
+            }
+        } while (!opcion.equals("4"));
 
-/*case "1":
-new ControladorCliente(sessionFactory);
-break;
-case "2":
-new ControladorGuia(sessionFactory);
-break;
-case "3":
-new ControladorReserva(sessionFactory);
-break;
-}*/
-    
+    }
+
 }
