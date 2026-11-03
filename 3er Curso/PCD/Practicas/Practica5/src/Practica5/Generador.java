@@ -23,7 +23,7 @@ public class Generador {
         Random r = new Random(System.currentTimeMillis());
         ArrayList<Thread> hilos = new ArrayList<>();
         
-        Frame f = new Frame();
+        ElFrame f = new ElFrame();
         ElCanvas cv = new ElCanvas();
         
         f.add(cv);

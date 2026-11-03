@@ -46,7 +46,6 @@ public class ElCanvas extends Canvas {
 
     public synchronized void pagaTarjeta(Elemento elem) {
 
-
         colaTarjeta.remove(elem);
         pagaTarjeta.add(elem);
         repaint();
@@ -54,7 +53,6 @@ public class ElCanvas extends Canvas {
     }
 
     public synchronized void pagaEfectivo(Elemento elem) {
-
 
         if ("t".equals(elem.getTipo())) {
             colaTarjeta.remove(elem);
@@ -106,36 +104,56 @@ public class ElCanvas extends Canvas {
         og.drawString("Cola espera efectivo", 850, 290);
 
         //Cola de espera de tarjeta
+        og.drawRect(845, 105, colaTarjeta.size() * 70, 50);
         for (int i = 0; i < colaTarjeta.size(); i++) {
             int x = 850 + (i * 70);
 
+            og.setColor(Color.WHITE);
+            og.fillRect(x, 110, 60, 40);
+            og.setColor(Color.BLACK);
+            og.drawRect(x, 110, 60, 40);
             og.setColor(Color.RED);
-            og.drawString(""+colaTarjeta.get(i).getId(), x+18, 138);
+            og.drawString("" + colaTarjeta.get(i).getId(), x + 18, 138);
 
         }
-
+        
+        og.drawRect(845, 305, colaEfectivo.size() * 70, 50);
         for (int i = 0; i < colaEfectivo.size(); i++) {
             int x = 850 + (i * 70);
+            og.setColor(Color.WHITE);
+            og.fillRect(x, 310, 60, 40);
+            og.setColor(Color.BLACK);
+            og.drawRect(x, 310, 60, 40);
             og.setColor(Color.GREEN);
-            og.drawString(""+colaEfectivo.get(i).getId(), x+18, 338);
+            og.drawString("" + colaEfectivo.get(i).getId(), x + 18, 338);
 
         }
+
+        og.drawRect(45, 105, 140, 50);
         for (int i = 0; i < pagaTarjeta.size(); i++) {
             int x = 50 + (i * 70);
+            og.setColor(Color.WHITE);
+            og.fillRect(x, 110, 60, 40);
+            og.setColor(Color.BLACK);
+            og.drawRect(x, 110, 60, 40);
             og.setColor(Color.RED);
-            og.drawString(""+pagaTarjeta.get(i).getId(), x+18, 138);
+            og.drawString("" + pagaTarjeta.get(i).getId(), x + 18, 138);
 
         }
 
+        og.drawRect(45, 305, 140, 50);
         for (int i = 0; i < pagaEfectivo.size(); i++) {
             int x = 50 + (i * 70);
-
+            og.setColor(Color.WHITE);
+            og.fillRect(x, 310, 60, 40);
+            og.setColor(Color.BLACK);
+            og.drawRect(x, 310, 60, 40);
             if ("t".equals(pagaEfectivo.get(i).getTipo())) {
                 og.setColor(Color.RED);
             } else {
                 og.setColor(Color.GREEN);
             }
-            og.drawString(""+pagaEfectivo.get(i).getId(), x+18, 338);
+            og.drawString("" + pagaEfectivo.get(i).getId(), x + 18, 338);
 
         }
 
