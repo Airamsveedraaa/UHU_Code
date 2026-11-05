@@ -14,8 +14,6 @@ import java.util.Scanner;
  */
 public class VistaCliente {
 
-    private final Scanner sc = new Scanner(System.in);
-
     public void mostrarMenuCliente() {
         System.out.println("********");
         System.out.println("Clientes");

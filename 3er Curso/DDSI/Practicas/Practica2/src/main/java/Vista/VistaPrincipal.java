@@ -12,16 +12,14 @@ import java.util.Scanner;
  */
 public class VistaPrincipal {
     
-    private final Scanner sc = new Scanner(System.in);
     
     
-    public String mostrarMenu(){
+    public void mostrarMenu(){
         System.out.println("=== MENU PRINCIPAL===");
         System.out.println("1. Clientes");
         System.out.println("2. Guías");
         System.out.println("3. Turnos");
         System.out.println("4. Salir");
         System.out.println("Elija una opcion: ");
-        return sc.nextLine();
     }
 }

@@ -5,6 +5,7 @@
 package Controlador;
 
 import Vista.VistaPrincipal;
+import java.util.Scanner;
 import org.hibernate.SessionFactory;
 
 /**
@@ -15,6 +16,7 @@ public class ControladorPrincipal {
 
     private final SessionFactory sessionFactory;
     private final VistaPrincipal vista = new VistaPrincipal();
+    private final Scanner sc = new Scanner(System.in);
 
     public ControladorPrincipal(SessionFactory sessionFactory) {
         this.sessionFactory = sessionFactory;
@@ -25,7 +27,9 @@ public class ControladorPrincipal {
        
         String opcion = "";
         do {
-            opcion = vista.mostrarMenu();
+            vista.mostrarMenu();
+            opcion = sc.nextLine();
+
             switch (opcion) {
                 case "1":
                     new ControladorCliente(sessionFactory);

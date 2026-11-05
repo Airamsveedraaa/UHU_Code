@@ -16,8 +16,6 @@ import org.hibernate.SessionFactory;
  */
 public class Practica2 {
 
-    private static final Scanner sc = new Scanner(System.in);
-
     public static void main(String[] args) {
 
         SessionFactory sessionFactory = null;

@@ -4,6 +4,9 @@
  */
 package Modelo;
 
+import java.util.List;
+import org.hibernate.Session;
+import org.hibernate.query.Query;
 
 /**
  * Clase Turno generada automaticamente para hibernate y poder usarla contra la
@@ -11,7 +14,13 @@ package Modelo;
  *
  * @author Airam
  */
+public class TurnoDAO {
 
-public class TurnoDAO{
+    public List<Turno> getTurnosPorCapacidad(Session sesion) {
+
+        Query<Turno> consulta = sesion.createNativeQuery("SELECT * FROM TURNO T ORDER BY T.CAPACIDAD DESC", Turno.class);
+        List<Turno> turnos = consulta.getResultList();
+        return turnos;
+    }
 
 }
