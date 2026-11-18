@@ -24,7 +24,7 @@ public class Generador {
             ElFrame f = new ElFrame();
             ElCanvas cv = new ElCanvas();
             
-            f.setSize(1920, 1080);
+            f.setSize(1280, 720);
             f.setTitle("Practica 6 concurrencia");
             f.add(cv);
             f.setVisible(true);

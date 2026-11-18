@@ -24,7 +24,7 @@ public class ElCanvas extends Canvas {
 
     public ElCanvas() {
         this.setBackground(Color.CYAN);
-        this.setSize(1920, 1080);
+        this.setSize(1280, 720);
     }
 
     public synchronized void llegaSubir(int id) {
@@ -87,21 +87,21 @@ public class ElCanvas extends Canvas {
 
         og.setFont(fuente);
         og.setColor(Color.BLACK);
-        og.drawString("Practica 6 concurrencia", 50, 50);
+        og.drawString("Practica 6 concurrencia", 20, 30);
 
-        og.drawString("Espera Bajar", 450, 50);
-        og.drawString("Bajar", 750, 50);
-        og.drawString("Subir", 1050, 50);
-        og.drawString("Espera Subir", 1350, 50);
+        og.drawString("Espera Bajar", 250, 60);
+        og.drawString("Bajar", 500, 60);
+        og.drawString("Subir", 750, 60);
+        og.drawString("Espera Subir", 1000, 60);
 
         //pintar arrays
         for (int i = 0; i < colaSubir.size(); i++) {
 
             int y = 80 + i * 60;
             og.setColor(Color.WHITE);
-            og.fillRect(1350, y, 50, 50);
+            og.fillRect(1000, y, 50, 50);
             og.setColor(Color.RED);
-            og.drawString("" + colaSubir.get(i), 1360, y + 33);
+            og.drawString("" + colaSubir.get(i), 1010, y + 33);
 
         }
 
@@ -109,29 +109,29 @@ public class ElCanvas extends Canvas {
 
             int y = 80 + i * 60;
             og.setColor(Color.WHITE);
-            og.fillRect(450, y, 50, 50);
+            og.fillRect(250, y, 50, 50);
             og.setColor(Color.BLUE);
-            og.drawString("" + colaBajar.get(i), 460, y + 33);
+            og.drawString("" + colaBajar.get(i), 260, y + 33);
 
         }
 
         for (int i = 0; i < Subir.size(); i++) {
 
-            int y = 950 - i * 60;
+            int y = 600 - (Subir.size() -1 - i) * 60;
             og.setColor(Color.WHITE);
-            og.fillRect(1050, y, 50, 50);
+            og.fillRect(750, y, 50, 50);
             og.setColor(Color.RED);
-            og.drawString("" + Subir.get(i), 1060, y + 33);
+            og.drawString("" + Subir.get(i), 760, y + 33);
 
         }
 
         for (int i = 0; i < Bajar.size(); i++) {
 
-            int y = 80 + i * 60;
+            int y = 80 + (Bajar.size() -1 - i) * 60;
             og.setColor(Color.WHITE);
-            og.fillRect(750, y, 50, 50);
+            og.fillRect(500, y, 50, 50);
             og.setColor(Color.BLUE);
-            og.drawString("" + Bajar.get(i), 760, y + 33);
+            og.drawString("" + Bajar.get(i), 510, y + 33);
 
         }
 
