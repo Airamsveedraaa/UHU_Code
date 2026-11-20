@@ -5,6 +5,7 @@
 package practica7;
 
 import java.util.ArrayList;
+import java.util.Random;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -14,7 +15,7 @@ import java.util.concurrent.Future;
  *
  * @author Airam
  */
-public class Practica7 {
+public class Generador {
 
     /**
      * @param args the command line arguments
@@ -23,27 +24,35 @@ public class Practica7 {
     public static void main(String[] args) throws InterruptedException, ExecutionException {
 
         //Threadpool
-        ExecutorService thp = Executors.newFixedThreadPool(3); //thp de 3 hilos , tamaño fijo que es el que necesitamos
-        //con eso generamos la "bolsa" de 3 hilos esperando a tareas
-        ArrayList<Future<Integer>> f = new ArrayList<>();
+        ExecutorService individual = Executors.newFixedThreadPool(7); 
+        ExecutorService pareja = Executors.newFixedThreadPool(5);
+        Random r = new Random(System.currentTimeMillis());
+        Pistas p = new Pistas();
+        ArrayList<Future<Integer>> tiempoIndi = new ArrayList<>();
 
-        for (int i = 0; i < 5; i++) {
-            Tarea t = new Tarea(i + 1);
-            f.add(thp.submit(t)); //lanzo la tarea t al thp para que la coja un hilo
-            //aquui voy a recoger una referencia que apunte a donde estará el valor
-            //para no tener que ir parando para recoger los valores
+        for (int i = 0; i < 50; i++) {
+            if(r.nextInt(1,101) <= 60){
+                Individual indi = new Individual(p,i+1);
+                tiempoIndi.add(individual.submit(indi));
+            } 
+            else{
+                Pareja par = new Pareja(p,i+1);
+                pareja.submit(par);
+            }
+            Thread.sleep(500);
 
         }
 
         //"apagar" el thp para que termine la ejecucion
-        thp.shutdown(); //forma 1, implica decirle al thp que no acepte mas tareas a partir de aqui
-        //thp.shutdownNow(); //forma radical, intenta finalizar todo en ese momento
-        //cualquier cosa pendiente se tira, lo que este haciendose se le tira una excepcion para que acabe
-        //para recoger la informacion de un future se hace
-        for (int i = 0; i < 5; i++) {
-            int v = f.get(i).get();
-            System.out.println("La informacion de la tarea " + (i+1) + " vale: " + v);
+        individual.shutdown(); 
+        pareja.shutdown();
+
+        int tiempoTotal=0;
+        for (int i = 0; i < tiempoIndi.size(); i++) {
+            tiempoTotal+= tiempoIndi.get(i).get();
         }
+        
+        System.out.println("Tiempo total de espera de los Individuales: " + (tiempoTotal/1000.0) + "s");
         
         System.out.println("Fin de la main");
 
