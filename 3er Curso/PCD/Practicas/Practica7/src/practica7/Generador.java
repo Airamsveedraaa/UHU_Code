@@ -18,18 +18,21 @@ import java.util.concurrent.Future;
 public class Generador {
 
     /**
+     * Clase Principal que orquestará la creació de threadpools así como 
+     * la recolección de valores Future y la finalización de los threadpools.
      * @param args the command line arguments
      * @throws java.lang.InterruptedException
      */
     public static void main(String[] args) throws InterruptedException, ExecutionException {
 
-        //Threadpool
+        //Threadpools y Futures
         ExecutorService individual = Executors.newFixedThreadPool(7); 
         ExecutorService pareja = Executors.newFixedThreadPool(5);
         Random r = new Random(System.currentTimeMillis());
         ArrayList<Future<Integer>> tiempoIndi = new ArrayList<>();
         ArrayList<Future<?>> Dobles = new ArrayList<>();
         
+        //Frame y Canvas
         MiFrame f = new MiFrame();
         MiCanvas cv = new MiCanvas();
         Pistas p = new Pistas(cv);
@@ -40,6 +43,7 @@ public class Generador {
         f.setSize(920,780);
         f.setVisible(true);
 
+        //Añadir tareas a los threadpools
         for (int i = 0; i < 50; i++) {
             if(r.nextInt(1,101) <= 60){
                 Individual indi = new Individual(p,i+1,cv);
@@ -53,15 +57,17 @@ public class Generador {
 
         }
 
-        //"apagar" el thp para que termine la ejecucion
+        //"apagar" los threadpools para que termine la ejecucion
         individual.shutdown(); 
         pareja.shutdown();
 
+        //recoger los futures de individual
         int tiempoTotal=0;
         for (int i = 0; i < tiempoIndi.size(); i++) {
             tiempoTotal+= tiempoIndi.get(i).get();
         }
         
+        //usar Futures.get() para que main finalice después de las tareas
         for (int i = 0; i < Dobles.size(); i++) {
             Dobles.get(i).get();
             

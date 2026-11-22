@@ -7,7 +7,7 @@ package practica6;
 import java.util.concurrent.Semaphore;
 
 /**
- *
+ * Clase que simulará la escalera de bajada con hilos Runnable
  * @author Airam
  */
 public class Bajar implements Runnable{
@@ -16,6 +16,13 @@ public class Bajar implements Runnable{
     private final int id;
     private ElCanvas cv;
     
+    /**
+     * Constructor parametrizado de la clase
+     * @param total
+     * @param bajar
+     * @param id
+     * @param cv 
+     */
     public Bajar(Semaphore total, Semaphore bajar, int id,ElCanvas cv){
         
         this.total = total;
@@ -24,19 +31,22 @@ public class Bajar implements Runnable{
         this.cv=cv;
     }
     
+    /**
+     * Método sobrecargado que simula el comportamiento necesitado
+     */
     @Override
     public void run(){
         
         System.out.println("Soy el hilo tipo Bajar con id " + id + " y voy a intentar bajar...");
         try {
-            cv.llegaBajar(id);
+            cv.llegaBajar(id); //pintar en cola de espera
             bajar.acquire();
-            total.acquire();
-            cv.Bajar(id);
+            total.acquire(); //cojo huecos de los semaforos
+            cv.Bajar(id); //pintar bajando
             Thread.sleep(2000);   
-            cv.acabaBajar(id);
+            cv.acabaBajar(id); //pintar fuera
             total.release();
-            bajar.release();
+            bajar.release(); //devolver huecos cogidos
         } catch (InterruptedException ex) {
             System.getLogger(Bajar.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }

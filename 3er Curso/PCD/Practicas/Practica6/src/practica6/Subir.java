@@ -7,7 +7,7 @@ package practica6;
 import java.util.concurrent.Semaphore;
 
 /**
- *
+ * Clase que simulará la escalera de bajada con Threads
  * @author Airam
  */
 public class Subir extends Thread{
@@ -16,6 +16,13 @@ public class Subir extends Thread{
     private final int id;
     private ElCanvas cv;
     
+    /**
+     * Constructor parametrizado de la clase
+     * @param total
+     * @param subir
+     * @param id
+     * @param cv 
+     */
     public Subir(Semaphore total,Semaphore subir,int id,ElCanvas cv){
         
         this.total=total;
@@ -24,19 +31,22 @@ public class Subir extends Thread{
         this.cv=cv;
     }
     
+    /**
+     * Método run sobrecargado para implementar comportamiento de los hilos
+     */
     @Override
     public void run(){
         
         System.out.println("Soy el hilo tipo Subir con id " + id + " y voy a intentar subir...");
         try {
-            cv.llegaSubir(id);
+            cv.llegaSubir(id); //pintar en cola de subir
             subir.acquire();
-            total.acquire();
-            cv.Subir(id);
+            total.acquire(); //coger huecos
+            cv.Subir(id); //pintar subiendo
             Thread.sleep(2000);            
-            cv.acabaSubir(id);
+            cv.acabaSubir(id); //quitar del canvas
             total.release();
-            subir.release();
+            subir.release(); //liberar huecos
         } catch (InterruptedException ex) {
             System.getLogger(Subir.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }

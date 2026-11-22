@@ -9,7 +9,8 @@ import java.util.Random;
 import java.util.concurrent.Semaphore;
 
 /**
- *
+ * Clase que orquestará la creación de semáforos e hilos
+ * así como la finalización e inicio de la práctica
  * @author Airam
  */
 public class Generador {
@@ -21,6 +22,7 @@ public class Generador {
             Semaphore bajar = new Semaphore(4);
             Semaphore subir = new Semaphore(4);
             
+            //Frame y canvas
             ElFrame f = new ElFrame();
             ElCanvas cv = new ElCanvas();
             
@@ -29,10 +31,12 @@ public class Generador {
             f.add(cv);
             f.setVisible(true);
             
+            //Array de hilos
             ArrayList<Thread> hilos = new ArrayList<>();
             
             Random r  = new Random(System.currentTimeMillis());
             
+            //Lanzar hilos
             System.out.println("Lanzando hilos...");
             for (int i = 0; i < 50; i++) {
                 
@@ -51,6 +55,7 @@ public class Generador {
                 Thread.sleep(r.nextInt(1000,2001));
             }
             
+            //Esperar a que acaben
             for (int i = 0; i < 50; i++) {
                 hilos.get(i).join();
                 

@@ -7,7 +7,8 @@ package practica7;
 import java.util.Random;
 
 /**
- *
+ * Clase que simulará el comportamiento de los trineos dobles mediante 
+ * hilos Runnable
  * @author Airam
  */
 public class Pareja implements Runnable{
@@ -17,12 +18,22 @@ public class Pareja implements Runnable{
     private final int id;
     private MiCanvas cv;
     
+    /**
+     * Constructor parametrizado de la clase
+     * @param p
+     * @param id
+     * @param cv 
+     */
     public Pareja(Pistas p, int id, MiCanvas cv){
         this.p = p;
         this.id = id;
         this.cv = cv;
     }
     
+    /**
+     * Método run sobrecargado para que simule el comportamiento del hilo 
+     * que necesitamos
+     */
     @Override
     public void run() {
         
