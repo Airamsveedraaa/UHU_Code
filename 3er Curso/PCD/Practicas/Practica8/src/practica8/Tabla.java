@@ -38,7 +38,7 @@ public class Tabla implements Runnable{
             Thread.sleep(r.nextInt(2000,3001));
             System.out.println("Cliente TABLA con id " + id + " yendo a por la Tabla");
             e.entraTabla(id);
-            e.saleTraje(id,'E');
+            e.saleTraje(id,'T');
             System.out.println("Cliente TABLA con id " + id + " cogiendo Tabla...");
             Thread.sleep(r.nextInt(2000,3001));
             e.saleTabla(id);
