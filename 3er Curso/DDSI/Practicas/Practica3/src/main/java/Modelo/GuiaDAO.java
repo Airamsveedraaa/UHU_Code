@@ -43,4 +43,10 @@ public class GuiaDAO{
         
     }
     
+    public List<Guia> listaGuias(Session sesion) {
+        Query<Guia> consulta = sesion.createNamedQuery("Guia.findAll", Guia.class);
+        List<Guia> g = consulta.getResultList();    
+        return g;
+    }
+    
 }

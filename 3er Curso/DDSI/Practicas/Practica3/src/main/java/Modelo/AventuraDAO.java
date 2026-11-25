@@ -4,6 +4,9 @@
  */
 package Modelo;
 
+import java.util.List;
+import org.hibernate.Session;
+import org.hibernate.query.Query;
 
 /**
  * Clase Aventura generada automaticamente para hibernate y poder usarla contra
@@ -11,6 +14,12 @@ package Modelo;
  *
  * @author Airam
  */
+public class AventuraDAO {
 
-public class AventuraDAO{
+    public List<Aventura> listaAventuras(Session sesion) {
+        Query<Aventura> consulta = sesion.createNamedQuery("Aventura.findAll", Aventura.class);
+        List<Aventura> a = consulta.getResultList();
+        return a;
+    }
+
 }

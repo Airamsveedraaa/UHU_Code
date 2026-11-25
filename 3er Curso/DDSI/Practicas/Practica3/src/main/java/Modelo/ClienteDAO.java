@@ -28,6 +28,14 @@ public class ClienteDAO {
         return !c.isEmpty();
     }
     
+        public List<Cliente> listaClientes(Session sesion) {
+        Query<Cliente> consulta = sesion.createNamedQuery("Cliente.findAll", Cliente.class);
+        List<Cliente> c = consulta.getResultList();    
+        return c;
+    }
+    
+    
+    
     
     
         /**

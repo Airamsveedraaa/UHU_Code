@@ -6,13 +6,10 @@ package Controlador;
 
 import Modelo.Cliente;
 import Modelo.ClienteDAO;
-import Vista.VistaCliente;
-import java.time.LocalDate;
-import java.time.Period;
-import java.time.format.DateTimeFormatter;
-import java.time.format.ResolverStyle;
-import java.util.Scanner;
-import org.hibernate.HibernateException;
+import Vista.GestionTablasCliente;
+import Vista.VistaGestionClientes;
+import Vista.VistaMensajes;
+import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -23,41 +20,50 @@ import org.hibernate.Transaction;
  */
 public class ControladorCliente {
 
-    private final Scanner sc = new Scanner(System.in);
     private final SessionFactory sessionFactory;
     private final ClienteDAO clienteDAO;
-    private VistaCliente vistaC = new VistaCliente();
+    private VistaGestionClientes vClientes;
+    private VistaMensajes vMensaje;
 
-    public ControladorCliente(SessionFactory sessionFactory) {
+    public ControladorCliente(SessionFactory sessionFactory, VistaGestionClientes vClientes) {
         this.sessionFactory = sessionFactory;
         this.clienteDAO = new ClienteDAO();
-        menuCliente();
-
+        this.vClientes = vClientes;
+        this.vMensaje = new VistaMensajes();
     }
 
-    private void menuCliente() {
+    public void inicializarVista() {
+        GestionTablasCliente.dibujarTablaClientes(vClientes);
+        refrescaTablaClientes();
+    }
 
-        String opcion = "";
-        do {
-            vistaC.mostrarMenuCliente();
-            opcion = sc.nextLine();
-            switch (opcion) {
+    private void refrescaTablaClientes() {
 
-                case "1":
+        Session sesion = null;
+        Transaction tr = null;
+        try {
 
-                    altaCliente();
-
-                    break;
-                case "2":
-                    System.out.println("Volviendo al menu principal...");
-                    break;
-                default:
-                    System.out.println("Opcion no valida");
+            sesion = sessionFactory.openSession();
+            tr = sesion.beginTransaction();
+            
+            List<Cliente> clientes = clienteDAO.listaClientes(sesion);
+            GestionTablasCliente.vaciarTablaClientes();
+            GestionTablasCliente.rellenarTablaClientes(clientes);
+            tr.commit();
+        } catch (Exception e) {
+            if (tr != null && tr.isActive()) {
+                tr.rollback();
             }
-        } while (!opcion.equals("2"));
+            vMensaje.Mensaje(null, "Error en la petición de clientes\n" + e.getMessage(), "AVISO", "error");
+        } finally {
+            if (sesion != null && sesion.isOpen()) {
+                sesion.close();
+            }
+
+        }
     }
 
-    private void altaCliente() {
+        /*private void altaCliente() {
 
         Session sesion = null;
         Transaction tr = null;
@@ -110,16 +116,15 @@ public class ControladorCliente {
                 sesion.close();
             }
         }
-    }
-
-    /**
-     * Calcula los años cumplidos entre una fecha de nacimiento y otra fecha
-     *
-     * @param nacimiento -> fecha de nacimiento
-     * @param aFecha -> fecha en la que se calcula la edad
-     * @return edad en años cumplidos
-     */
-    public static int calcularEdad(LocalDate nacimiento, LocalDate aFecha) {
+    }*/
+        /**
+         * Calcula los años cumplidos entre una fecha de nacimiento y otra fecha
+         *
+         * @param nacimiento -> fecha de nacimiento
+         * @param aFecha -> fecha en la que se calcula la edad
+         * @return edad en años cumplidos
+         */
+        /* public static int calcularEdad(LocalDate nacimiento, LocalDate aFecha) {
         return Period.between(nacimiento, aFecha).getYears();
     }
 
@@ -149,5 +154,5 @@ public class ControladorCliente {
         c.setFechaNacimiento(LocalDate.parse(sc.nextLine(), DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT)));
 
         return c;
+    }*/
     }
-}

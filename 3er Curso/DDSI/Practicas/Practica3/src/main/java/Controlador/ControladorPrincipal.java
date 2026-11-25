@@ -5,6 +5,9 @@
 package Controlador;
 
 import Config.HibernateUtil;
+import Vista.GestionTablasAventuras;
+import Vista.GestionTablasCliente;
+import Vista.GestionTablasGuia;
 import Vista.VistaGestionAventuras;
 import Vista.VistaGestionClientes;
 import Vista.VistaGestionGuias;
@@ -59,7 +62,22 @@ public class ControladorPrincipal implements ActionListener {
         vP.getContentPane().add(vClientes, "Clientes");
         vP.getContentPane().add(vGuias, "Guias");
 
+        //Inicializar tablas de clientes
+        GestionTablasCliente.inicializarTablaClientes(vClientes);
+        ControladorCliente cCli = new ControladorCliente(sessionFactory, vClientes);
+        cCli.inicializarVista();
+                
+        //Inicializar la de guias
+        GestionTablasGuia.inicializarTablaGuias(vGuias);
+        ControladorGuia cG = new ControladorGuia(sessionFactory, vGuias);
+        cG.inicializarVista();
+        
+        //Inicializar la de aventuras
+        GestionTablasAventuras.inicializarTablaAventuras(vAventuras);
+        ControladorAventura cA = new ControladorAventura(sessionFactory, vAventuras);
+        cA.inicializarVista();
     }
+    
 
     private void addListeners() {
         vP.jMenuItem_Inicio.addActionListener(this);

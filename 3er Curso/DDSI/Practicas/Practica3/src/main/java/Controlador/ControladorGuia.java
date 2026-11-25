@@ -6,14 +6,13 @@ package Controlador;
 
 import Modelo.Guia;
 import Modelo.GuiaDAO;
-import Vista.VistaGuia;
+import Vista.GestionTablasGuia;
+import Vista.VistaGestionGuias;
+import Vista.VistaMensajes;
 import java.util.List;
-import java.util.Scanner;
-import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.query.Query;
 
 /**
  *
@@ -23,38 +22,48 @@ public class ControladorGuia {
 
     private final SessionFactory sessionFactory;
     private final GuiaDAO guiaDAO;
-    private final VistaGuia vistaG = new VistaGuia();
-    Scanner sc = new Scanner(System.in);
+    private VistaGestionGuias vGuias;
+    private VistaMensajes vMensaje;
 
-    public ControladorGuia(SessionFactory sessionFactory) {
+    public ControladorGuia(SessionFactory sessionFactory, VistaGestionGuias vGuias) {
         this.sessionFactory = sessionFactory;
         this.guiaDAO = new GuiaDAO();
-        menuGuia();
+        this.vGuias = vGuias;
+        this.vMensaje = new VistaMensajes();
     }
 
-    private void menuGuia() {
+    public void inicializarVista() {
+        GestionTablasGuia.dibujarTablaGuias(vGuias);
+        refrescaTablaGuias();
+    }
 
-        String opcion = "";
-        do {
-            vistaG.mostrarMenuGuia();
-            opcion = sc.nextLine();
-            switch (opcion) {
+    private void refrescaTablaGuias() {
 
-                case "1":
+        Session sesion = null;
+        Transaction tr = null;
+        try {
 
-                    modificarTlf();
-
-                    break;
-                case "2":
-                    System.out.println("Volviendo al menu principal...");
-                    break;
-                default:
-                    System.out.println("Opcion no valida");
+            sesion = sessionFactory.openSession();
+            tr = sesion.beginTransaction();
+            
+            List<Guia> guias = guiaDAO.listaGuias(sesion);
+            GestionTablasGuia.vaciarTablaGuias();
+            GestionTablasGuia.rellenarTablaGuias(guias);
+            tr.commit();
+        } catch (Exception e) {
+            if (tr != null && tr.isActive()) {
+                tr.rollback();
             }
-        } while (!opcion.equals("2"));
+            vMensaje.Mensaje(null, "Error en la petición de guias\n" + e.getMessage(), "AVISO", "error");
+        } finally {
+            if (sesion != null && sesion.isOpen()) {
+                sesion.close();
+            }
+
+        }
     }
 
-    private void modificarTlf() {
+    /*private void modificarTlf() {
 
         Session sesion = null;
         Transaction tr = null;
@@ -97,6 +106,6 @@ public class ControladorGuia {
                 sesion.close();
             }
         }
-    }
+    }*/
 
 }
