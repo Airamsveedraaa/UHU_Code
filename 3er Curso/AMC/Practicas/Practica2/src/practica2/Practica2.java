@@ -4,6 +4,8 @@
  */
 package practica2;
 
+import java.util.Scanner;
+
 /**
  *
  * @author Airam
@@ -12,6 +14,7 @@ package practica2;
 public class Practica2 {
 
     /**
+     * Usar modo texto o gráfico
      * @param args the command line arguments
      */
     public static void main(String[] args) {
@@ -21,6 +24,18 @@ public class Practica2 {
         //PARA EXAMEN TEORIA:
         //trasformar de uno a otro: grafo, gramatica, expresion regular
         //transformar de uno a otro: automata finito determinista, no determinista
+        
+        Scanner sc=new Scanner(System.in);
+        System.out.println("1. Modo texto");
+        System.out.println("2. Modo gráfico");
+        System.out.println("Opción: ");
+        String opcion=sc.nextLine().trim();
+        if(opcion.equals("1")){
+            MenuTexto.main(args);
+        }else{
+            VentanaPrincipal.main(args);
+        }
+        
     }
     
 }
