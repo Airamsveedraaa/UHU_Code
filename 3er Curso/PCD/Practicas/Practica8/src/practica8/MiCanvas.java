@@ -107,7 +107,7 @@ public class MiCanvas extends Canvas {
     }
 
     @Override
-    public void paint(Graphics g) {
+    public synchronized void paint(Graphics g) {
 
         Font f = new Font("Comic Sans MS", Font.BOLD, 20);
         Image img = createImage(getWidth(), getHeight());

@@ -34,7 +34,13 @@ public class ClienteDAO {
         return c;
     }
     
+    public Cliente buscarCliente(Session sesion, String idCli){
+        return sesion.find(Cliente.class, idCli);
+    }
     
+    public void eliminarCliente(Session sesion, Cliente cli){
+        sesion.remove(cli);
+    }
     
     
     

@@ -9,7 +9,10 @@ import Modelo.ClienteDAO;
 import Vista.GestionTablasCliente;
 import Vista.VistaGestionClientes;
 import Vista.VistaMensajes;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.List;
+import javax.swing.JOptionPane;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -18,7 +21,7 @@ import org.hibernate.Transaction;
  *
  * @author Airam
  */
-public class ControladorCliente {
+public class ControladorCliente implements ActionListener {
 
     private final SessionFactory sessionFactory;
     private final ClienteDAO clienteDAO;
@@ -30,6 +33,7 @@ public class ControladorCliente {
         this.clienteDAO = new ClienteDAO();
         this.vClientes = vClientes;
         this.vMensaje = new VistaMensajes();
+        addListeners();
     }
 
     public void inicializarVista() {
@@ -45,7 +49,7 @@ public class ControladorCliente {
 
             sesion = sessionFactory.openSession();
             tr = sesion.beginTransaction();
-            
+
             List<Cliente> clientes = clienteDAO.listaClientes(sesion);
             GestionTablasCliente.vaciarTablaClientes();
             GestionTablasCliente.rellenarTablaClientes(clientes);
@@ -63,7 +67,77 @@ public class ControladorCliente {
         }
     }
 
-        /*private void altaCliente() {
+    private void addListeners() {
+        vClientes.jButtonNuevo.addActionListener(this);
+        vClientes.jButtonBaja.addActionListener(this);
+        vClientes.jButtonModificar.addActionListener(this);
+
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+
+        switch (e.getActionCommand()) {
+            case "NuevoCliente":
+                vMensaje.Mensaje(vClientes, "Has pulsado Nuevo", "Prueba", "info");
+                break;
+            case "BajaCliente":
+                bajaCliente();
+                break;
+            case "ModificarCliente":
+                vMensaje.Mensaje(vClientes, "Has pulsado Modificar", "Prueba", "info");
+                break;
+            default:
+                vMensaje.Mensaje(vClientes, "ERROR, NO SE HA PULSADO BOTON", "ERROR", "error");
+                break;
+        }
+
+    }
+
+    private void bajaCliente() {
+        int fila = vClientes.jTableClientes.getSelectedRow();
+        if (fila == -1) {
+            vMensaje.Mensaje(vClientes, "¡No has seleccionado ningún cliente!", "¡AVISO!", "aviso");
+            return;
+        }
+        String idCli = (String) vClientes.jTableClientes.getValueAt(fila, 0);
+        int respuesta = vMensaje.confirmar(vClientes, "¿Seguro que quieres dar de baja el cliente " + idCli + "?");
+        if (respuesta != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        Session sesion = null;
+        Transaction tr = null;
+
+        try {
+
+            sesion = sessionFactory.openSession();
+            tr = sesion.beginTransaction();
+
+            Cliente c = clienteDAO.buscarCliente(sesion, idCli);
+            if (c == null) {
+                throw new IllegalArgumentException("El cliente ya no existe");
+            } else if (!c.getReservas().isEmpty()) {
+                throw new IllegalArgumentException("El cliente aún tiene reservas activas");
+            }
+            clienteDAO.eliminarCliente(sesion, c);
+            tr.commit();
+
+            refrescaTablaClientes();
+            vMensaje.Mensaje(vClientes, "Cliente " + idCli + " eliminado exitosamente", "Resultado Operacion", "info");
+        } catch (Exception e) {
+            if (tr != null && tr.isActive()) {
+                tr.rollback();
+            }
+            vMensaje.Mensaje(vClientes, "Error en la eliminación del cliente " + e.getMessage(), "ERROR", "error");
+        } finally {
+            if (sesion != null && sesion.isOpen()) {
+                sesion.close();
+            }
+        }
+    }
+
+    /*private void altaCliente() {
 
         Session sesion = null;
         Transaction tr = null;
@@ -117,14 +191,14 @@ public class ControladorCliente {
             }
         }
     }*/
-        /**
-         * Calcula los años cumplidos entre una fecha de nacimiento y otra fecha
-         *
-         * @param nacimiento -> fecha de nacimiento
-         * @param aFecha -> fecha en la que se calcula la edad
-         * @return edad en años cumplidos
-         */
-        /* public static int calcularEdad(LocalDate nacimiento, LocalDate aFecha) {
+    /**
+     * Calcula los años cumplidos entre una fecha de nacimiento y otra fecha
+     *
+     * @param nacimiento -> fecha de nacimiento
+     * @param aFecha -> fecha en la que se calcula la edad
+     * @return edad en años cumplidos
+     */
+    /* public static int calcularEdad(LocalDate nacimiento, LocalDate aFecha) {
         return Period.between(nacimiento, aFecha).getYears();
     }
 
@@ -155,4 +229,4 @@ public class ControladorCliente {
 
         return c;
     }*/
-    }
+}

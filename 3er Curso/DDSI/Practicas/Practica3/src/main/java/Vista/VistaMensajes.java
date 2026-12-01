@@ -26,6 +26,8 @@ public class VistaMensajes {
             tipo = JOptionPane.INFORMATION_MESSAGE;
         } else if ("error".equals(tipoMensaje)) {
             tipo = JOptionPane.ERROR_MESSAGE;
+        } else if("aviso".equals(tipoMensaje)){
+            tipo = JOptionPane.WARNING_MESSAGE;
         }
         JOptionPane.showMessageDialog(C, texto, titulo, tipo);
     }
@@ -40,5 +42,11 @@ public class VistaMensajes {
      */
     public int Dialogo(Component C, String texto) {
         return JOptionPane.showConfirmDialog(C, texto, "Atención", JOptionPane.YES_NO_CANCEL_OPTION);
+    }
+    
+    public int confirmar(Component c, String texto){
+        
+        return JOptionPane.showConfirmDialog(c, texto,"Confirmacion",JOptionPane.YES_NO_OPTION);
+        
     }
 }
