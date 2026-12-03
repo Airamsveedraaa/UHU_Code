@@ -17,4 +17,9 @@ public class Generador {
         // TODO code application logic here
     }
     
+    /**
+     * RMI, acceso remoto a los recursos para aplicaciones distribuidas
+     * 
+     */
+    
 }
