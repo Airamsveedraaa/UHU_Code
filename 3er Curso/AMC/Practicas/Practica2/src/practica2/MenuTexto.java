@@ -34,7 +34,7 @@ public class MenuTexto {
                     String ruta = sc.nextLine().trim();
                     try {
                         sim = LectorAutomata.leerFichero(ruta);
-                        System.out.println("Automata cargado: \n" + sim);
+                        System.out.println("Automata cargado: \n" + sim.descripcion());
                     } catch (Exception e) {
                         System.out.println("No se ha podido cargar" + e.getMessage());
                     }
@@ -42,7 +42,7 @@ public class MenuTexto {
                 case 2:
                     try {
                         sim = LectorAutomata.pedirTeclado(sc);
-                        System.out.println("Automata cargado: \n" + sim);
+                        System.out.println("Automata cargado: \n" + sim.descripcion());
                     } catch (Exception e) {
                         System.out.println("Automata no valido: " + e.getMessage());
                     }
@@ -52,6 +52,8 @@ public class MenuTexto {
                         System.out.println("Primero carga un automata");
                     } else {
                         System.out.println(sim);
+                        System.out.println();
+                        System.out.println(sim.descripcion());
                     }
                     break;
                 case 4:
