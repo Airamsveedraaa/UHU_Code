@@ -169,4 +169,8 @@ public class LectorAutomata {
         return linea.substring(linea.indexOf(":") + 1).trim();
         //devuelve todo lo que hay despues de :
     }
+
+    static String textoSimbolo(char c) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 }
