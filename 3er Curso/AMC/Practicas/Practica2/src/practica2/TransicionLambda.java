@@ -7,14 +7,26 @@ package practica2;
 import java.util.ArrayList;
 
 /**
+ * Una transicion lambda de un AFND: (estado origen, lista de estados destino).
+ *
+ * Es f(q, λ) = {p1, p2, ...}: el automata puede pasar de q a esos estados
+ * sin leer ningun simbolo de la cadena. Por eso no tiene simbolo.
+ * Solo existen en los AFND.
  *
  * @author Airam
+ * @author Laura
  */
 public class TransicionLambda {
     
     private int origen;
     private ArrayList<Integer> destinos;
     
+    /**
+     * Crea la transicion lambda f(origen, λ) = destinos.
+     *
+     * @param origen   estado de partida
+     * @param destinos estados a los que se llega sin leer nada
+     */
     public TransicionLambda(int origen, ArrayList<Integer> destinos){
         this.origen = origen;
         this.destinos = destinos;

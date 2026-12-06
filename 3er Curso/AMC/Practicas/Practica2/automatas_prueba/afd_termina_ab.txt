@@ -1,0 +1,12 @@
+TIPO: AFD
+ESTADOS: A B C
+INICIAL: A
+FINALES: C
+TRANSICIONES:
+A 'a' B
+A 'b' A
+B 'a' B
+B 'b' C
+C 'a' B
+C 'b' A
+FIN

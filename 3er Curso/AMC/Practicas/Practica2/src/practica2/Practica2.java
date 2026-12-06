@@ -7,6 +7,8 @@ package practica2;
 import java.util.Scanner;
 
 /**
+ * Clase principal del simulador de AFD y AFND: pregunta si se quiere usar el
+ * modo texto o el modo grafico.
  *
  * @author Airam
  * @author Laura

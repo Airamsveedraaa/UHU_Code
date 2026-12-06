@@ -1,0 +1,8 @@
+TIPO: AFD
+ESTADOS: q0 q1
+INICIAL: q0
+FINALES: q1
+TRANSICIONES:
+q0 'a' q1
+q0 'a' q0
+FIN

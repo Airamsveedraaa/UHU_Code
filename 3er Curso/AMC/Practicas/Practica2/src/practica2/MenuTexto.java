@@ -3,13 +3,22 @@ package practica2;
 import java.util.Scanner;
 
 /**
+ * Menu en modo texto: cargar el automata (fichero o teclado), mostrarlo y
+ * simular cadenas de una vez o paso a paso.
  *
+ * @author Airam
  * @author Laura
  */
 public class MenuTexto {
 
+    /**
+     * Muestra el menu hasta que se elige la opcion 0.
+     *
+     * @param args argumentos (no se usan)
+     */
     static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        //Automata cargado con la opcion 1 o 2. Empieza sin ninguno
         Simulacion sim = null;
         int opcion;
 
@@ -23,6 +32,7 @@ public class MenuTexto {
             System.out.print("Opcion: ");
 
             try {
+                //Integer.parseInt convierte el texto en numero
                 opcion = Integer.parseInt(sc.nextLine().trim());
             } catch (Exception e) {
                 opcion = -1;
@@ -51,6 +61,7 @@ public class MenuTexto {
                     if (sim == null) {
                         System.out.println("Primero carga un automata");
                     } else {
+                        //El automata como en el fichero, y despues la quintupla y la tabla
                         System.out.println(sim);
                         System.out.println();
                         System.out.println(sim.descripcion());
@@ -61,6 +72,7 @@ public class MenuTexto {
                         System.out.println("Primero carga un automata");
                     } else {
                         System.out.println("Cadena entrada: ");
+                        //nextLine sin trim: asi tambien se puede probar la cadena vacia
                         String cadena = sc.nextLine();
                         System.out.println(sim.simularTodo(cadena));
                     }
@@ -73,6 +85,7 @@ public class MenuTexto {
                         String cadena = sc.nextLine();
                         sim.empezar(cadena);
                         System.out.println(sim.textoInicio());
+                        //Un paso cada vez que se pulsa Enter
                         while (!sim.terminada()) {
                             System.out.println("Enter para siguiente paso");
                             sc.nextLine();

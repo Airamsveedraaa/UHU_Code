@@ -2,6 +2,7 @@ package practica2;
 
 /**
  *
+ * @author Airam
  * @author Laura
  */
 public class VentanaPrincipal {
