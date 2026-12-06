@@ -30,7 +30,7 @@ public class LectorAutomata {
         String texto = ""; //String donde se guardará todo
 
         System.out.println("TIPO (AFD/AFND)"); //definir tipo de automata
-        String tipo = sc.nextLine().toUpperCase();
+        String tipo = sc.nextLine().trim().toUpperCase();
         texto += "TIPO: " + tipo + "\n";
 
         System.out.println("Estados separados por espacios, ej:" //definir sus estados
@@ -59,7 +59,7 @@ public class LectorAutomata {
         texto += leerHastaFin(sc);
         if (tipo.equals("AFND")) {
             //no determinista tiene transiciones LAMBDA
-            texto += "TRANSICIONES LAMBDA: \n";
+            texto += "TRANSICIONES LAMBDA:\n";
             System.out.println("Transiciones lambda, una por línea, ej: "
                     + "\nq0 q1 q2. Escribe FIN para finalizar:");
             texto += leerHastaFin(sc);
@@ -80,7 +80,7 @@ public class LectorAutomata {
                 //si hay algo que leer, lee
                 lineas += linea + "\n";
             }
-            linea = sc.nextLine();//pasamos a la siguiente linea por si hay algo
+            linea = sc.nextLine().trim();//pasamos a la siguiente linea por si hay algo
         }
         return lineas;
     }
@@ -119,7 +119,7 @@ public class LectorAutomata {
                 case "FINALES" ->
                     finales = valor(linea).split("\\s+");
                 case "TRANSICIONES" ->
-                    bloque = clave.contains("LAMBDA") ? 2 : 1;
+                    bloque = linea.toUpperCase().contains("LAMBDA") ? 2 : 1;
                 default -> {
                     //no es cabecera, asi que es transicion del bloque en el que estemos
                     if (bloque == 1) {
@@ -187,6 +187,7 @@ public class LectorAutomata {
             if (destino.isEmpty() || destino.split("\\s+").length != 1) {
                 throw new Exception("En un AFD cada transicion va a un solo estado: " + linea);
             }
+            afd.agregarTransicion(numero(afd.getEstados(),origen), simbolo, numero(afd.getEstados(),destino));
         }
         return afd;
     }
