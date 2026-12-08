@@ -28,7 +28,7 @@ public class ClienteDAO {
         return !c.isEmpty();
     }
     
-        public List<Cliente> listaClientes(Session sesion) {
+    public List<Cliente> listaClientes(Session sesion) {
         Query<Cliente> consulta = sesion.createNamedQuery("Cliente.findAll", Cliente.class);
         List<Cliente> c = consulta.getResultList();    
         return c;
@@ -43,6 +43,10 @@ public class ClienteDAO {
     }
     
     
+    public void modificarCliente(Session sesion, Cliente c) {
+        
+        sesion.merge(c);
+    }
     
         /**
      * Genera el siguiente identificador libre de una tabla (R13). Ej:
@@ -62,4 +66,5 @@ public class ClienteDAO {
         //con digitos = 3 el formato queda "%03d"
         return prefijo + String.format("%0" + digitos + "d", numero + 1);
     }
+
 }
