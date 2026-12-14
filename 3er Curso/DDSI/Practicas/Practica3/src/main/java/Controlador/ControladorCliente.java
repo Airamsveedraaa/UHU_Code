@@ -6,6 +6,7 @@ package Controlador;
 
 import Modelo.Cliente;
 import Modelo.ClienteDAO;
+import Modelo.UtilDAO;
 import Vista.GestionTablasCliente;
 import Vista.VistaCRUDCliente;
 import Vista.VistaGestionClientes;
@@ -102,7 +103,7 @@ public class ControladorCliente implements ActionListener {
 
             sesion = sessionFactory.openSession();
             tr = sesion.beginTransaction();
-            id = clienteDAO.siguienteId(sesion, "CLIENTE", "idCliente", "CL", 3);
+            id = UtilDAO.siguienteId(sesion, "CLIENTE", "idCliente", "CL", 3);
 
             tr.commit();
         } catch (Exception e) {

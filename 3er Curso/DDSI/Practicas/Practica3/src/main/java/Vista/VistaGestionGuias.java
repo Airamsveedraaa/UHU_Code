@@ -29,6 +29,9 @@ public class VistaGestionGuias extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTableGuias = new javax.swing.JTable();
+        jButtonNuevoGuia = new javax.swing.JButton();
+        jButtonBajaGuia = new javax.swing.JButton();
+        jButtonModificarGuia = new javax.swing.JButton();
 
         jLabel1.setText("Gestión de Guías");
 
@@ -45,6 +48,15 @@ public class VistaGestionGuias extends javax.swing.JPanel {
         ));
         jScrollPane1.setViewportView(jTableGuias);
 
+        jButtonNuevoGuia.setText("Nuevo Guía");
+        jButtonNuevoGuia.setActionCommand("NuevoGuia");
+
+        jButtonBajaGuia.setText("Baja Guia");
+        jButtonBajaGuia.setActionCommand("BajaGuia");
+
+        jButtonModificarGuia.setText("Modificar Guía");
+        jButtonModificarGuia.setActionCommand("ModificarGuia");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -53,6 +65,14 @@ public class VistaGestionGuias extends javax.swing.JPanel {
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
             .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 660, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jButtonNuevoGuia)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jButtonBajaGuia)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jButtonModificarGuia)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -60,12 +80,21 @@ public class VistaGestionGuias extends javax.swing.JPanel {
                 .addContainerGap()
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 213, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButtonNuevoGuia)
+                    .addComponent(jButtonBajaGuia)
+                    .addComponent(jButtonModificarGuia))
+                .addGap(33, 33, 33))
         );
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    public javax.swing.JButton jButtonBajaGuia;
+    public javax.swing.JButton jButtonModificarGuia;
+    public javax.swing.JButton jButtonNuevoGuia;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     public javax.swing.JTable jTableGuias;

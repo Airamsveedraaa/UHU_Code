@@ -49,4 +49,22 @@ public class GuiaDAO{
         return g;
     }
     
+    public void insertarGuia(Session sesion, Guia guia) {
+        sesion.persist(guia);
+    }
+    
+     public Guia buscarGuia(Session sesion, String idG){
+        return sesion.find(Guia.class, idG);
+    }
+    
+    public void eliminarGuia(Session sesion, Guia g){
+        sesion.remove(g);
+    }
+    
+    
+    public void modificarGuia(Session sesion, Guia g) {
+        
+        sesion.merge(g);
+    }
+    
 }
