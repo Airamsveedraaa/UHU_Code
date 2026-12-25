@@ -6,7 +6,9 @@ package Controlador;
 
 import Modelo.Aventura;
 import Modelo.AventuraDAO;
+import Modelo.Reserva;
 import Modelo.Turno;
+import Modelo.TurnoDAO;
 import Modelo.UtilDAO;
 import Vista.GestionTablasAventuras;
 import Vista.VistaCRUDAventura;
@@ -17,7 +19,10 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.Period;
 import java.time.ZoneId;
+import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.WindowConstants;
@@ -36,11 +41,13 @@ public class ControladorAventura implements ActionListener {
     private VistaGestionAventuras vAventuras;
     private VistaMensajes vMensaje;
     private VistaCRUDAventura vCRUDAventura;
+    private TurnoDAO turnoDAO;
     private boolean esAlta;
 
     public ControladorAventura(SessionFactory sessionFactory, VistaGestionAventuras vAventuras) {
         this.sessionFactory = sessionFactory;
         this.aventuraDAO = new AventuraDAO();
+        this.turnoDAO = new TurnoDAO();
         this.vAventuras = vAventuras;
         this.vMensaje = new VistaMensajes();
         this.vCRUDAventura = new VistaCRUDAventura();
@@ -180,6 +187,51 @@ public class ControladorAventura implements ActionListener {
             if (esAlta) {
                 aventuraDAO.insertarAventura(sesion, a);
             } else {
+                Aventura original = aventuraDAO.buscarAventura(sesion, a.getIdAventura());
+                List<Turno> turnos = new ArrayList<>(original.getTurnos());
+                int nuevaDur = a.getDuracion();
+
+                // R12 + R4: los turnos de esta aventura no pueden solaparse con la nueva duración
+                for (int i = 0; i < turnos.size(); i++) {
+                    for (int j = i + 1; j < turnos.size(); j++) {
+                        Turno t1 = turnos.get(i);
+                        Turno t2 = turnos.get(j);
+                        if (ControladorTurno.seSolapan(t1.getFechaHora(), nuevaDur, t2.getFechaHora(), nuevaDur)) {
+                            throw new IllegalArgumentException("R4: con una duración de " + nuevaDur
+                                    + " minutos, los turnos " + t1.getIdTurno() + " (" + t1.getFechaHora()
+                                    + ") y " + t2.getIdTurno() + " (" + t2.getFechaHora() + ") se solaparían");
+                        }
+                    }
+                }
+
+                // R12 + R5: los guías de sus turnos no pueden quedar en dos turnos a la vez
+                for (Turno t : turnos) {
+                    for (Turno otro : turnoDAO.turnosDeGuia(sesion, t.getGuia().getIdGuia())) {
+                        if (otro.getAventura().getIdAventura().equals(a.getIdAventura())) {
+                            continue;   // los turnos de esta aventura ya los comprueba R4
+                        }
+                        if (ControladorTurno.seSolapan(t.getFechaHora(), nuevaDur, otro.getFechaHora(), otro.getAventura().getDuracion())) {
+                            throw new IllegalArgumentException("R5: con una duración de " + nuevaDur
+                                    + " minutos, el guía " + t.getGuia().getIdGuia() + " tendría a la vez el turno "
+                                    + t.getIdTurno() + " y el turno " + otro.getIdTurno()
+                                    + " de la aventura " + otro.getAventura().getIdAventura());
+                        }
+                    }
+                }
+
+                // R12 + R7: los clientes con reserva deben tener la edad mínima en la fecha del turno
+                for (Turno t : turnos) {
+                    for (Reserva r : t.getReservas()) {
+                        int edad = Period.between(r.getCliente().getFechaNacimiento(),
+                                t.getFechaHora().toLocalDate()).getYears();
+                        if (edad < a.getEdadMinima()) {
+                            throw new IllegalArgumentException("R7: el cliente " + r.getCliente().getIdCliente()
+                                    + " tendrá " + edad + " años en el turno " + t.getIdTurno()
+                                    + " y la edad mínima sería " + a.getEdadMinima());
+                        }
+                    }
+                }
+
                 aventuraDAO.modificarAventura(sesion, a);
             }
             tr.commit();
@@ -309,7 +361,6 @@ public class ControladorAventura implements ActionListener {
         }
     }
 
-    
     private void modificarAventura() {
         int fila = vAventuras.jTableAventuras.getSelectedRow();
         if (fila == -1) {
@@ -349,12 +400,26 @@ public class ControladorAventura implements ActionListener {
         vCRUDAventura.jComboBoxDificultad.setSelectedItem(a.getDificultad());
         vCRUDAventura.jComboBoxTipo.setSelectedItem(a.getTipo());
 
-
         esAlta = false;
         vCRUDAventura.setTitle("Modificar Aventura");
         vCRUDAventura.setVisible(true);
         refrescaTablaAventuras();
     }
+
+    private void gestionTurnos() {
+
+        int fila = vAventuras.jTableAventuras.getSelectedRow();
+        if (fila == -1) {
+            vMensaje.Mensaje(vAventuras, "¡No has seleccionado ninguna aventura!", "¡AVISO!", "aviso");
+            return;
+        }
+
+        String idAv = (String) vAventuras.jTableAventuras.getValueAt(fila, 0);
+        String nombre = (String) vAventuras.jTableAventuras.getValueAt(fila, 1);
+
+        new ControladorTurno(sessionFactory, idAv, nombre);
+    }
+
     @Override
     public void actionPerformed(ActionEvent e) {
         switch (e.getActionCommand()) {
@@ -368,7 +433,7 @@ public class ControladorAventura implements ActionListener {
                 modificarAventura();
                 break;
             case "GestiondeTurnos":
-                vMensaje.Mensaje(vAventuras, "Has pulsado el boton Gestion de Turnos", "Prueba", "info");
+                gestionTurnos();
                 break;
             case "AceptarAventura":
                 aceptarAventura();

@@ -23,4 +23,32 @@ public class TurnoDAO {
         return turnos;
     }
 
+    public List<Turno> turnosDeAventura(Session sesion, String idAventura) {
+        Query<Turno> consulta = sesion.createNamedQuery("Turno.findByAventura", Turno.class);
+        consulta.setParameter("idAventura", idAventura);
+        List<Turno> t = consulta.getResultList();
+
+        return t;
+    }
+
+    public Turno buscarTurno(Session sesion, String idt) {
+        return sesion.find(Turno.class, idt);
+    }
+
+    public void eliminarTurno(Session sesion, Turno t) {
+        sesion.remove(t);
+    }
+
+    public void insertarTurno(Session sesion, Turno t) {
+        sesion.persist(t);
+    }
+
+    public List<Turno> turnosDeGuia(Session sesion, String idGuia) {
+        Query<Turno> consulta = sesion.createNamedQuery("Turno.findByGuia", Turno.class);
+        consulta.setParameter("idGuia", idGuia);
+        List<Turno> t = consulta.getResultList();
+
+        return t;
+    }
+
 }
