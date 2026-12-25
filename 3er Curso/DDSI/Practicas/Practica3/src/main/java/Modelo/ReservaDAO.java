@@ -4,6 +4,9 @@
  */
 package Modelo;
 
+import java.util.List;
+import org.hibernate.Session;
+import org.hibernate.query.Query;
 
 /**
  * Clase Reserva generada automaticamente para hibernate y poder usarla contra
@@ -11,8 +14,30 @@ package Modelo;
  *
  * @author Airam
  */
-
 public class ReservaDAO {
 
+    public List<Reserva> reservasDeTurno(Session sesion, String idTurno) {
+
+        Query<Reserva> consulta = sesion.createNamedQuery("Reserva.findByTurno", Reserva.class);
+        consulta.setParameter("idTurno", idTurno);
+
+        return consulta.getResultList();
+    }
+
+    public void eliminarReserva(Session sesion, Reserva r) {
+        sesion.remove(r);
+    }
+
+    public Reserva buscarReserva(Session sesion, String idR) {
+        return sesion.find(Reserva.class, idR);
+    }
+
+    public void insertarReserva(Session sesion, Reserva r) {
+        sesion.persist(r);
+    }
+
+    public void modificarReserva(Session sesion, Reserva r) {
+        sesion.merge(r);
+    }
 
 }

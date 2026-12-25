@@ -35,6 +35,8 @@ public class VistaPrincipal extends javax.swing.JFrame {
         jMenuItem_Clientes = new javax.swing.JMenuItem();
         Opcion_menu_Guias = new javax.swing.JMenu();
         jMenuItem_Guias = new javax.swing.JMenuItem();
+        Opcion_menu_Utilidades = new javax.swing.JMenu();
+        jMenuItem_Reservas = new javax.swing.JMenuItem();
         Opcion_menu_Salir = new javax.swing.JMenu();
         jMenuItem_Salir = new javax.swing.JMenuItem();
 
@@ -74,6 +76,14 @@ public class VistaPrincipal extends javax.swing.JFrame {
 
         jMenuBar1.add(Opcion_menu_Guias);
 
+        Opcion_menu_Utilidades.setText("Utilidades");
+
+        jMenuItem_Reservas.setText("Reservas");
+        jMenuItem_Reservas.setActionCommand("Reservas");
+        Opcion_menu_Utilidades.add(jMenuItem_Reservas);
+
+        jMenuBar1.add(Opcion_menu_Utilidades);
+
         Opcion_menu_Salir.setText("Salir");
 
         jMenuItem_Salir.setText("Salir de la Aplicación");
@@ -104,12 +114,14 @@ public class VistaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenu Opcion_menu_Clientes;
     private javax.swing.JMenu Opcion_menu_Guias;
     private javax.swing.JMenu Opcion_menu_Salir;
+    private javax.swing.JMenu Opcion_menu_Utilidades;
     private javax.swing.JMenu Opcion_menu_inicio;
     private javax.swing.JMenuBar jMenuBar1;
     public javax.swing.JMenuItem jMenuItem_Aventuras;
     public javax.swing.JMenuItem jMenuItem_Clientes;
     public javax.swing.JMenuItem jMenuItem_Guias;
     public javax.swing.JMenuItem jMenuItem_Inicio;
+    public javax.swing.JMenuItem jMenuItem_Reservas;
     public javax.swing.JMenuItem jMenuItem_Salir;
     // End of variables declaration//GEN-END:variables
 }

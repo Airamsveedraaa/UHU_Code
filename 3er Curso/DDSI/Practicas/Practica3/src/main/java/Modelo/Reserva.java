@@ -31,6 +31,7 @@ import java.time.LocalDateTime;
     @NamedQuery(name = "Reserva.findByFechaReserva", query = "SELECT r FROM Reserva r WHERE r.fechaReserva = :fechaReserva"),
     @NamedQuery(name = "Reserva.findByImporte", query = "SELECT r FROM Reserva r WHERE r.importe = :importe"),
     @NamedQuery(name = "Reserva.findByEstado", query = "SELECT r FROM Reserva r WHERE r.estado = :estado"),
+    @NamedQuery(name = "Reserva.findByTurno", query = "SELECT r FROM Reserva r WHERE r.turno.idTurno = :idTurno ORDER BY r.idReserva"),
     @NamedQuery(name = "Reserva.findByValoracion", query = "SELECT r FROM Reserva r WHERE r.valoracion = :valoracion")})
 public class Reserva implements Serializable {
 
