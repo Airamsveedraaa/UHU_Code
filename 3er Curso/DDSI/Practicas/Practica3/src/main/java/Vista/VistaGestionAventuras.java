@@ -29,6 +29,10 @@ public class VistaGestionAventuras extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTableAventuras = new javax.swing.JTable();
+        jButtonNuevaAventura = new javax.swing.JButton();
+        jButtonBajaAventura = new javax.swing.JButton();
+        jButtonModificarAventura = new javax.swing.JButton();
+        jButtonGestionTurnos = new javax.swing.JButton();
 
         jLabel1.setText("Gestión de Aventuras");
 
@@ -45,26 +49,57 @@ public class VistaGestionAventuras extends javax.swing.JPanel {
         ));
         jScrollPane1.setViewportView(jTableAventuras);
 
+        jButtonNuevaAventura.setText("Nueva Aventura");
+        jButtonNuevaAventura.setActionCommand("NuevaAventura");
+
+        jButtonBajaAventura.setText("Baja Aventura");
+        jButtonBajaAventura.setActionCommand("BajaAventura");
+
+        jButtonModificarAventura.setText("Modificar Aventura");
+        jButtonModificarAventura.setActionCommand("ModificarAventura");
+
+        jButtonGestionTurnos.setText("Gestión de Turnos");
+        jButtonGestionTurnos.setActionCommand("GestiondeTurnos");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
             .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 660, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jButtonNuevaAventura)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButtonBajaAventura)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButtonModificarAventura)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButtonGestionTurnos)))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 9, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 236, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 19, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButtonNuevaAventura)
+                    .addComponent(jButtonBajaAventura)
+                    .addComponent(jButtonModificarAventura)
+                    .addComponent(jButtonGestionTurnos)))
         );
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    public javax.swing.JButton jButtonBajaAventura;
+    public javax.swing.JButton jButtonGestionTurnos;
+    public javax.swing.JButton jButtonModificarAventura;
+    public javax.swing.JButton jButtonNuevaAventura;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     public javax.swing.JTable jTableAventuras;

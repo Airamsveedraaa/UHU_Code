@@ -309,10 +309,6 @@ public class ControladorGuia implements ActionListener {
             return;
         }
         String idg = (String) vGuias.jTableGuias.getValueAt(fila, 0);
-        int respuesta = vMensaje.confirmar(vGuias, "¿Seguro que quieres modificar el guia " + idg + "?");
-        if (respuesta != JOptionPane.YES_OPTION) {
-            return;
-        }
 
         Session sesion = null;
         Transaction tr = null;

@@ -320,10 +320,6 @@ public class ControladorCliente implements ActionListener {
             return;
         }
         String idCli = (String) vClientes.jTableClientes.getValueAt(fila, 0);
-        int respuesta = vMensaje.confirmar(vClientes, "¿Seguro que quieres modificar el cliente " + idCli + "?");
-        if (respuesta != JOptionPane.YES_OPTION) {
-            return;
-        }
 
         Session sesion = null;
         Transaction tr = null;

@@ -21,5 +21,21 @@ public class AventuraDAO {
         List<Aventura> a = consulta.getResultList();
         return a;
     }
+    
+    public Aventura buscarAventura(Session sesion, String id){
+        return sesion.find(Aventura.class, id);
+    }
+    
+    public void insertarAventura(Session sesion, Aventura a){
+        sesion.persist(a);
+    }
+    
+    public void eliminarAventura(Session sesion, Aventura a){
+        sesion.remove(a);
+    }
+    
+    public void modificarAventura(Session sesion, Aventura a){
+        sesion.merge(a);
+    }
 
 }

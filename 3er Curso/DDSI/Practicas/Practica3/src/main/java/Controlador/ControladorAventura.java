@@ -6,10 +6,21 @@ package Controlador;
 
 import Modelo.Aventura;
 import Modelo.AventuraDAO;
+import Modelo.Turno;
+import Modelo.UtilDAO;
 import Vista.GestionTablasAventuras;
+import Vista.VistaCRUDAventura;
 import Vista.VistaGestionAventuras;
 import Vista.VistaMensajes;
+import java.awt.Dialog;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.WindowConstants;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -18,18 +29,41 @@ import org.hibernate.Transaction;
  *
  * @author Airam
  */
-public class ControladorAventura {
+public class ControladorAventura implements ActionListener {
 
     private final SessionFactory sessionFactory;
     private final AventuraDAO aventuraDAO;
     private VistaGestionAventuras vAventuras;
     private VistaMensajes vMensaje;
+    private VistaCRUDAventura vCRUDAventura;
+    private boolean esAlta;
 
     public ControladorAventura(SessionFactory sessionFactory, VistaGestionAventuras vAventuras) {
         this.sessionFactory = sessionFactory;
         this.aventuraDAO = new AventuraDAO();
         this.vAventuras = vAventuras;
         this.vMensaje = new VistaMensajes();
+        this.vCRUDAventura = new VistaCRUDAventura();
+        addListeners();
+        configurarDialogoCRUD();
+
+    }
+
+    public void addListeners() {
+        vAventuras.jButtonBajaAventura.addActionListener(this);
+        vAventuras.jButtonGestionTurnos.addActionListener(this);
+        vAventuras.jButtonModificarAventura.addActionListener(this);
+        vAventuras.jButtonNuevaAventura.addActionListener(this);
+        vCRUDAventura.jButtonAceptar.addActionListener(this);
+        vCRUDAventura.jButtonCancelar.addActionListener(this);
+    }
+
+    private void configurarDialogoCRUD() {
+        vCRUDAventura.setLocationRelativeTo(null);
+        vCRUDAventura.setModalityType(Dialog.ModalityType.APPLICATION_MODAL);
+        vCRUDAventura.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        vCRUDAventura.setResizable(false);
+
     }
 
     public void inicializarVista() {
@@ -45,7 +79,7 @@ public class ControladorAventura {
 
             sesion = sessionFactory.openSession();
             tr = sesion.beginTransaction();
-            
+
             List<Aventura> aventuras = aventuraDAO.listaAventuras(sesion);
             GestionTablasAventuras.vaciarTablaAventuras();
             GestionTablasAventuras.rellenarTablaAventuras(aventuras);
@@ -60,6 +94,291 @@ public class ControladorAventura {
                 sesion.close();
             }
 
+        }
+    }
+
+    private void nuevaAventura() {
+
+        Session sesion = null;
+        Transaction tr = null;
+        String id = null;
+        try {
+
+            sesion = sessionFactory.openSession();
+            tr = sesion.beginTransaction();
+            id = UtilDAO.siguienteId(sesion, "AVENTURA", "idAventura", "AV", 3);
+
+            tr.commit();
+        } catch (Exception e) {
+            if (tr != null && tr.isActive()) {
+                tr.rollback();
+            }
+            vMensaje.Mensaje(vAventuras, "Error al generar el ID de la Aventura " + e.getMessage(), "ERROR", "error");
+            return;
+        } finally {
+            if (sesion != null && sesion.isOpen()) {
+                sesion.close();
+            }
+        }
+
+        vCRUDAventura.jTextFieldId.setText(id);
+        vCRUDAventura.jTextFieldDescripcion.setText("");
+        vCRUDAventura.jTextFieldDuracion.setText("");
+        vCRUDAventura.jTextFieldEdadMinima.setText("");
+        vCRUDAventura.jTextFieldNombre.setText("");
+        vCRUDAventura.jTextFieldPrecio.setText("");
+        vCRUDAventura.jComboBoxDificultad.setSelectedIndex(0);
+        vCRUDAventura.jComboBoxTipo.setSelectedIndex(0);
+        vCRUDAventura.setTitle("Nueva Aventura");
+        esAlta = true;
+        vCRUDAventura.setVisible(true);
+
+        refrescaTablaAventuras();
+
+    }
+
+    private void aceptarAventura() {
+        Session sesion = null;
+        Transaction tr = null;
+        try {
+            sesion = sessionFactory.openSession();
+            tr = sesion.beginTransaction();
+
+            //Cliente g = leerFormulario();
+            Aventura a = leerFormulario();
+            //validaciones
+            //Comprobaciones R1 y R2
+
+            if (a.getNombre().isBlank()) {
+                throw new IllegalArgumentException("El nombre es obligatorio");
+            }
+
+            if (a.getNombre().length() > 100) {
+                throw new IllegalArgumentException("El nombre no puede superar 100 caracteres");
+            }
+
+            if (a.getDescripcion().isBlank()) {
+                a.setDescripcion(null);
+            }
+
+            if (a.getDuracion() <= 0) {
+                throw new IllegalArgumentException("La duracion debe de ser mayor a 0");
+            }
+
+            if (a.getEdadMinima() < 0) {
+                throw new IllegalArgumentException("La edad minima debe de ser un numero mayor o igual que 0");
+            }
+
+            if (a.getPrecio().compareTo(BigDecimal.ZERO) < 0) {
+                throw new IllegalArgumentException("El precio de la aventura debe de ser mayor o igual que 0");
+            }
+            if (a.getPrecio().compareTo(new BigDecimal("999999.99")) > 0) {
+                throw new IllegalArgumentException("El precio no puede superar 999999.99 €");
+            }
+
+            //insertar + commit
+            if (esAlta) {
+                aventuraDAO.insertarAventura(sesion, a);
+            } else {
+                aventuraDAO.modificarAventura(sesion, a);
+            }
+            tr.commit();
+            if (esAlta) {
+                vMensaje.Mensaje(vCRUDAventura, "Aventura insertada correctamente", "EXITO", "info");
+            } else {
+                vMensaje.Mensaje(vCRUDAventura, "Aventura modificada correctamente", "EXITO", "info");
+            }
+            vCRUDAventura.dispose();
+            //mensaje de éxito + vCRUDCliente.dispose();
+        } catch (Exception e) {
+            // rollback + mensaje de error (SIN dispose → el diálogo sigue abierto)
+            if (tr != null && tr.isActive()) {
+                tr.rollback();
+            }
+            vMensaje.Mensaje(vCRUDAventura, e.getMessage(), "ERROR", "error");
+        } finally {
+            // cerrar sesión
+            if (sesion != null && sesion.isOpen()) {
+                sesion.close();
+            }
+        }
+    }
+
+    private Aventura leerFormulario() {
+        Aventura a = new Aventura();
+        a.setIdAventura(vCRUDAventura.jTextFieldId.getText().trim());
+        a.setNombre(vCRUDAventura.jTextFieldNombre.getText().trim());
+        a.setDescripcion(vCRUDAventura.jTextFieldDescripcion.getText().trim());
+        a.setDuracion(leerShort(vCRUDAventura.jTextFieldDuracion.getText(), "duracion"));
+        a.setEdadMinima(leerShort(vCRUDAventura.jTextFieldEdadMinima.getText(), "edad minima"));
+        a.setPrecio(leerPrecio(vCRUDAventura.jTextFieldPrecio.getText()));
+        a.setTipo((String) vCRUDAventura.jComboBoxTipo.getSelectedItem());
+        a.setDificultad((String) vCRUDAventura.jComboBoxDificultad.getSelectedItem());
+
+        return a;
+    }
+
+    private Short leerShort(String texto, String campo) {
+        try {
+            return Short.parseShort(texto.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("El campo " + campo + " debe de ser un número entero");
+        }
+    }
+
+    private BigDecimal leerPrecio(String texto) {
+        try {
+            return new BigDecimal(texto.trim().replace(',', '.'));
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("El campo precio debe de ser un número decimal");
+        }
+    }
+
+    private void bajaAventura() {
+        int fila = vAventuras.jTableAventuras.getSelectedRow();
+
+        if (fila == -1) {
+            vMensaje.Mensaje(vAventuras, "¡No has seleccionado ninguna aventura!", "¡AVISO!", "aviso");
+            return;
+        }
+
+        String idAv = (String) vAventuras.jTableAventuras.getValueAt(fila, 0);
+        int numTurnos;
+        Session sesion = null;
+        Transaction tr = null;
+
+        try {
+            sesion = sessionFactory.openSession();
+            tr = sesion.beginTransaction();
+
+            Aventura a = aventuraDAO.buscarAventura(sesion, idAv);
+            if (a == null) {
+                throw new IllegalArgumentException("La aventura ya no existe");
+            }
+
+            for (Turno t : a.getTurnos()) {
+                if (!t.getReservas().isEmpty()) {
+                    throw new IllegalArgumentException("El turno " + t.getIdTurno() + " aún tiene reservas");
+                }
+            }
+            numTurnos = a.getTurnos().size();
+            tr.commit();
+        } catch (Exception e) {
+            if (tr != null && tr.isActive()) {
+                tr.rollback();
+            }
+            vMensaje.Mensaje(vAventuras, "No se puede eliminar la aventura: " + e.getMessage(), "ERROR", "error");
+            return;
+        } finally {
+            if (sesion != null && sesion.isOpen()) {
+                sesion.close();
+            }
+        }
+
+        String texto = "¿Seguro que quieres eliminar la aventura " + idAv + " ?";
+        if (numTurnos > 0) {
+            texto += "\nSe eliminaran tambien sus " + numTurnos + " turnos";
+        }
+
+        int respuesta = vMensaje.confirmar(vAventuras, texto);
+        if (respuesta != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        try {
+            sesion = sessionFactory.openSession();
+            tr = sesion.beginTransaction();
+
+            Aventura a = aventuraDAO.buscarAventura(sesion, idAv);
+            if (a == null) {
+                throw new IllegalArgumentException("La aventura ya no existe");
+            }
+            aventuraDAO.eliminarAventura(sesion, a);
+            tr.commit();
+            refrescaTablaAventuras();
+            vMensaje.Mensaje(vAventuras, "La aventura con id " + idAv + " ha sido eliminada exitosamente", "Resultado operacion", "info");
+        } catch (Exception e) {
+            if (tr != null && tr.isActive()) {
+                tr.rollback();
+            }
+            vMensaje.Mensaje(vAventuras, "Error en la eliminacion de la aventura: " + e.getMessage(), "ERROR", "error");
+        } finally {
+            if (sesion != null && sesion.isOpen()) {
+                sesion.close();
+            }
+        }
+    }
+
+    
+    private void modificarAventura() {
+        int fila = vAventuras.jTableAventuras.getSelectedRow();
+        if (fila == -1) {
+            vMensaje.Mensaje(vAventuras, "¡No has seleccionado ninguna aventura!", "¡AVISO!", "aviso");
+            return;
+        }
+        String idAv = (String) vAventuras.jTableAventuras.getValueAt(fila, 0);
+
+        Session sesion = null;
+        Transaction tr = null;
+        Aventura a = null;
+        try {
+
+            sesion = sessionFactory.openSession();
+            tr = sesion.beginTransaction();
+            a = aventuraDAO.buscarAventura(sesion, idAv);
+
+            tr.commit();
+        } catch (Exception e) {
+            if (tr != null && tr.isActive()) {
+                tr.rollback();
+            }
+            vMensaje.Mensaje(vAventuras, "Error al cargar la aventura " + e.getMessage(), "ERROR", "error");
+            return;
+        } finally {
+            if (sesion != null && sesion.isOpen()) {
+                sesion.close();
+            }
+        }
+
+        vCRUDAventura.jTextFieldId.setText(a.getIdAventura());
+        vCRUDAventura.jTextFieldNombre.setText(a.getNombre());
+        vCRUDAventura.jTextFieldDescripcion.setText(a.getDescripcion());
+        vCRUDAventura.jTextFieldDuracion.setText(String.valueOf(a.getDuracion()));
+        vCRUDAventura.jTextFieldEdadMinima.setText(String.valueOf(a.getEdadMinima()));
+        vCRUDAventura.jTextFieldPrecio.setText(String.valueOf(a.getPrecio()));
+        vCRUDAventura.jComboBoxDificultad.setSelectedItem(a.getDificultad());
+        vCRUDAventura.jComboBoxTipo.setSelectedItem(a.getTipo());
+
+
+        esAlta = false;
+        vCRUDAventura.setTitle("Modificar Aventura");
+        vCRUDAventura.setVisible(true);
+        refrescaTablaAventuras();
+    }
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        switch (e.getActionCommand()) {
+            case "NuevaAventura":
+                nuevaAventura();
+                break;
+            case "BajaAventura":
+                bajaAventura();
+                break;
+            case "ModificarAventura":
+                modificarAventura();
+                break;
+            case "GestiondeTurnos":
+                vMensaje.Mensaje(vAventuras, "Has pulsado el boton Gestion de Turnos", "Prueba", "info");
+                break;
+            case "AceptarAventura":
+                aceptarAventura();
+                break;
+            case "CancelarAventura":
+                vCRUDAventura.dispose();
+                break;
+            default:
+                vMensaje.Mensaje(vAventuras, "ERROR, NO SE HA PULSADO BOTON", "ERROR", "error");
+                break;
         }
     }
 }
