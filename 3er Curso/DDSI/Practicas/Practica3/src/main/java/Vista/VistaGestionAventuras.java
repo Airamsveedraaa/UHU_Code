@@ -27,6 +27,15 @@ public class VistaGestionAventuras extends javax.swing.JPanel {
     private void initComponents() {
 
         jLabel1 = new javax.swing.JLabel();
+        jPanelFiltro = new javax.swing.JPanel();
+        jLabelFiltroNombre = new javax.swing.JLabel();
+        jTextFieldFiltroNombre = new javax.swing.JTextField();
+        jLabelFiltroTipo = new javax.swing.JLabel();
+        jComboBoxFiltroTipo = new javax.swing.JComboBox<>();
+        jLabelFiltroDificultad = new javax.swing.JLabel();
+        jComboBoxFiltroDificultad = new javax.swing.JComboBox<>();
+        jButtonFiltrar = new javax.swing.JButton();
+        jButtonQuitarFiltro = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTableAventuras = new javax.swing.JTable();
         jButtonNuevaAventura = new javax.swing.JButton();
@@ -35,6 +44,34 @@ public class VistaGestionAventuras extends javax.swing.JPanel {
         jButtonGestionTurnos = new javax.swing.JButton();
 
         jLabel1.setText("Gestión de Aventuras");
+
+        jPanelFiltro.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        jLabelFiltroNombre.setText("Nombre:");
+        jPanelFiltro.add(jLabelFiltroNombre);
+
+        jTextFieldFiltroNombre.setColumns(10);
+        jPanelFiltro.add(jTextFieldFiltroNombre);
+
+        jLabelFiltroTipo.setText("Tipo:");
+        jPanelFiltro.add(jLabelFiltroTipo);
+
+        jComboBoxFiltroTipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "TODOS", "SENDERISMO", "CICLOTURISMO", "KAYAK", "ESCALADA", "BARRANQUISMO", "RUTA_ECUESTRE", "VISITA_URBANA", "VISITA_MUSEO", "VISITA_MONUMENTO", "RUTA_GASTRONOMICA" }));
+        jPanelFiltro.add(jComboBoxFiltroTipo);
+
+        jLabelFiltroDificultad.setText("Dificultad:");
+        jPanelFiltro.add(jLabelFiltroDificultad);
+
+        jComboBoxFiltroDificultad.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "TODAS", "BAJA", "MEDIA", "ALTA" }));
+        jPanelFiltro.add(jComboBoxFiltroDificultad);
+
+        jButtonFiltrar.setText("Filtrar");
+        jButtonFiltrar.setActionCommand("FiltrarAventuras");
+        jPanelFiltro.add(jButtonFiltrar);
+
+        jButtonQuitarFiltro.setText("Quitar filtro");
+        jButtonQuitarFiltro.setActionCommand("QuitarFiltro");
+        jPanelFiltro.add(jButtonQuitarFiltro);
 
         jTableAventuras.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -66,6 +103,7 @@ public class VistaGestionAventuras extends javax.swing.JPanel {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 660, Short.MAX_VALUE)
+            .addComponent(jPanelFiltro, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -84,6 +122,8 @@ public class VistaGestionAventuras extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanelFiltro, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 236, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 19, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -97,11 +137,20 @@ public class VistaGestionAventuras extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     public javax.swing.JButton jButtonBajaAventura;
+    public javax.swing.JButton jButtonFiltrar;
     public javax.swing.JButton jButtonGestionTurnos;
     public javax.swing.JButton jButtonModificarAventura;
     public javax.swing.JButton jButtonNuevaAventura;
+    public javax.swing.JButton jButtonQuitarFiltro;
+    public javax.swing.JComboBox<String> jComboBoxFiltroDificultad;
+    public javax.swing.JComboBox<String> jComboBoxFiltroTipo;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabelFiltroDificultad;
+    private javax.swing.JLabel jLabelFiltroNombre;
+    private javax.swing.JLabel jLabelFiltroTipo;
+    private javax.swing.JPanel jPanelFiltro;
     private javax.swing.JScrollPane jScrollPane1;
     public javax.swing.JTable jTableAventuras;
+    public javax.swing.JTextField jTextFieldFiltroNombre;
     // End of variables declaration//GEN-END:variables
 }

@@ -39,5 +39,9 @@ public class ReservaDAO {
     public void modificarReserva(Session sesion, Reserva r) {
         sesion.merge(r);
     }
+    
+    public long contarConfirmadas(Session sesion, String idAventura){
+        return sesion.createQuery("SELECT COUNT(r) FROM Reserva r WHERE r.turno.aventura.idAventura = :idAventura AND r.estado = 'CONFIRMADA'",Long.class).setParameter("idAventura", idAventura).getSingleResult();
+    }
 
 }

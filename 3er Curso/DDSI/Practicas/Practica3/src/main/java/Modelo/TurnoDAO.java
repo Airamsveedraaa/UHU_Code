@@ -50,5 +50,13 @@ public class TurnoDAO {
 
         return t;
     }
+    
+    public long contarTurnos(Session sesion, String idAventura){
+        return sesion.createQuery("SELECT COUNT(t) FROM Turno t WHERE t.aventura.idAventura = :idAventura",Long.class).setParameter("idAventura", idAventura).getSingleResult();
+    }
+    
+    public long plazasOfertadas(Session sesion, String idAventura){
+        return sesion.createQuery("SELECT COALESCE(SUM(t.capacidad),0) FROM Turno t WHERE t.aventura.idAventura = :idAventura",Long.class).setParameter("idAventura", idAventura).getSingleResult();
+    }
 
 }

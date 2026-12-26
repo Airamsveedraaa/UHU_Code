@@ -86,6 +86,7 @@ public class ControladorPrincipal implements ActionListener {
         vP.jMenuItem_Guias.addActionListener(this);
         vP.jMenuItem_Salir.addActionListener(this);
         vP.jMenuItem_Reservas.addActionListener(this);
+        vP.jMenuItem_Estadisticas.addActionListener(this);
 
         vP.addWindowListener(new WindowAdapter()
         {
@@ -103,6 +104,8 @@ public class ControladorPrincipal implements ActionListener {
             salir();
         }else if(e.getActionCommand().equals("Reservas")){
             new ControladorReserva(sessionFactory);
+        }else if(e.getActionCommand().equals("Estadisticas")){
+            new ControladorEstadisticas(sessionFactory);
         } 
         else {
             cartas.show(vP.getContentPane(), e.getActionCommand());

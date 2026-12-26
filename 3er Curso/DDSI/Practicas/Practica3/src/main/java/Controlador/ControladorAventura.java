@@ -63,6 +63,8 @@ public class ControladorAventura implements ActionListener {
         vAventuras.jButtonNuevaAventura.addActionListener(this);
         vCRUDAventura.jButtonAceptar.addActionListener(this);
         vCRUDAventura.jButtonCancelar.addActionListener(this);
+        vAventuras.jButtonFiltrar.addActionListener(this);
+        vAventuras.jButtonQuitarFiltro.addActionListener(this);
     }
 
     private void configurarDialogoCRUD() {
@@ -102,6 +104,47 @@ public class ControladorAventura implements ActionListener {
             }
 
         }
+    }
+
+    private void filtrarAventuras() {
+
+        Session sesion = null;
+        Transaction tr = null;
+        try {
+
+            sesion = sessionFactory.openSession();
+            tr = sesion.beginTransaction();
+
+            String nombre = vAventuras.jTextFieldFiltroNombre.getText().trim();
+            String tipo = (String) vAventuras.jComboBoxFiltroTipo.getSelectedItem();
+            String dificultad = (String) vAventuras.jComboBoxFiltroDificultad.getSelectedItem();
+
+            List<Aventura> aventuras = aventuraDAO.filtrarAventuras(sesion, nombre, tipo, dificultad);
+            GestionTablasAventuras.vaciarTablaAventuras();
+            GestionTablasAventuras.rellenarTablaAventuras(aventuras);
+            tr.commit();
+            if (aventuras.isEmpty()) {
+                vMensaje.Mensaje(vAventuras, "No hay aventuras que cumplan el filtro", "AVISO", "aviso");
+                return;
+            }
+        } catch (Exception e) {
+            if (tr != null && tr.isActive()) {
+                tr.rollback();
+            }
+            vMensaje.Mensaje(vAventuras, "Error en la petición de aventuras\n" + e.getMessage(), "AVISO", "error");
+        } finally {
+            if (sesion != null && sesion.isOpen()) {
+                sesion.close();
+            }
+
+        }
+    }
+
+    private void quitarFiltro() {
+        vAventuras.jTextFieldFiltroNombre.setText("");
+        vAventuras.jComboBoxFiltroTipo.setSelectedIndex(0);
+        vAventuras.jComboBoxFiltroDificultad.setSelectedIndex(0);
+        refrescaTablaAventuras();
     }
 
     private void nuevaAventura() {
@@ -440,6 +483,12 @@ public class ControladorAventura implements ActionListener {
                 break;
             case "CancelarAventura":
                 vCRUDAventura.dispose();
+                break;
+            case "FiltrarAventuras":
+                filtrarAventuras();
+                break;
+            case "QuitarFiltro":
+                quitarFiltro();
                 break;
             default:
                 vMensaje.Mensaje(vAventuras, "ERROR, NO SE HA PULSADO BOTON", "ERROR", "error");
