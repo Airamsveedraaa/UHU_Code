@@ -446,10 +446,13 @@ public class ControladorAventura implements ActionListener {
      * entero
      */
     private Short leerShort(String texto, String campo) {
+        if(texto.trim().isEmpty()){
+            throw new IllegalArgumentException("El campo " + campo + " es obligatorio");
+        }
         try {
             return Short.parseShort(texto.trim());
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("El campo " + campo + " debe de ser un número entero");
+            throw new IllegalArgumentException("El campo " + campo + " debe de ser un numero entero");
         }
     }
 
@@ -461,6 +464,9 @@ public class ControladorAventura implements ActionListener {
      * @throws IllegalArgumentException si el texto está vacío o no es un número
      */
     private BigDecimal leerPrecio(String texto) {
+        if(texto.trim().isEmpty()){
+            throw new IllegalArgumentException("El campo precio es obligatorio");
+        }
         try {
             // BigDecimal para dinero: guarda los decimales exactos (double tiene errores de redondeo)
             return new BigDecimal(texto.trim().replace(',', '.'));

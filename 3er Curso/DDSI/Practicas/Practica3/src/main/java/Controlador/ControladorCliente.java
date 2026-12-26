@@ -250,16 +250,16 @@ public class ControladorCliente implements ActionListener {
             // PASO 5: reglas de negocio: R1 (fecha), R2 (categoría según la edad) y email único
             // R1: la fecha de nacimiento debe ser anterior a hoy (no se admite la de hoy)
             if (!c.getFechaNacimiento().isBefore(LocalDate.now())) {
-                throw new IllegalArgumentException("Fecha de nacimiento no valida");
+                throw new IllegalArgumentException("R1: la fecha de nacimiento debe de ser anterior a hoy (no se admite la fecha de hoy ni futura)");
             }
             // R2: la categoría debe ser coherente con la edad actual
             // (INFANTIL solo hasta los 14 años; SENIOR a partir de los 65)
             int edad = calcularEdad(c.getFechaNacimiento(), LocalDate.now());
             if ("INFANTIL".equals(c.getCategoria()) && edad > 14) {
-                throw new IllegalArgumentException("Edad no valida");
+                throw new IllegalArgumentException("R2: la categoría INFANTIL solo es válida hasta los 14 años (el cliente tiene " + edad + ")");
             }
             if ("SENIOR".equals(c.getCategoria()) && edad < 65) {
-                throw new IllegalArgumentException("Edad no valida");
+                throw new IllegalArgumentException("R2: la categoría SENIOR solo es válida a partir de los 65 años (el cliente tiene " + edad + ")");
             }
 
             // Email único: no puede coincidir con el de otro cliente
@@ -405,7 +405,7 @@ public class ControladorCliente implements ActionListener {
             // getReservas() es @OneToMany (carga perezosa): solo funciona con la sesión abierta.
             // Cuenta cualquier reserva, también las canceladas.
             } else if (!c.getReservas().isEmpty()) {
-                throw new IllegalArgumentException("El cliente aún tiene reservas activas");
+                throw new IllegalArgumentException("El cliente aún tiene reservas y no se puede eliminar");
             }
             // PASO 5: borrar y confirmar
             clienteDAO.eliminarCliente(sesion, c);

@@ -57,7 +57,7 @@
         </Menu>
         <Menu class="javax.swing.JMenu" name="Opcion_menu_Guias">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Guias"/>
+            <Property name="text" type="java.lang.String" value="Gu&#xed;as"/>
           </Properties>
           <SubComponents>
             <MenuItem class="javax.swing.JMenuItem" name="jMenuItem_Guias">
@@ -79,7 +79,6 @@
             <MenuItem class="javax.swing.JMenuItem" name="jMenuItem_Reservas">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Reservas"/>
-                <Property name="actionCommand" type="java.lang.String" value="Reservas"/>
               </Properties>
               <AuxValues>
                 <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>

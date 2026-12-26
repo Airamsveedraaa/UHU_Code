@@ -126,6 +126,7 @@ public class ControladorPrincipal implements ActionListener {
         vP.jMenuItem_Clientes.addActionListener(this);
         vP.jMenuItem_Guias.addActionListener(this);
         vP.jMenuItem_Salir.addActionListener(this);
+        vP.jMenuItem_Reservas.setActionCommand("Reservas");
         vP.jMenuItem_Reservas.addActionListener(this);
         vP.jMenuItem_Estadisticas.addActionListener(this);
 

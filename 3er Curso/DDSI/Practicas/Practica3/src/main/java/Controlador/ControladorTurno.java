@@ -404,11 +404,14 @@ public class ControladorTurno implements ActionListener {
      * entero
      */
     private Short leerShort(String texto, String campo) {
+        if(texto.trim().isEmpty()){
+            throw new IllegalArgumentException("El campo " + campo + " es obligatorio");
+        }
         try {
             // trim() quita los espacios de los extremos; parseShort lanza NumberFormatException si no es un número
             return Short.parseShort(texto.trim());
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("El campo " + campo + " debe de ser un número entero");
+            throw new IllegalArgumentException("El campo " + campo + " debe de ser un numero entero");
         }
     }
     

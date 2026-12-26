@@ -250,7 +250,7 @@ public class ControladorGuia implements ActionListener {
             // R3: la fecha de alta debe ser anterior a hoy (no se admite la de hoy).
             // La fecha del guía es java.util.Date: se pasa a LocalDate para compararla con hoy
             if (!g.getFechaAlta().toInstant().atZone(ZoneId.systemDefault()).toLocalDate().isBefore(LocalDate.now())) {
-                throw new IllegalArgumentException("Fecha de alta no valida");
+                throw new IllegalArgumentException("R3: la fecha de alta debe de ser anterior a hoy (no se admite la fecha de hoy ni futura)");
             }
 
             // Email único: dos guías no pueden tener el mismo email

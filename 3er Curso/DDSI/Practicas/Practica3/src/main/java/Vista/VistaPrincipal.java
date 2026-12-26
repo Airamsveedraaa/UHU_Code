@@ -72,7 +72,7 @@ public class VistaPrincipal extends javax.swing.JFrame {
 
         jMenuBar1.add(Opcion_menu_Clientes);
 
-        Opcion_menu_Guias.setText("Guias");
+        Opcion_menu_Guias.setText("Guías");
 
         jMenuItem_Guias.setText("Gestión de Guías");
         jMenuItem_Guias.setActionCommand("Guias");
@@ -83,7 +83,6 @@ public class VistaPrincipal extends javax.swing.JFrame {
         Opcion_menu_Utilidades.setText("Utilidades");
 
         jMenuItem_Reservas.setText("Reservas");
-        jMenuItem_Reservas.setActionCommand("Reservas");
         Opcion_menu_Utilidades.add(jMenuItem_Reservas);
 
         jMenuItem_Estadisticas.setText("Estadísticas de ocupación");
@@ -127,9 +126,9 @@ public class VistaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuBar jMenuBar1;
     public javax.swing.JMenuItem jMenuItem_Aventuras;
     public javax.swing.JMenuItem jMenuItem_Clientes;
+    public javax.swing.JMenuItem jMenuItem_Estadisticas;
     public javax.swing.JMenuItem jMenuItem_Guias;
     public javax.swing.JMenuItem jMenuItem_Inicio;
-    public javax.swing.JMenuItem jMenuItem_Estadisticas;
     public javax.swing.JMenuItem jMenuItem_Reservas;
     public javax.swing.JMenuItem jMenuItem_Salir;
     // End of variables declaration//GEN-END:variables
