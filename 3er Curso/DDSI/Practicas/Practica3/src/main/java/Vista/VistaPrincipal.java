@@ -5,6 +5,9 @@
 package Vista;
 
 /**
+ * Ventana principal (JFrame) con la barra de menús (Inicio, Aventuras,
+ * Clientes, Guías, Utilidades y Salir). Su contenido es un CardLayout con los
+ * paneles de inicio, aventuras, clientes y guías.
  *
  * @author Airam
  */

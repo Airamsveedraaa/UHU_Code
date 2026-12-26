@@ -5,11 +5,14 @@
 package Vista;
 
 /**
+ * Ventana de acceso (JFrame): pide el usuario y la contraseña del servidor
+ * MariaDB. La gestiona ControladorConexion.
  *
  * @author Airam
  */
 public class VistaConexion extends javax.swing.JFrame {
     
+    /** Registro de mensajes (logger) que genera NetBeans en las ventanas. */
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VistaConexion.class.getName());
 
     /**

@@ -20,8 +20,13 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Clase Cliente generada automaticamente para hibernate y poder usarla contra
- * la BD
+ * Entidad JPA que representa un cliente de la tabla CLIENTE. Cada atributo
+ * corresponde a una columna ({@code @Column}) y la clave primaria es idCliente ({@code @Id}).
+ * <p>
+ * Relaciones: un cliente tiene muchas reservas ({@code @OneToMany}, atributo "cliente"
+ * de Reserva). Las {@code @NamedQuery} son consultas HQL con nombre y la
+ * {@code @NamedNativeQuery} Cliente.findPorIdioma es una consulta SQL nativa con
+ * nombre; todas se usan desde los DAO con createNamedQuery.
  *
  * @author Airam
  */
@@ -42,30 +47,40 @@ import java.util.Set;
     @NamedQuery(name = "Cliente.findByCategoria", query = "SELECT c FROM Cliente c WHERE c.categoria = :categoria")})
 public class Cliente implements Serializable {
 
+    /** Versión de serialización (la entidad implementa Serializable). */
     private static final long serialVersionUID = 1L;
+    /** Identificador del cliente (por ejemplo "CL001"); clave primaria. */
     @Id
     @Basic(optional = false)
     @Column(name = "idCliente")
     private String idCliente;
+    /** Nombre del cliente (obligatorio). */
     @Basic(optional = false)
     @Column(name = "nombre")
     private String nombre;
+    /** Apellidos del cliente (obligatorios). */
     @Basic(optional = false)
     @Column(name = "apellidos")
     private String apellidos;
+    /** Teléfono del cliente (opcional). */
     @Column(name = "telefono")
     private String telefono;
+    /** Fecha de nacimiento; debe ser anterior a hoy (R1). */
     @Basic(optional = false)
     @Column(name = "fechaNacimiento")
     private LocalDate fechaNacimiento;
+    /** Correo electrónico (opcional, pero único si se indica). */
     @Column(name = "email")
     private String email;
+    /** Idioma preferido: ES, EN, FR o DE. */
     @Basic(optional = false)
     @Column(name = "idiomaPreferido")
     private String idiomaPreferido;
+    /** Categoría del cliente; debe ser coherente con la edad (R2). */
     @Basic(optional = false)
     @Column(name = "categoria")
     private String categoria;
+    /** Reservas del cliente; relación @OneToMany con carga perezosa (solo se puede recorrer con la sesión abierta). */
     @OneToMany(mappedBy = "cliente")
     private Set<Reserva> reservas = new HashSet<Reserva>();
 
@@ -106,14 +121,14 @@ public class Cliente implements Serializable {
     /**
      * Constructor totalmente parametrizado de la clase cliente
      *
-     * @param idCliente
-     * @param nombre
-     * @param apellidos
+     * @param idCliente -> identificador del cliente (por ejemplo "CL001"); clave primaria
+     * @param nombre -> nombre del cliente (obligatorio)
+     * @param apellidos -> apellidos del cliente (obligatorios)
      * @param telefono -> telefono del cliente
-     * @param fechaNacimiento
+     * @param fechaNacimiento -> fecha de nacimiento; debe ser anterior a hoy (R1)
      * @param email -> email del cliente
-     * @param idiomaPreferido
-     * @param categoria
+     * @param idiomaPreferido -> idioma preferido: ES, EN, FR o DE
+     * @param categoria -> categoría del cliente; debe ser coherente con la edad (R2)
      */
     public Cliente(String idCliente, String nombre, String apellidos, String telefono, LocalDate fechaNacimiento, String email, String idiomaPreferido, String categoria) {
         this.idCliente = idCliente;
@@ -139,7 +154,7 @@ public class Cliente implements Serializable {
     /**
      * setter del id del cliente
      *
-     * @param idCliente
+     * @param idCliente -> identificador del cliente (por ejemplo "CL001"); clave primaria
      */
     public void setIdCliente(String idCliente) {
         this.idCliente = idCliente;
@@ -157,7 +172,7 @@ public class Cliente implements Serializable {
     /**
      * setter del nombre del cliente
      *
-     * @param nombre
+     * @param nombre -> nombre del cliente (obligatorio)
      */
     public void setNombre(String nombre) {
         this.nombre = nombre;
@@ -175,7 +190,7 @@ public class Cliente implements Serializable {
     /**
      * setter de los apellidos del cliente
      *
-     * @param apellidos
+     * @param apellidos -> apellidos del cliente (obligatorios)
      */
     public void setApellidos(String apellidos) {
         this.apellidos = apellidos;
@@ -193,7 +208,7 @@ public class Cliente implements Serializable {
     /**
      * setter del tlf del cliente
      *
-     * @param telefono
+     * @param telefono -> teléfono del cliente (opcional)
      */
     public void setTelefono(String telefono) {
         this.telefono = telefono;
@@ -211,7 +226,7 @@ public class Cliente implements Serializable {
     /**
      * setter de la fecha de nacimiento del cliente
      *
-     * @param fechaNacimiento
+     * @param fechaNacimiento -> fecha de nacimiento; debe ser anterior a hoy (R1)
      */
     public void setFechaNacimiento(LocalDate fechaNacimiento) {
         this.fechaNacimiento = fechaNacimiento;
@@ -229,7 +244,7 @@ public class Cliente implements Serializable {
     /**
      * setter del email del cliente
      *
-     * @param email
+     * @param email -> correo electrónico (opcional, pero único si se indica)
      */
     public void setEmail(String email) {
         this.email = email;
@@ -247,7 +262,7 @@ public class Cliente implements Serializable {
     /**
      * setter del idioma preferido del cliente
      *
-     * @param idiomaPreferido
+     * @param idiomaPreferido -> idioma preferido: ES, EN, FR o DE
      */
     public void setIdiomaPreferido(String idiomaPreferido) {
         this.idiomaPreferido = idiomaPreferido;
@@ -265,7 +280,7 @@ public class Cliente implements Serializable {
     /**
      * setter de la categoria del cliente
      *
-     * @param categoria
+     * @param categoria -> categoría del cliente; debe ser coherente con la edad (R2)
      */
     public void setCategoria(String categoria) {
         this.categoria = categoria;
@@ -283,13 +298,18 @@ public class Cliente implements Serializable {
     /**
      * setter del conjunto de reservas del cliente
      *
-     * @param reservaSet
+     * @param reservaSet -> conjunto de reservas del cliente
      */
     public void setReservas(Set<Reserva> reservaSet) {
         this.reservas = reservaSet;
     }
 
-    //Metodos heredados por la propia creaacion de la clase para hibernate
+    /**
+     * Calcula el código hash a partir del identificador, de forma coherente con
+     * equals(). Lo usan las colecciones como HashSet.
+     *
+     * @return código hash de la entidad
+     */
     @Override
     public int hashCode() {
         int hash = 0;
@@ -297,9 +317,16 @@ public class Cliente implements Serializable {
         return hash;
     }
 
+    /**
+     * Dos clientes son iguales si tienen el mismo identificador
+     * (idCliente). Método generado por NetBeans.
+     *
+     * @param object objeto con el que se compara
+     * @return {@code true} si es un Cliente con el mismo identificador
+     */
     @Override
     public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
+        // Si el identificador todavía no está asignado (null), la comparación no es fiable
         if (!(object instanceof Cliente)) {
             return false;
         }
@@ -310,6 +337,11 @@ public class Cliente implements Serializable {
         return true;
     }
 
+    /**
+     * Devuelve un texto con la clase y el identificador, útil para depurar.
+     *
+     * @return representación en texto de la entidad
+     */
     @Override
     public String toString() {
         return "Modelo.Cliente[ idCliente=" + idCliente + " ]";

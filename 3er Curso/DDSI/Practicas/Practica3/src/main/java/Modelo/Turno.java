@@ -21,8 +21,15 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Clase Turno generada automaticamente para hibernate y poder usarla contra la
- * BD
+ * Entidad JPA que representa un turno (una sesión concreta de una aventura en
+ * una fecha y hora, con un guía) de la tabla TURNO. La clave primaria es
+ * idTurno ({@code @Id}).
+ * <p>
+ * Relaciones: cada turno pertenece a una aventura y tiene un guía
+ * ({@code @ManyToOne} con {@code @JoinColumn} a las columnas idAventura e idGuia; se cargan
+ * siempre junto al turno) y tiene muchas reservas ({@code @OneToMany}). Las
+ * {@code @NamedQuery} Turno.findByAventura y Turno.findByGuia son propias y las usan
+ * las reglas R4 y R5.
  *
  * @author Airam
  */
@@ -38,23 +45,30 @@ import java.util.Set;
 
 public class Turno implements Serializable {
 
+    /** Versión de serialización (la entidad implementa Serializable). */
     private static final long serialVersionUID = 1L;
+    /** Identificador del turno (por ejemplo "T0001"); clave primaria. */
     @Id
     @Basic(optional = false)
     @Column(name = "idTurno")
     private String idTurno;
+    /** Fecha y hora de inicio del turno. */
     @Basic(optional = false)
     @Column(name = "fechaHora")
     private LocalDateTime fechaHora;
+    /** Número máximo de reservas confirmadas (R8); mayor que 0. */
     @Basic(optional = false)
     @Column(name = "capacidad")
     private short capacidad;
+    /** Aventura a la que pertenece el turno (@ManyToOne, columna idAventura). */
     @JoinColumn(name = "idAventura", referencedColumnName = "idAventura")
     @ManyToOne(optional = false)
     private Aventura aventura;
+    /** Guía que realiza el turno (@ManyToOne, columna idGuia). */
     @JoinColumn(name = "idGuia", referencedColumnName = "idGuia")
     @ManyToOne(optional = false)
     private Guia guia;
+    /** Reservas del turno; relación @OneToMany con carga perezosa (solo se puede recorrer con la sesión abierta). */
     @OneToMany(mappedBy = "turno")
     private Set<Reserva> reservas = new HashSet<Reserva>();
 
@@ -76,7 +90,7 @@ public class Turno implements Serializable {
     /**
      * Constructor parametrizado de la clase
      *
-     * @param idTurno
+     * @param idTurno -> identificador del turno (por ejemplo "T0001"); clave primaria
      * @param fechaHora -> fecha y hora del turno
      * @param capacidad -> capaacidad del turno
      */
@@ -89,9 +103,9 @@ public class Turno implements Serializable {
     /**
      * Constructor totalmente parametrizado de la clase
      *
-     * @param idTurno
-     * @param fechaHora
-     * @param capacidad
+     * @param idTurno -> identificador del turno (por ejemplo "T0001"); clave primaria
+     * @param fechaHora -> fecha y hora de inicio del turno
+     * @param capacidad -> número máximo de reservas confirmadas (R8); mayor que 0
      * @param aventura -> aventura a la que pertenece el turno
      * @param guia -> guia que lleva el turno
      */
@@ -115,7 +129,7 @@ public class Turno implements Serializable {
     /**
      * setter del id del turno
      *
-     * @param idTurno
+     * @param idTurno -> identificador del turno (por ejemplo "T0001"); clave primaria
      */
     public void setIdTurno(String idTurno) {
         this.idTurno = idTurno;
@@ -133,7 +147,7 @@ public class Turno implements Serializable {
     /**
      * setter de la fecha y hora del turno
      *
-     * @param fechaHora
+     * @param fechaHora -> fecha y hora de inicio del turno
      */
     public void setFechaHora(LocalDateTime fechaHora) {
         this.fechaHora = fechaHora;
@@ -151,7 +165,7 @@ public class Turno implements Serializable {
     /**
      * setter de la capacidad del turno
      *
-     * @param capacidad
+     * @param capacidad -> número máximo de reservas confirmadas (R8); mayor que 0
      */
     public void setCapacidad(short capacidad) {
         this.capacidad = capacidad;
@@ -169,7 +183,7 @@ public class Turno implements Serializable {
     /**
      * setter de la aventura a la que pertenece el turno
      *
-     * @param aventura
+     * @param aventura -> aventura a la que pertenece el turno (@ManyToOne, columna idAventura)
      */
     public void setAventura(Aventura aventura) {
         this.aventura = aventura;
@@ -187,7 +201,7 @@ public class Turno implements Serializable {
     /**
      * setter del guia que lleva el turno
      *
-     * @param guia
+     * @param guia -> guía que realiza el turno (@ManyToOne, columna idGuia)
      */
     public void setGuia(Guia guia) {
         this.guia = guia;
@@ -205,13 +219,18 @@ public class Turno implements Serializable {
     /**
      * setter del conjunto de reservas
      *
-     * @param reservas
+     * @param reservas -> reservas del turno; relación @OneToMany con carga perezosa (solo se puede recorrer con la sesión abierta)
      */
     public void setReservas(Set<Reserva> reservas) {
         this.reservas = reservas;
     }
 
-    //Metodos heredados por la propia creaacion de la clase para hibernate
+    /**
+     * Calcula el código hash a partir del identificador, de forma coherente con
+     * equals(). Lo usan las colecciones como HashSet.
+     *
+     * @return código hash de la entidad
+     */
     @Override
     public int hashCode() {
         int hash = 0;
@@ -219,9 +238,16 @@ public class Turno implements Serializable {
         return hash;
     }
 
+    /**
+     * Dos turnos son iguales si tienen el mismo identificador
+     * (idTurno). Método generado por NetBeans.
+     *
+     * @param object objeto con el que se compara
+     * @return {@code true} si es un Turno con el mismo identificador
+     */
     @Override
     public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
+        // Si el identificador todavía no está asignado (null), la comparación no es fiable
         if (!(object instanceof Turno)) {
             return false;
         }
@@ -232,6 +258,11 @@ public class Turno implements Serializable {
         return true;
     }
 
+    /**
+     * Devuelve un texto con la clase y el identificador, útil para depurar.
+     *
+     * @return representación en texto de la entidad
+     */
     @Override
     public String toString() {
         return "Modelo.Turno[ idTurno=" + idTurno + " ]";

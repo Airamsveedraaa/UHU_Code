@@ -18,8 +18,12 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Clase Guia generada automaticamente para hibernate y poder usarla contra la
- * BD
+ * Entidad JPA que representa un guía de la tabla GUIA. Cada atributo
+ * corresponde a una columna ({@code @Column}) y la clave primaria es idGuia ({@code @Id}).
+ * <p>
+ * Relaciones: un guía tiene asignados muchos turnos ({@code @OneToMany}, atributo
+ * "guia" de Turno). Las {@code @NamedQuery} son consultas HQL con nombre que se usan
+ * desde los DAO con createNamedQuery.
  *
  * @author Airam
  */
@@ -35,26 +39,34 @@ import java.util.Set;
     @NamedQuery(name = "Guia.findByFechaAlta", query = "SELECT g FROM Guia g WHERE g.fechaAlta = :fechaAlta")})
 public class Guia implements Serializable {
 
+    /** Versión de serialización (la entidad implementa Serializable). */
     private static final long serialVersionUID = 1L;
+    /** Identificador del guía (por ejemplo "G005"); clave primaria. */
     @Id
     @Basic(optional = false)
     @Column(name = "idGuia")
     private String idGuia;
+    /** Nombre del guía (obligatorio). */
     @Basic(optional = false)
     @Column(name = "nombre")
     private String nombre;
+    /** Apellidos del guía (obligatorios). */
     @Basic(optional = false)
     @Column(name = "apellidos")
     private String apellidos;
+    /** Teléfono del guía (obligatorio). */
     @Basic(optional = false)
     @Column(name = "telefono")
     private String telefono;
+    /** Correo electrónico del guía (obligatorio y único). */
     @Basic(optional = false)
     @Column(name = "email")
     private String email;
+    /** Fecha de alta en la empresa; debe ser anterior a hoy (R3). Es java.util.Date, no LocalDate. */
     @Basic(optional = false)
     @Column(name = "fechaAlta")
     private Date fechaAlta;
+    /** Turnos asignados al guía; relación @OneToMany con carga perezosa (solo se puede recorrer con la sesión abierta). */
     @OneToMany(mappedBy = "guia")
     private Set<Turno> turnos = new HashSet<Turno>();
 
@@ -104,7 +116,7 @@ public class Guia implements Serializable {
     /**
      * setter del id del guia
      *
-     * @param idGuia
+     * @param idGuia -> identificador del guía (por ejemplo "G005"); clave primaria
      */
     public void setIdGuia(String idGuia) {
         this.idGuia = idGuia;
@@ -122,7 +134,7 @@ public class Guia implements Serializable {
     /**
      * setter del nombre del guia
      *
-     * @param nombre
+     * @param nombre -> nombre del guía (obligatorio)
      */
     public void setNombre(String nombre) {
         this.nombre = nombre;
@@ -140,7 +152,7 @@ public class Guia implements Serializable {
     /**
      * setter de los apellidos del guia
      *
-     * @param apellidos
+     * @param apellidos -> apellidos del guía (obligatorios)
      */
     public void setApellidos(String apellidos) {
         this.apellidos = apellidos;
@@ -158,7 +170,7 @@ public class Guia implements Serializable {
     /**
      * setter del tlf del guia
      *
-     * @param telefono
+     * @param telefono -> teléfono del guía (obligatorio)
      */
     public void setTelefono(String telefono) {
         this.telefono = telefono;
@@ -176,7 +188,7 @@ public class Guia implements Serializable {
     /**
      * setter del email del guia
      *
-     * @param email
+     * @param email -> correo electrónico del guía (obligatorio y único)
      */
     public void setEmail(String email) {
         this.email = email;
@@ -194,7 +206,7 @@ public class Guia implements Serializable {
     /**
      * setter de la fecha de alta del guia
      *
-     * @param fechaAlta
+     * @param fechaAlta -> fecha de alta en la empresa; debe ser anterior a hoy (R3). Es java.util.Date, no LocalDate
      */
     public void setFechaAlta(Date fechaAlta) {
         this.fechaAlta = fechaAlta;
@@ -212,13 +224,18 @@ public class Guia implements Serializable {
     /**
      * setter del conjunto de turnos
      *
-     * @param turnos
+     * @param turnos -> turnos asignados al guía; relación @OneToMany con carga perezosa (solo se puede recorrer con la sesión abierta)
      */
     public void setTurnos(Set<Turno> turnos) {
         this.turnos = turnos;
     }
 
-    //Metodos heredados por la propia creaacion de la clase para hibernate
+    /**
+     * Calcula el código hash a partir del identificador, de forma coherente con
+     * equals(). Lo usan las colecciones como HashSet.
+     *
+     * @return código hash de la entidad
+     */
     @Override
     public int hashCode() {
         int hash = 0;
@@ -226,9 +243,16 @@ public class Guia implements Serializable {
         return hash;
     }
 
+    /**
+     * Dos guias son iguales si tienen el mismo identificador
+     * (idGuia). Método generado por NetBeans.
+     *
+     * @param object objeto con el que se compara
+     * @return {@code true} si es un Guia con el mismo identificador
+     */
     @Override
     public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
+        // Si el identificador todavía no está asignado (null), la comparación no es fiable
         if (!(object instanceof Guia)) {
             return false;
         }
@@ -239,6 +263,11 @@ public class Guia implements Serializable {
         return true;
     }
 
+    /**
+     * Devuelve un texto con la clase y el identificador, útil para depurar.
+     *
+     * @return representación en texto de la entidad
+     */
     @Override
     public String toString() {
         return "Modelo.Guia[ idGuia=" + idGuia + " ]";

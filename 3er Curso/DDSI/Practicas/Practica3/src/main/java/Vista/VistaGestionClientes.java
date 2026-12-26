@@ -5,6 +5,8 @@
 package Vista;
 
 /**
+ * Panel de gestión de clientes: tabla de clientes y botones de alta, baja
+ * y modificación. Se muestra dentro de la ventana principal (CardLayout).
  *
  * @author Airam
  */

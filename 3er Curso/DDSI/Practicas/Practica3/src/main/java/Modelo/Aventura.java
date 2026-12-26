@@ -19,8 +19,13 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Clase Aventura generada automaticamente para hibernate y poder usarla contra
- * la BD
+ * Entidad JPA que representa una aventura (actividad de turismo activo) de la
+ * tabla AVENTURA. Cada atributo corresponde a una columna ({@code @Column}) y la clave
+ * primaria es idAventura ({@code @Id}).
+ * <p>
+ * Relaciones: una aventura tiene muchos turnos ({@code @OneToMany}, atributo
+ * "aventura" de Turno). Las {@code @NamedQuery} son consultas HQL con nombre que se
+ * usan desde los DAO con createNamedQuery("Aventura.findAll"...).
  *
  * @author Airam
  */
@@ -37,33 +42,42 @@ import java.util.Set;
     @NamedQuery(name = "Aventura.findByEdadMinima", query = "SELECT a FROM Aventura a WHERE a.edadMinima = :edadMinima")})
 public class Aventura implements Serializable {
 
+    /** Versión de serialización (la entidad implementa Serializable). */
     private static final long serialVersionUID = 1L;
+    /** Identificador de la aventura (por ejemplo "AV001"); clave primaria. */
     @Id
     @Basic(optional = false)
     @Column(name = "idAventura")
     private String idAventura;
+    /** Nombre de la aventura (obligatorio, máximo 100 caracteres). */
     @Basic(optional = false)
     @Column(name = "nombre")
     private String nombre;
+    /** Descripción de la aventura (opcional). */
     @Lob
     @Column(name = "descripcion")
     private String descripcion;
+    /** Tipo de actividad (SENDERISMO, KAYAK, ESCALADA...). */
     @Basic(optional = false)
     @Column(name = "tipo")
     private String tipo;
+    /** Dificultad: BAJA, MEDIA o ALTA. */
     @Basic(optional = false)
     @Column(name = "dificultad")
     private String dificultad;
+    /** Duración de cada turno en minutos (mayor que 0). */
     @Basic(optional = false)
     @Column(name = "duracion")
     private short duracion;
-    // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
+    /** Precio actual de la aventura; es el importe de las reservas nuevas (R9). */
     @Basic(optional = false)
     @Column(name = "precio")
     private BigDecimal precio;
+    /** Edad mínima para participar (R7). */
     @Basic(optional = false)
     @Column(name = "edadMinima")
     private short edadMinima;
+    /** Turnos programados de la aventura; relación @OneToMany con carga perezosa (solo se puede recorrer con la sesión abierta). */
     @OneToMany(mappedBy = "aventura")
     private Set<Turno> turnos = new HashSet<Turno>();
 
@@ -115,7 +129,7 @@ public class Aventura implements Serializable {
     /**
      * setter del id de la aventura
      *
-     * @param idAventura
+     * @param idAventura -> identificador de la aventura (por ejemplo "AV001"); clave primaria
      */
     public void setIdAventura(String idAventura) {
         this.idAventura = idAventura;
@@ -133,7 +147,7 @@ public class Aventura implements Serializable {
     /**
      * setter del nombbre de la aventura
      *
-     * @param nombre
+     * @param nombre -> nombre de la aventura (obligatorio, máximo 100 caracteres)
      */
     public void setNombre(String nombre) {
         this.nombre = nombre;
@@ -150,7 +164,7 @@ public class Aventura implements Serializable {
 
     /**
      *setter de la descripcion de la aventura
-     * @param descripcion
+     * @param descripcion -> descripción de la aventura (opcional)
      */
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
@@ -166,7 +180,7 @@ public class Aventura implements Serializable {
 
     /**
      * setter del tipo de la aventura
-     * @param tipo 
+     * @param tipo -> tipo de actividad (SENDERISMO, KAYAK, ESCALADA...)
      */
     public void setTipo(String tipo) {
         this.tipo = tipo;
@@ -182,7 +196,7 @@ public class Aventura implements Serializable {
 
     /**
      * setter de la dificultad de la aventura
-     * @param dificultad 
+     * @param dificultad -> dificultad: BAJA, MEDIA o ALTA
      */
     public void setDificultad(String dificultad) {
         this.dificultad = dificultad;
@@ -198,7 +212,7 @@ public class Aventura implements Serializable {
 
     /**
      * setter de la duracion de la aventura
-     * @param duracion 
+     * @param duracion -> duración de cada turno en minutos (mayor que 0)
      */
     public void setDuracion(short duracion) {
         this.duracion = duracion;
@@ -214,7 +228,7 @@ public class Aventura implements Serializable {
 
     /**
      * setter del precio de la aventura
-     * @param precio 
+     * @param precio -> precio actual de la aventura; es el importe de las reservas nuevas (R9)
      */
     public void setPrecio(BigDecimal precio) {
         this.precio = precio;
@@ -230,7 +244,7 @@ public class Aventura implements Serializable {
 
     /**
      * setter de la edad minima para ir a la aventura
-     * @param edadMinima 
+     * @param edadMinima -> edad mínima para participar (R7)
      */
     public void setEdadMinima(short edadMinima) {
         this.edadMinima = edadMinima;
@@ -246,13 +260,18 @@ public class Aventura implements Serializable {
 
     /**
      * setter de los turnos de la aventura
-     * @param turnos 
+     * @param turnos -> turnos programados de la aventura; relación @OneToMany con carga perezosa (solo se puede recorrer con la sesión abierta)
      */
     public void setTurnos(Set<Turno> turnos) {
         this.turnos = turnos;
     }
 
-    //Metodos heredados por la propia creaacion de la clase para hibernate
+    /**
+     * Calcula el código hash a partir del identificador, de forma coherente con
+     * equals(). Lo usan las colecciones como HashSet.
+     *
+     * @return código hash de la entidad
+     */
     @Override
     public int hashCode() {
         int hash = 0;
@@ -260,9 +279,16 @@ public class Aventura implements Serializable {
         return hash;
     }
 
+    /**
+     * Dos aventuras son iguales si tienen el mismo identificador
+     * (idAventura). Método generado por NetBeans.
+     *
+     * @param object objeto con el que se compara
+     * @return {@code true} si es un Aventura con el mismo identificador
+     */
     @Override
     public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
+        // Si el identificador todavía no está asignado (null), la comparación no es fiable
         if (!(object instanceof Aventura)) {
             return false;
         }
@@ -273,6 +299,11 @@ public class Aventura implements Serializable {
         return true;
     }
 
+    /**
+     * Devuelve un texto con la clase y el identificador, útil para depurar.
+     *
+     * @return representación en texto de la entidad
+     */
     @Override
     public String toString() {
         return "Modelo.Aventura[ idAventura=" + idAventura + " ]";

@@ -5,6 +5,8 @@
 package Vista;
 
 /**
+ * Panel de inicio que se muestra al entrar en la aplicación y con la opción
+ * "Volver a la página principal" del menú Inicio.
  *
  * @author Airam
  */

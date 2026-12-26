@@ -5,11 +5,14 @@
 package Vista;
 
 /**
+ * Formulario (JDialog) para el alta y la modificación de clientes. La
+ * fecha de nacimiento se elige con un JDateChooser (JCalendar).
  *
  * @author Airam
  */
 public class VistaCRUDCliente extends javax.swing.JDialog {
     
+    /** Registro de mensajes (logger) que genera NetBeans en las ventanas. */
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VistaCRUDCliente.class.getName());
 
     /**

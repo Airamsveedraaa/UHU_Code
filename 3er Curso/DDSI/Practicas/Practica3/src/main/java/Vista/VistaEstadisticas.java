@@ -13,6 +13,7 @@ package Vista;
  */
 public class VistaEstadisticas extends javax.swing.JDialog {
 
+    /** Registro de mensajes (logger) que genera NetBeans en las ventanas. */
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VistaEstadisticas.class.getName());
 
     /**

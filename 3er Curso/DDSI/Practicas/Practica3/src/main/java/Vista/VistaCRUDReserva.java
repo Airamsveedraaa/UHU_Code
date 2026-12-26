@@ -11,6 +11,7 @@ package Vista;
  */
 public class VistaCRUDReserva extends javax.swing.JDialog {
 
+    /** Registro de mensajes (logger) que genera NetBeans en las ventanas. */
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VistaCRUDReserva.class.getName());
 
     /**

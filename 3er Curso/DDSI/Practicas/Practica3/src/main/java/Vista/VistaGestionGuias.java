@@ -5,6 +5,8 @@
 package Vista;
 
 /**
+ * Panel de gestión de guías: tabla de guías y botones de alta, baja y
+ * modificación. Se muestra dentro de la ventana principal (CardLayout).
  *
  * @author Airam
  */

@@ -5,6 +5,9 @@
 package Vista;
 
 /**
+ * Panel de gestión de aventuras: filtro (nombre, tipo y dificultad), tabla
+ * de aventuras y botones de alta, baja, modificación y gestión de turnos. Se
+ * muestra dentro de la ventana principal (CardLayout).
  *
  * @author Airam
  */

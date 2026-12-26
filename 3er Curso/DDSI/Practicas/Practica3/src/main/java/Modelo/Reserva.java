@@ -18,8 +18,12 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
- * Clase Reserva generada automaticamente para hibernate y poder usarla contra
- * la BD
+ * Entidad JPA que representa la reserva de un cliente en un turno, de la tabla
+ * RESERVA. La clave primaria es idReserva ({@code @Id}).
+ * <p>
+ * Relaciones: cada reserva es de un cliente y de un turno ({@code @ManyToOne} con
+ * {@code @JoinColumn} a las columnas idCliente e idTurno). La {@code @NamedQuery}
+ * Reserva.findByTurno es propia y la usa la ventana de reservas.
  *
  * @author Airam
  */
@@ -35,26 +39,33 @@ import java.time.LocalDateTime;
     @NamedQuery(name = "Reserva.findByValoracion", query = "SELECT r FROM Reserva r WHERE r.valoracion = :valoracion")})
 public class Reserva implements Serializable {
 
+    /** Versión de serialización (la entidad implementa Serializable). */
     private static final long serialVersionUID = 1L;
+    /** Identificador de la reserva (por ejemplo "R0001"); clave primaria. */
     @Id
     @Basic(optional = false)
     @Column(name = "idReserva")
     private String idReserva;
+    /** Fecha y hora en que se hizo la reserva (el instante del alta). */
     @Basic(optional = false)
     @Column(name = "fechaReserva")
     private LocalDateTime fechaReserva;
-    // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
+    /** Importe cobrado: el precio de la aventura en el momento de reservar (R9). */
     @Basic(optional = false)
     @Column(name = "importe")
     private BigDecimal importe;
+    /** Estado de la reserva: PENDIENTE, CONFIRMADA o CANCELADA. */
     @Basic(optional = false)
     @Column(name = "estado")
     private String estado;
+    /** Valoración de 1 a 5, o null si no está valorada (R10). */
     @Column(name = "valoracion")
     private Short valoracion;
+    /** Cliente que hace la reserva (@ManyToOne, columna idCliente). */
     @JoinColumn(name = "idCliente", referencedColumnName = "idCliente")
     @ManyToOne(optional = false)
     private Cliente cliente;
+    /** Turno reservado (@ManyToOne, columna idTurno). */
     @JoinColumn(name = "idTurno", referencedColumnName = "idTurno")
     @ManyToOne(optional = false)
     private Turno turno;
@@ -77,7 +88,7 @@ public class Reserva implements Serializable {
     /**
      * Constructor parametrizado de la clase
      *
-     * @param idReserva
+     * @param idReserva -> identificador de la reserva (por ejemplo "R0001"); clave primaria
      * @param fechaReserva -> fecha de la reserva
      * @param importe -> importe de la reserva
      * @param estado -> estado de la reserva
@@ -92,10 +103,10 @@ public class Reserva implements Serializable {
     /**
      * Constructor totalmente parametrizado de la reserva
      *
-     * @param idReserva
-     * @param fechaReserva
-     * @param importe
-     * @param estado
+     * @param idReserva -> identificador de la reserva (por ejemplo "R0001"); clave primaria
+     * @param fechaReserva -> fecha y hora en que se hizo la reserva (el instante del alta)
+     * @param importe -> importe cobrado: el precio de la aventura en el momento de reservar (R9)
+     * @param estado -> estado de la reserva: PENDIENTE, CONFIRMADA o CANCELADA
      * @param valoracion -> valoracion de la reserva
      * @param cliente -> cliente que ha hecho la reserva
      * @param turno -> turno al que pertenece la reserva
@@ -121,7 +132,7 @@ public class Reserva implements Serializable {
 
     /**
      * setter del id de la reserva
-     * @param idReserva 
+     * @param idReserva -> identificador de la reserva (por ejemplo "R0001"); clave primaria
      */
     public void setIdReserva(String idReserva) {
         this.idReserva = idReserva;
@@ -137,7 +148,7 @@ public class Reserva implements Serializable {
 
     /**
      * setter de la fecha de la reserva
-     * @param fechaReserva 
+     * @param fechaReserva -> fecha y hora en que se hizo la reserva (el instante del alta)
      */
     public void setFechaReserva(LocalDateTime fechaReserva) {
         this.fechaReserva = fechaReserva;
@@ -153,7 +164,7 @@ public class Reserva implements Serializable {
 
     /**
      * setter del importe de la reserva
-     * @param importe 
+     * @param importe -> importe cobrado: el precio de la aventura en el momento de reservar (R9)
      */
     public void setImporte(BigDecimal importe) {
         this.importe = importe;
@@ -169,7 +180,7 @@ public class Reserva implements Serializable {
 
     /**
      * setter del estado de la reserva
-     * @param estado 
+     * @param estado -> estado de la reserva: PENDIENTE, CONFIRMADA o CANCELADA
      */
     public void setEstado(String estado) {
         this.estado = estado;
@@ -185,7 +196,7 @@ public class Reserva implements Serializable {
 
     /**
      * setter de la valoracion de la reserva
-     * @param valoracion 
+     * @param valoracion -> valoración de 1 a 5, o null si no está valorada (R10)
      */
     public void setValoracion(Short valoracion) {
         this.valoracion = valoracion;
@@ -201,7 +212,7 @@ public class Reserva implements Serializable {
 
     /**
      * setter del cliente que ha hecho la reserva
-     * @param cliente 
+     * @param cliente -> cliente que hace la reserva (@ManyToOne, columna idCliente)
      */
     public void setCliente(Cliente cliente) {
         this.cliente = cliente;
@@ -217,13 +228,18 @@ public class Reserva implements Serializable {
 
     /**
      * setter del turno al que pertenece la reserva
-     * @param turno 
+     * @param turno -> turno reservado (@ManyToOne, columna idTurno)
      */
     public void setTurno(Turno turno) {
         this.turno = turno;
     }
 
-    //Metodos heredados por la propia creaacion de la clase para hibernate
+    /**
+     * Calcula el código hash a partir del identificador, de forma coherente con
+     * equals(). Lo usan las colecciones como HashSet.
+     *
+     * @return código hash de la entidad
+     */
     @Override
     public int hashCode() {
         int hash = 0;
@@ -231,9 +247,16 @@ public class Reserva implements Serializable {
         return hash;
     }
 
+    /**
+     * Dos reservas son iguales si tienen el mismo identificador
+     * (idReserva). Método generado por NetBeans.
+     *
+     * @param object objeto con el que se compara
+     * @return {@code true} si es un Reserva con el mismo identificador
+     */
     @Override
     public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
+        // Si el identificador todavía no está asignado (null), la comparación no es fiable
         if (!(object instanceof Reserva)) {
             return false;
         }
@@ -244,6 +267,11 @@ public class Reserva implements Serializable {
         return true;
     }
 
+    /**
+     * Devuelve un texto con la clase y el identificador, útil para depurar.
+     *
+     * @return representación en texto de la entidad
+     */
     @Override
     public String toString() {
         return "Modelo.Reserva[ idReserva=" + idReserva + " ]";
