@@ -64,16 +64,19 @@ public class GestionTablasAventuras {
             "Dificultad", "Duracion", "Precio", "Edad Minima"};
         // setColumnIdentifiers crea las columnas del modelo con esos títulos
         modeloTablaAventuras.setColumnIdentifiers(columnasTabla);
-        // Sirve para ajustar el ancho de las columnas al JTable cuando el
-        // tamaño es algo menor
+        // AUTO_RESIZE_OFF: cada columna mantiene el ancho indicado abajo. Como entre todas
+        // no caben en el panel, el JScrollPane muestra una barra horizontal; así ningún texto
+        // se corta con "..." (con AUTO_RESIZE_ALL_COLUMNS se estrechaban para caber y se cortaban)
         vAventuras.jTableAventuras.setAutoResizeMode(
-                JTable.AUTO_RESIZE_ALL_COLUMNS);
+                JTable.AUTO_RESIZE_OFF);
         // Evita el redimensionamiento manual de las columnas
         vAventuras.jTableAventuras.getTableHeader().setResizingAllowed(false);
-        // Sólo se puede seleccionar un cliente cada vez
+        // Sólo se puede seleccionar una aventura cada vez
         vAventuras.jTableAventuras.setSelectionMode(
                 ListSelectionModel.SINGLE_SELECTION);
-        int[] anchuras = {60, 110, 230, 70, 70, 130, 130, 130};
+        // Anchos medidos con Nimbus para el texto más largo de cada columna (más un pequeño margen):
+        // Aventura, Nombre, Descripcion, Tipo, Dificultad, Duracion, Precio, Edad Minima
+        int[] anchuras = {65, 245, 530, 155, 75, 75, 70, 95};
         // Se obtiene el modelo de columnas del JTable
         TableColumnModel modeloColumna
                 = vAventuras.jTableAventuras.getColumnModel();

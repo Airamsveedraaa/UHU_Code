@@ -6,7 +6,11 @@ package Vista;
 
 /**
  * Panel de inicio que se muestra al entrar en la aplicación y con la opción
- * "Volver a la página principal" del menú Inicio.
+ * "Volver a la página principal" del menú Inicio. Su fondo personalizado es la
+ * imagen /imagenes/fondo.png (carpeta src/main/resources), mostrada en una
+ * etiqueta centrada que ocupa todo el panel (BorderLayout, zona CENTER). El
+ * color de fondo del panel es el azul del cielo de la imagen, para que no se
+ * note el borde si la ventana es algo más grande que la imagen.
  *
  * @author Airam
  */
@@ -30,26 +34,12 @@ public class VistaInicio extends javax.swing.JPanel {
 
         jLabel1 = new javax.swing.JLabel();
 
-        setBackground(new java.awt.Color(153, 255, 255));
+        setBackground(new java.awt.Color(38, 84, 140));
+        setLayout(new java.awt.BorderLayout());
 
-        jLabel1.setText("Inicio");
-
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 480, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(97, 97, 97)
-                .addComponent(jLabel1)
-                .addContainerGap(187, Short.MAX_VALUE))
-        );
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/fondo.png"))); // NOI18N
+        add(jLabel1, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
 
