@@ -1,0 +1,64 @@
+HUELVA SIN LÍMITES - Proyecto de Prácticas DDSI (curso 2026-27)
+==============================================================
+
+Autor: Luis Airam Saavedra Paiseo
+
+
+1. REQUISITOS
+-------------
+- JDK 21 o superior (el proyecto se compila con <maven.compiler.release>21</maven.compiler.release>).
+  Desarrollado y probado con JDK 26.
+- NetBeans con soporte para proyectos Maven.
+- Conexión a Internet la primera vez que se abre el proyecto: Maven descarga
+  automáticamente todas las librerías indicadas en pom.xml, por lo que no hay
+  que añadir ninguna a mano:
+    * Hibernate ORM 7.4.7.Final
+    * Jakarta Persistence API 3.2.0
+    * MariaDB Connector/J 3.5.10
+    * JCalendar 1.4 (componente JDateChooser)
+
+
+2. CÓMO EJECUTARLO
+------------------
+1) Abrir la carpeta del proyecto en NetBeans (File > Open Project).
+2) Ejecutar con "Run Project" (F6). La clase principal es Aplicacion.Pr3_2627.
+3) En la ventana de acceso, introducir el usuario y la contraseña de MariaDB.
+
+
+3. CONEXIÓN CON LA BASE DE DATOS
+--------------------------------
+- El servidor MariaDB de la UHU solo es accesible desde la red de la
+  Universidad o conectado a la VPN de la UHU.
+- La aplicación funciona con cualquier usuario que tenga cuenta en el
+  servidor: el usuario y la contraseña se piden en la ventana de acceso y se
+  pasan a la clase Config.HibernateUtil. El fichero hibernate.cfg.xml no
+  contiene la URL, el usuario ni la contraseña.
+- La base de datos a la que se conecta es la que tiene el mismo nombre que
+  el usuario.
+- Si la conexión falla (credenciales incorrectas, sin VPN...), se muestra la
+  causa del error y se pueden volver a introducir las credenciales.
+
+
+4. DOCUMENTACIÓN
+----------------
+- La documentación HTML generada con Javadoc está en la carpeta "javadoc"
+  (abrir javadoc/index.html).
+- Todo el código fuente está comentado: los métodos de los controladores
+  explican paso a paso lo que hacen y por qué (comentarios "PASO n").
+
+
+5. FUNCIONALIDADES NUEVAS DEL PROYECTO
+--------------------------------------
+- Filtro de aventuras (panel de Aventuras): por nombre (contiene el texto,
+  sin distinguir mayúsculas), tipo y dificultad, combinables. El botón
+  "Quitar filtro" vuelve a mostrar todas las aventuras.
+- Estadísticas de ocupación (menú Utilidades > Estadísticas de ocupación):
+  turnos programados, plazas ofertadas, reservas confirmadas y porcentaje de
+  ocupación de la aventura elegida, con un JProgressBar.
+
+
+6. OTROS DETALLES
+-----------------
+- Aspecto de los componentes: Look and Feel Nimbus.
+- La imagen de fondo del panel de inicio está en
+  src/main/resources/imagenes/fondo.png.
